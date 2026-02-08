@@ -2,6 +2,24 @@
 
 ## Descripción del problema y su solución software
 
+### Problema
+
+La empresa presenta baja productividad y pérdida de ventas debido a que la atención comercial solo está disponible en horarios hábiles. Fuera de este horario, los clientes interesados en adquirir servicios de Internet o TV no reciben información ni pueden avanzar en el proceso de compra, lo que genera oportunidades de venta perdidas y frustración en los usuarios.
+
+### Solución software (resumen del sistema)
+
+Se propone desarrollar un Agente de Ventas Virtual Inteligente, accesible vía web o WhatsApp mediante un código QR. Este agente podrá:
+
+Atender clientes 24/7.
+
+Brindar información sobre planes, precios y promociones.
+
+Resolver preguntas frecuentes.
+
+Recopilar datos del cliente interesado.
+
+Agendar una llamada con un asesor humano en el siguiente día hábil.
+
 ## Personas y roles del proyecto
 
 ## Público objetivo y contexto
