@@ -39,6 +39,18 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 
 ## Glosario de términos
 
+- **Agente Virtual:** Software con inteligencia artificial diseñado para interactuar con clientes.  
+- **Código QR:** Imagen escaneable que redirige a una página web o chat.  
+- **CRM (Customer Relationship Management):** Sistema para gestionar información de clientes y ventas.  
+- **Asesor Comercial:** Persona encargada de cerrar ventas.  
+- **Proceso comercial:** Conjunto de pasos para convertir a un interesado en cliente.  
+- **Automatización:** Uso de tecnología para realizar tareas sin intervención humana.  
+- **Atención 24/7:** Servicio disponible las 24 horas del día, los 7 días de la semana.  
+- **Lead:** Cliente potencial interesado en un servicio.  
+- **Canal digital:** Medio de comunicación como WhatsApp o página web.
+
+
+
 ---
 
 # Sección 2. Determinación de necesidades
