@@ -22,15 +22,15 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 
 ## Personas y roles del proyecto
 
-```md
+
 | Nombre       | Correo institucional                                          | Rol en el proyecto            |
 |--------------|---------------------------------------------------------------|-------------------------------|
-| (Tu nombre)  | tu@eafit.edu.co                                               | Líder del proyecto / Analista |
-| Integrante 1 | correo1@eafit.edu.co                                          | Desarrollador                 |
-| Integrante 2 | correo2@eafit.edu.co                                          | Diseñador / UX                |
-| Integrante 3 | correo3@eafit.edu.co                                          | Analista de negocio           |
-| Integrante 4 | correo4@eafit.edu.co                                          | Documentador / Tester         |
-```
+| (Tu nombre)  | correo1@eafit.edu.co                                          | Líder del proyecto / Analista |
+| Integrante 1 | correo2@eafit.edu.co                                          | Desarrollador                 |
+| Integrante 2 | correo3@eafit.edu.co                                          | Diseñador / UX                |
+| Integrante 3 | correo4@eafit.edu.co                                          | Analista de negocio           |
+| Integrante 4 | correo5@eafit.edu.co                                          | Documentador / Tester         |
+
 
 
 ## Público objetivo y contexto
