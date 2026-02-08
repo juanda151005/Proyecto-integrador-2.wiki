@@ -8,7 +8,7 @@ En esta wiki documentaremos el proceso de trabajo del proyecto, organizado por s
 
 * Santiago Sabogal Lozano
 
-* Juan David Velázquez Restrepo
+* Juan David Velásquez Restrepo
 
 * Esteban Salazar Orozco
 
