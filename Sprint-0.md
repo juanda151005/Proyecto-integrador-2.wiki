@@ -90,7 +90,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 <img width="1200" height="600" alt="user story mapping" src="https://github.com/user-attachments/assets/1b62b745-98f3-4a27-bdbe-afbe0b83666c" />
 
 ## Backlog del Producto
-- https://github.com/users/juanda151005/projects/7
+- [Backlog](https://github.com/users/juanda151005/projects/7)
 
 ## Sprint 1 – Planning
 
