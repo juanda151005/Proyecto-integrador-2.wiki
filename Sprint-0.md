@@ -65,7 +65,9 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 # Sección 2. Determinación de necesidades
 
 ## Requisitos funcionales
+Los requisitos, se determinaron, a parti de la reunion hecho con el product owner y luego una reunion entre todos los integrantes del equipo que podian estar en ese momento, ademas utilizamos una pagina llamada [planing poker](https://planningpokeronline.com/nmCkYyaPPYJP0msuFBSd/), la cual permite determinar que tan importantes son los requisitos.
 
+<img width="1173" height="642" alt="image" src="https://github.com/user-attachments/assets/6b0351de-0d8c-47e9-b13d-ad9bbdbf2080" />
 ## Análisis de la competencia
 
 ---
