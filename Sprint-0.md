@@ -77,7 +77,7 @@ Los requisitos, se determinaron, a parti de la reunion hecho con el product owne
 | Tidio      | Tidio      | ~$24–749+/mes                   | Chat + bots / automatización | Menor control profundo de IA y reglas del negocio                                |
 | Respond.io | Respond.io | Planes mensuales escalables     | Omnicanal + automatización   | Mayor enfoque en multicanal que en IA avanzada contextual                         |
 
-### Diferenciador
+**Diferenciador**
 
 Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat automatizado, gestión de mensajes y automatización de conversaciones — pero ninguna ofrece exactamente el mismo nivel de control con IA generativa integrada directamente (Azure OpenAI) y la gestión interna de datos y métricas que proponemos.
 
@@ -103,6 +103,136 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 ## Dimensiones del sistema y requisitos no funcionales
 
 ## Modelado del dominio
+### Caracterización del sistema y requisitos no funcionales
+**1. Usuarios esperados del sistema**
+
+**1.1 Usuarios finales (clientes por WhatsApp)**
+- Cantidad esperada inicial: 50 – 300 usuarios diarios
+- Concurrencia máxima estimada: 10 – 30 usuarios simultáneos
+- Tipo de uso:
+  - Consultas de productos
+  - Preguntas sobre promociones
+  - Solicitudes de contacto comercial
+
+**1.2 Usuarios administradores**
+- Cantidad: 1 – 5 usuarios
+- Acceso mediante panel administrador web
+- Funciones:
+  - Gestión de productos y promociones
+  - Visualización de conversaciones
+  - Seguimiento de clientes y leads
+  - Configuración del agente conversacional
+
+---
+
+**2. Volumen de mensajes y peticiones**
+
+### 2.1 Mensajes entrantes (WhatsApp)
+- Promedio: 1 – 3 mensajes por conversación
+- Mensajes diarios estimados:
+  - Bajo: ~150 mensajes/día
+  - Medio: ~500 mensajes/día
+- Pico máximo:
+  - 1 – 5 mensajes por segundo
+
+**2.2 Peticiones a servicios externos**
+
+#### Azure OpenAI Service
+- 1 petición por mensaje recibido
+- Latencia esperada:
+  - 1.5 – 4 segundos por respuesta
+- Procesamiento asincrónico tolerado
+
+**Twilio (WhatsApp API)**
+- Recepción de mensajes mediante Webhooks HTTP
+- Tiempo máximo de respuesta recomendado:
+  - < 10 segundos
+
+---
+
+**3. Tiempos esperados de respuesta**
+
+| Componente | Tiempo esperado |
+|-----------|-----------------|
+| Recepción webhook Twilio | < 500 ms |
+| Procesamiento backend Django | < 1 s |
+| Respuesta Azure OpenAI | 1.5 – 4 s |
+| Envío respuesta a WhatsApp | < 1 s |
+| **Tiempo total al usuario** | **< 6 s** |
+
+---
+
+**4. Escalabilidad esperada**
+
+- Tipo de sistema: MVP académico con proyección comercial
+- Capacidad inicial:
+  - Hasta 1.000 usuarios diarios
+  - Hasta 10 mensajes por segundo
+- Estrategias futuras:
+  - Escalado horizontal del backend
+  - Migración de SQLite a PostgreSQL / Azure SQL
+
+---
+
+**5. Persistencia y volumen de datos**
+
+**5.1 Datos almacenados**
+- Conversaciones y mensajes
+- Información de clientes
+- Leads comerciales
+- Configuración de productos y promociones
+- Usuarios administradores
+
+**5.2 Crecimiento estimado**
+- Tamaño promedio por conversación: 5 – 10 KB
+- Crecimiento mensual estimado:
+  - 10 – 50 MB
+
+---
+
+**6. Requisitos no funcionales adicionales**
+
+**6.1 Seguridad**
+- Autenticación para el panel administrador
+- Manejo de roles de usuario
+- Comunicación cifrada mediante HTTPS
+- Uso de variables de entorno para credenciales
+- Protección de información sensible
+
+**6.2 Disponibilidad**
+- Disponibilidad esperada: ≥ 99%
+- Tolerancia a fallos temporales de servicios externos
+- Manejo de reintentos automáticos
+
+**6.3 Usabilidad**
+- Interfaz clara y sencilla en el panel administrador
+- Flujo conversacional natural para usuarios finales
+
+**6.4 Accesibilidad**
+- Compatible con navegadores actuales
+- Acceso móvil garantizado mediante WhatsApp
+
+**6.5 Mantenibilidad**
+- Arquitectura modular
+- Separación de responsabilidades
+- Facilidad de extensión a nuevos canales
+
+**6.6 Observabilidad y monitoreo**
+- Registro de errores y eventos relevantes
+- Métricas de uso:
+  - Mensajes procesados
+  - Conversaciones activas
+  - Leads generados
+
+---
+
+**7. Clasificación del escenario de uso**
+- Tipo de sistema: Sistema de información conversacional
+- Criticidad: Media
+- Enfoque principal:
+  - Automatización de atención al cliente
+  - Apoyo a procesos de ventas
+
 
 ### Diagrama de arquitectura logica 
 
