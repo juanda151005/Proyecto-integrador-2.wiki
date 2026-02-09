@@ -87,7 +87,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ## Story Mapping
 
-<img width="1920" height="1080" alt="user story mapping" src="https://github.com/user-attachments/assets/1b62b745-98f3-4a27-bdbe-afbe0b83666c" />
+<img width="1200" height="600" alt="user story mapping" src="https://github.com/user-attachments/assets/1b62b745-98f3-4a27-bdbe-afbe0b83666c" />
 
 ## Backlog del Producto
 
