@@ -26,7 +26,7 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 | Nombre       | Correo institucional                                          | Rol en el proyecto            |
 |--------------|---------------------------------------------------------------|-------------------------------|
 | Santiago Sabogal Lozano | ssabogall@eafit.edu.co                                          | Líder del proyecto / Analista |
-| Integrante 2 | correo2@eafit.edu.co                                          | Desarrollador                 |
+| Juan David Velásquez Restrepo | jdvelasqu2@eafit.edu.co                                          | Desarrollador backend                 |
 | Integrante 3 | correo3@eafit.edu.co                                          | Diseñador / UX                |
 | Integrante 4 | correo4@eafit.edu.co                                          | Analista de negocio           |
 | Integrante 5 | correo5@eafit.edu.co                                          | Documentador / Tester         |
