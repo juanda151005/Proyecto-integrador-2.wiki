@@ -37,12 +37,12 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 ## Usuario
 <img width="1024" height="768" alt="Black and White Simple Empathy Map Brainstorm" src="https://github.com/user-attachments/assets/3767150d-6fa2-4cc7-b5e7-d4757e85117d" />
 
-## Administrador
+### Administrador
 <img width="1024" height="768" alt="Diagrama de empatia desde el punto de vista del administrador" src="https://github.com/user-attachments/assets/f6250fbe-acaf-4ad6-a3b7-531280d19481" />
 
 
 
-## Descripción del proceso de interacción
+### Descripción del proceso de interacción
 <img width="1920" height="1080" alt="Texto del párrafo" src="https://github.com/user-attachments/assets/0ea48137-ff44-4439-b73b-7e2c2eaedce4" />
 
 
