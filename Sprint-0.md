@@ -36,6 +36,8 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 ## Público objetivo y contexto
 
 ## Descripción del proceso de interacción
+<img width="1920" height="1080" alt="Texto del párrafo" src="https://github.com/user-attachments/assets/0ea48137-ff44-4439-b73b-7e2c2eaedce4" />
+
 
 ## Glosario de términos
 
