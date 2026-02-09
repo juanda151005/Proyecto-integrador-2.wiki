@@ -58,7 +58,7 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 ## Requisitos funcionales
 Los requisitos, se determinaron, a parti de la reunion hecho con el product owner y luego una reunion entre todos los integrantes del equipo que podian estar en ese momento, ademas utilizamos una pagina llamada [planing poker](https://planningpokeronline.com/nmCkYyaPPYJP0msuFBSd/), la cual permite determinar que tan importantes son los requisitos.
 
-![WhatsApp Image 2026-02-08 at 8 02 41 PM](https://github.com/user-attachments/assets/9aaea77c-9b60-4640-b828-ea3be4d4ccc1)
+<img width="1173" height="642" alt="image" src="https://github.com/user-attachments/assets/6b0351de-0d8c-47e9-b13d-ad9bbdbf2080" />
  
 
 ## Análisis de la competencia
