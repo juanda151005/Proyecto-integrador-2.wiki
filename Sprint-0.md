@@ -106,8 +106,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ### Diagrama de arquitectura logica 
 
-[Diagrama de arquitectura logica](
-<img width="1571" height="581" alt="Diagrama de arquitectura-Diagrama de logica drawio" src="https://github.com/user-attachments/assets/bd337c09-1eee-4db5-9ca5-666411fd8f94" />)
+<img width="1571" height="581" alt="Diagrama de arquitectura-Diagrama de logica drawio" src="https://github.com/user-attachments/assets/bd337c09-1eee-4db5-9ca5-666411fd8f94" />
 
 ## Descripción de los componentes
 
