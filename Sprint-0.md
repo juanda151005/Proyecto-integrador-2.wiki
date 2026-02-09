@@ -68,7 +68,14 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 Los requisitos, se determinaron, a parti de la reunion hecho con el product owner y luego una reunion entre todos los integrantes del equipo que podian estar en ese momento, ademas utilizamos una pagina llamada [planing poker](https://planningpokeronline.com/nmCkYyaPPYJP0msuFBSd/), la cual permite determinar que tan importantes son los requisitos.
 
 <img width="1173" height="642" alt="image" src="https://github.com/user-attachments/assets/6b0351de-0d8c-47e9-b13d-ad9bbdbf2080" />
+
 ## Análisis de la competencia
+
+| Aplicación | Empresa    | Costo típico                    | Enfoque                      | Diferencia principal con la solución propuesta                                  |
+| ---------- | ---------- | ------------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| Wati.io    | Wati       | Planes mensuales (decenas USD+) | Automatización WhatsApp      | Solución comercial general; la solución propuesta ofrece IA generativa contextualizada |
+| Tidio      | Tidio      | ~$24–749+/mes                   | Chat + bots / automatización | Menor control profundo de IA y reglas del negocio                                |
+| Respond.io | Respond.io | Planes mensuales escalables     | Omnicanal + automatización   | Mayor enfoque en multicanal que en IA avanzada contextual                         |
 
 ---
 
