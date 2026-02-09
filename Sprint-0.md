@@ -34,17 +34,8 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 
 
 ## Público objetivo y contexto
-## Usuario
-<img width="1024" height="768" alt="Black and White Simple Empathy Map Brainstorm" src="https://github.com/user-attachments/assets/3767150d-6fa2-4cc7-b5e7-d4757e85117d" />
 
-### Administrador
-<img width="1024" height="768" alt="Diagrama de empatia desde el punto de vista del administrador" src="https://github.com/user-attachments/assets/f6250fbe-acaf-4ad6-a3b7-531280d19481" />
-
-
-
-### Descripción del proceso de interacción
-<img width="1920" height="1080" alt="Texto del párrafo" src="https://github.com/user-attachments/assets/0ea48137-ff44-4439-b73b-7e2c2eaedce4" />
-
+## Descripción del proceso de interacción
 
 ## Glosario de términos
 
@@ -65,6 +56,10 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 # Sección 2. Determinación de necesidades
 
 ## Requisitos funcionales
+Los requisitos, se determinaron, a parti de la reunion hecho con el product owner y luego una reunion entre todos los integrantes del equipo que podian estar en ese momento, ademas utilizamos una pagina llamada [planing poker](https://planningpokeronline.com/nmCkYyaPPYJP0msuFBSd/), la cual permite determinar que tan importantes son los requisitos.
+
+![WhatsApp Image 2026-02-08 at 8 02 41 PM](https://github.com/user-attachments/assets/9aaea77c-9b60-4640-b828-ea3be4d4ccc1)
+ 
 
 ## Análisis de la competencia
 
