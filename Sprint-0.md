@@ -111,10 +111,10 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | Campo | Descripción |
 |------|------------|
 | **Historia de Usuario** | Como **usuario nuevo**, quiero **registrarme en el sistema**, para poder acceder a sus funcionalidades. |
-| **Prioridad** | Alta |
 | **Sprint** | Sprint 1 |
+| **Lista de tareas** | - El sistema permite registrar un usuario con datos obligatorios.<br>- No se permiten correos duplicados.<br>- Se muestra mensaje de confirmación al registrarse correctamente. |
 | **Criterios de Aceptación** | - El sistema permite registrar un usuario con datos obligatorios.<br>- No se permiten correos duplicados.<br>- Se muestra mensaje de confirmación al registrarse correctamente. |
-| **Estimación** | 3 puntos |
+| **Estimación de esfuerzo** | 3 puntos |
 | **Responsable** | Equipo de desarrollo |
 
 ---
