@@ -106,16 +106,16 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 - [Backlog](https://github.com/users/juanda151005/projects/7)
 
 ## Sprint 1 – Planning
-### HU-01 – Registro de usuario
+### FR-01 – Recepción de mensajes vía WhatsApp
 
 | Campo | Descripción |
 |------|------------|
-| **Historia de Usuario** | Como **usuario nuevo**, quiero **registrarme en el sistema**, para poder acceder a sus funcionalidades. |
+| **Historia de Usuario** | Como cliente, quiero enviar mensajes por WhatsApp para comunicarme con la empresa fuera del horario laboral. |
 | **Sprint** | Sprint 1 |
-| **Lista de tareas** | - El sistema permite registrar un usuario con datos obligatorios.<br>- No se permiten correos duplicados.<br>- Se muestra mensaje de confirmación al registrarse correctamente. |
-| **Criterios de Aceptación** | - El sistema permite registrar un usuario con datos obligatorios.<br>- No se permiten correos duplicados.<br>- Se muestra mensaje de confirmación al registrarse correctamente. |
-| **Estimación de esfuerzo** | 3 puntos |
-| **Responsable** | Equipo de desarrollo |
+| **Lista de tareas** | - Configurar cuenta y sandbox de Twilio.<br>- Crear endpoint webhook para recepción de mensajes.<br>- Validar formato y origen del mensaje.<br>- Manejar errores de recepción.  |
+| **Criterios de Aceptación** | - El sistema recibe mensajes enviados desde WhatsApp.<br>- Los mensajes llegan correctamente al backend mediante webhooks.<br>- Se gestionan errores de formato o conexión. |
+| **Estimación de esfuerzo** | -- |
+| **Responsable** | -- |
 
 ---
 
