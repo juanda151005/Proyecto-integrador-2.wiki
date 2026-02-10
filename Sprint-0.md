@@ -127,6 +127,39 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Criterios de Aceptación** | - El sistema responde automáticamente a cada mensaje recibido.<br>- El usuario recibe la respuesta vía WhatsApp.<br>- El tiempo de respuesta es adecuado para una conversación casi en tiempo real. |
 | **Estimación de esfuerzo** | -- |
 | **Responsable** | -- |
+
+### FR-03 – Integración con Azure OpenAI Service
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como empresa, quiero que las respuestas sean generadas por IA para atender múltiples consultas automáticamente. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Configurar credenciales de Azure OpenAI.<br>- Enviar prompts al modelo de lenguaje.<br>- Procesar respuestas del modelo.<br>- Manejar errores de la API  |
+| **Criterios de Aceptación** | - El sistema genera respuestas usando Azure OpenAI.<br>- Las respuestas son coherentes con el mensaje del usuario.<br>- Ante un error, se devuelve un mensaje controlado. |
+| **Estimación de esfuerzo** | -- |
+| **Responsable** | -- |
+
+### FR-04 – Gestión de contexto conversacional
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como cliente, quiero que el chatbot recuerde el contexto de la conversación para no repetir información. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Identificar conversaciones por usuario.<br>- Almacenar mensajes recientes.<br>- Enviar contexto básico al modelo de IA  |
+| **Criterios de Aceptación** | - El sistema mantiene el hilo de la conversación.<br>- Las respuestas son coherentes entre mensajes consecutivos. |
+| **Estimación de esfuerzo** | -- |
+| **Responsable** | -- |
+
+### FR-05 – Inyección de información del negocio en el prompt
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como empresa, quiero que el chatbot responda usando información real de mis servicios. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Definir estructura de información del negocio.<br>- Inyectar productos, precios y promociones en el prompt.<br>- Validar uso correcto de la información por la IA  |
+| **Criterios de Aceptación** | - Las respuestas contienen información real del negocio.<br>- El chatbot no inventa productos o precios. |
+| **Estimación de esfuerzo** | -- |
+| **Responsable** | -- |
 ---
 
 # Diseño de la Arquitectura
