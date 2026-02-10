@@ -173,7 +173,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Responsable** | -- |
 
 ### Evidencias del plannig poker
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/381c4a39-1ca3-4be2-a27a-b2033cedbdf9" />
+<img width="1200" height="450" alt="image" src="https://github.com/user-attachments/assets/381c4a39-1ca3-4be2-a27a-b2033cedbdf9" />
 
 ---
 
