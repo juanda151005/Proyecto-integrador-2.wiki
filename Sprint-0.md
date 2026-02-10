@@ -432,7 +432,458 @@ Ajuste de información del negocio en contexto de IA
 - **Consume:** API REST del Backend Core (formato JSON con autenticación JWT)
 - **Expone:** Interfaz web responsive accesible desde navegadores modernos
 
+## COMPONENTE 2: Backend Core
 
+**Capa:** Lógica de Negocio  
+**Ubicación:** Azure App Service  
+**Tecnología:** Node.js 18 LTS + Express + TypeScript + Sequelize ORM
+
+### Responsabilidades:
+- Orquestación de toda la lógica de negocio del sistema
+- Gestión de autenticación mediante JWT y autorización por roles (F-12, F-15, F-16)
+- Recepción y procesamiento de mensajes desde WhatsApp (F-01, F-06)
+- Coordinación con AI Service para generación de respuestas
+- Gestión completa de leads: identificación, clasificación y asignación (F-07, F-08, F-19)
+- Generación de reportes y registro de métricas (F-11, F-14)
+- Validación de datos de entrada y manejo centralizado de errores
+
+### Arquitectura Interna:
+
+**Routes (Definición de endpoints):**
+- Webhooks de Twilio
+- Endpoints de autenticación
+- Endpoints de gestión (conversaciones, leads, clientes)
+- Endpoints de configuración (planes, promociones)
+- Endpoints de reportes
+
+**Controllers (Lógica de endpoints):**
+- AuthController: Autenticación y generación de JWT
+- MessageController: Procesamiento de mensajes
+- CustomerController: Gestión de clientes
+- LeadController: Gestión de leads
+- ConversationController: Historial de conversaciones
+- ReportController: Generación de reportes
+
+**Services (Lógica de negocio reutilizable):**
+- AuthService: Hashing de passwords, validación de tokens
+- MessageService: Procesamiento de mensajes, invocación de IA
+- LeadService: Identificación y clasificación de leads
+- ContextService: Gestión de contexto conversacional con Redis
+- ReportService: Cálculo de métricas y generación de reportes
+
+**Middlewares:**
+- authMiddleware: Verificación de JWT
+- roleMiddleware: Control de acceso por rol
+- validationMiddleware: Validación de inputs
+- errorMiddleware: Manejo centralizado de errores
+
+**Models (ORM):**
+- Definición de entidades del dominio
+- Mapeo objeto-relacional con Sequelize
+
+### Endpoints Principales:
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | /api/auth/login | Autenticación de usuarios administradores |
+| GET | /api/auth/me | Obtener perfil del usuario autenticado |
+| POST | /webhooks/whatsapp | Recibir mensajes desde Twilio |
+| GET | /api/conversations | Listar conversaciones con filtros |
+| GET | /api/conversations/:id | Detalle de conversación específica |
+| GET | /api/leads | Listar leads con filtros |
+| POST | /api/leads | Crear nuevo lead |
+| PUT | /api/leads/:id | Actualizar lead existente |
+| POST | /api/leads/:id/assign | Asignar lead a asesor |
+| GET | /api/service-plans | Listar planes de servicio |
+| POST | /api/service-plans | Crear nuevo plan |
+| PUT | /api/service-plans/:id | Actualizar plan |
+| GET | /api/promotions | Listar promociones |
+| GET | /api/reports/daily | Generar reporte diario |
+| GET | /api/config | Obtener configuración del sistema |
+| PUT | /api/config | Actualizar configuración |
+
+### Tecnologías Utilizadas:
+
+| Tecnología | Versión | Justificación |
+|------------|---------|---------------|
+| Node.js | 18 LTS | Runtime de alto rendimiento, ideal para I/O intensivo |
+| Express.js | 4.x | Framework web minimalista y flexible |
+| TypeScript | 5.x | Type safety, mejor mantenibilidad |
+| Sequelize | 6.x | ORM robusto, abstracción de BD |
+| jsonwebtoken | 9.x | Implementación estándar de JWT |
+| bcrypt | 5.x | Hashing seguro de contraseñas |
+| express-validator | 7.x | Validación y sanitización de inputs |
+| winston | 3.x | Logging estructurado |
+| axios | 1.x | Cliente HTTP para servicios externos |
+
+### Comunicación con Otros Componentes:
+
+| Componente Destino | Protocolo | Propósito |
+|-------------------|-----------|-----------|
+| WhatsApp Gateway | HTTP interno | Enviar respuestas a usuarios |
+| AI Service (Azure OpenAI) | HTTPS REST | Generar respuestas inteligentes |
+| Notification Service | HTTP interno | Enviar emails y alertas |
+| PostgreSQL | TCP:5432 | Persistencia de datos |
+| Redis | TCP:6379 | Contexto conversacional y caché |
+| Azure App Insights | HTTPS | Telemetría y logs |
+| Azure Key Vault | HTTPS | Obtener secretos y API keys |
+## COMPONENTE 3: WhatsApp Gateway
+
+**Capa:** Servicios Especializados  
+**Ubicación:** Integrado en Azure App Service (Backend Core)  
+**Tecnología:** Twilio SDK 4.x + Node.js
+
+### Responsabilidades:
+- Recepción de mensajes vía webhooks de Twilio cuando un usuario escribe (F-01)
+- Validación de firma de seguridad X-Twilio-Signature
+- Parseo y normalización de mensajes recibidos
+- Envío de respuestas automáticas a usuarios vía Twilio API (F-02)
+- Manejo de estados de entrega de mensajes
+
+### Flujo de Mensajería:
+
+**Recepción:**
+1. Usuario envía mensaje en WhatsApp
+2. Twilio recibe el mensaje
+3. Twilio dispara webhook POST al backend
+4. WhatsApp Gateway valida firma de seguridad
+5. Extrae datos del mensaje
+6. Envía al Backend Core para procesamiento
+
+**Envío:**
+1. Backend Core genera respuesta
+2. WhatsApp Gateway recibe solicitud de envío
+3. Llama a Twilio API para enviar mensaje
+4. Twilio entrega mensaje al usuario
+5. Retorna estado de envío
+
+### Configuración Requerida:
+
+| Variable | Descripción |
+|----------|-------------|
+| TWILIO_ACCOUNT_SID | Identificador de cuenta de Twilio |
+| TWILIO_AUTH_TOKEN | Token de autenticación |
+| TWILIO_WHATSAPP_NUMBER | Número de WhatsApp de Twilio |
+| TWILIO_WEBHOOK_URL | URL pública del webhook |
+
+### Interfaces:
+- **Entrada:** POST /webhooks/whatsapp (desde Twilio)
+- **Salida:** Llamadas HTTPS a Twilio API
+- **Consume:** Twilio API for WhatsApp
+- **Expone:** Webhook endpoint para recepción de mensajes
+## COMPONENTE 4: AI Service
+
+**Capa:** Servicios Especializados  
+**Ubicación:** Azure OpenAI Service (PaaS externo)  
+**Tecnología:** Azure OpenAI (GPT-3.5-turbo / GPT-4) con SDK oficial
+
+### Responsabilidades:
+- Generación de respuestas en lenguaje natural (F-03)
+- Gestión de contexto conversacional para respuestas coherentes (F-04)
+- Inyección de información del negocio en el prompt (F-05)
+- Identificación de intenciones del usuario
+- Optimización de tokens para control de costos
+
+### Gestión de Contexto Conversacional:
+
+| Aspecto | Detalle |
+|---------|---------|
+| Almacenamiento | Redis (en memoria) |
+| Estructura de clave | conversation:{userId}:{sessionId} |
+| Límite de historial | Últimos 10 mensajes |
+| TTL (Time To Live) | 30 minutos de inactividad |
+| Persistencia | Historial completo en PostgreSQL |
+
+### Estructura del Prompt:
+
+El sistema construye prompts con cuatro componentes:
+
+1. **System Prompt:** Instrucciones sobre el rol del asistente, tono y objetivo
+2. **Business Context:** Información actualizada de planes, precios y promociones
+3. **Conversation History:** Últimos 10 mensajes intercambiados
+4. **User Message:** Mensaje actual del usuario
+
+### Parámetros de Generación:
+
+| Parámetro | Valor | Propósito |
+|-----------|-------|-----------|
+| temperature | 0.7 | Creatividad moderada |
+| max_tokens | 500 | Respuestas concisas |
+| top_p | 0.9 | Control de diversidad |
+| frequency_penalty | 0.3 | Evitar repeticiones |
+| presence_penalty | 0.3 | Fomentar nuevos temas |
+
+### Optimizaciones de Costo:
+
+| Estrategia | Ahorro Estimado |
+|------------|-----------------|
+| Límite de historial a 10 mensajes | 30-40% menos tokens |
+| Caché de respuestas frecuentes en Redis | 20-30% menos llamadas API |
+| max_tokens limitado a 500 | 15-20% menos tokens |
+| Uso de GPT-3.5-turbo en MVP | 90% menos costo vs GPT-4 |
+
+### Configuración Azure OpenAI:
+
+| Variable | Descripción |
+|----------|-------------|
+| AZURE_OPENAI_ENDPOINT | URL del recurso Azure OpenAI |
+| AZURE_OPENAI_API_KEY | Clave de API |
+| AZURE_OPENAI_DEPLOYMENT | Nombre del deployment (gpt-35-turbo) |
+| AZURE_OPENAI_API_VERSION | Versión de API (2023-05-15) |
+
+### Flujo de Procesamiento:
+
+1. Backend Core recibe mensaje del usuario
+2. Consulta Redis para obtener historial conversacional
+3. Consulta PostgreSQL para obtener planes y promociones actualizadas
+4. AI Service construye prompt completo
+5. Llama a Azure OpenAI API
+6. Azure OpenAI procesa y genera respuesta (latencia: 1.5-4 segundos)
+7. AI Service recibe respuesta con metadatos (tokens, latencia)
+8. Retorna respuesta al Backend Core
+9. Backend Core guarda en BD y actualiza contexto en Redis
+
+## COMPONENTE 5: Notification Service
+
+**Capa:** Servicios Especializados  
+**Ubicación:** Integrado en Backend Core  
+**Tecnología:** Nodemailer 6.x + Azure SendGrid + Handlebars
+
+### Responsabilidades:
+- Envío de notificaciones por email a asesores comerciales
+- Alertas de nuevos leads asignados (F-13)
+- Recordatorios de leads que requieren seguimiento
+- Templates HTML profesionales personalizados
+- Cola de reintentos para mensajes fallidos
+
+### Tipos de Notificaciones:
+
+| Tipo | Destinatario | Trigger |
+|------|-------------|---------|
+| Nuevo lead asignado | Asesor específico | Lead asignado manualmente |
+| Seguimiento requerido | Asesor asignado | Lead sin contacto >48 horas |
+| Escalamiento a humano | Equipo comercial | Conversación marcada para seguimiento manual |
+| Reporte diario | Supervisor/Administrador | Automático a las 8:00 AM |
+
+### Tecnologías Utilizadas:
+
+| Tecnología | Propósito |
+|------------|-----------|
+| Nodemailer | Biblioteca para envío de emails |
+| Azure SendGrid | Servicio de email transaccional |
+| Handlebars | Motor de templates HTML |
+
+## COMPONENTE 6: PostgreSQL / Azure SQL Database
+
+**Capa:** Datos y Persistencia  
+**Ubicación:** Azure Database for PostgreSQL Flexible Server  
+**Tecnología:** PostgreSQL 14+ con Sequelize ORM
+
+### Responsabilidades:
+- Almacenamiento persistente de todos los datos del sistema (F-06)
+- Garantizar integridad referencial entre entidades
+- Ejecución de transacciones ACID para operaciones críticas
+- Consultas eficientes mediante índices optimizados
+- Backups automáticos diarios con retención de 30 días (NF-04)
+
+### Tablas Principales:
+
+| Tabla | Descripción | Registros Estimados/Mes |
+|-------|-------------|-------------------------|
+| customers | Clientes que han interactuado | ~400 |
+| conversations | Sesiones de chat | ~5,000 |
+| messages | Mensajes individuales | ~15,000 |
+| leads | Leads comerciales capturados | ~1,000 |
+| service_plans | Planes de servicio ofrecidos | ~10-20 |
+| promotions | Promociones vigentes | ~5-10 |
+| advisors | Asesores comerciales | ~5-10 |
+| admin_users | Usuarios del panel administrativo | ~5-10 |
+| system_config | Configuración del sistema | ~20-30 parámetros |
+| metrics | Métricas diarias agregadas | ~30 |
+
+### Estrategia de Base de Datos por Ambiente:
+
+| Ambiente | Base de Datos | Justificación |
+|----------|---------------|---------------|
+| Desarrollo Local | SQLite 3.x | Sin servidor, configuración cero, rápido |
+| Staging/QA | PostgreSQL (Azure) | Simula producción |
+| Producción | PostgreSQL (Azure) | Robustez, backups, alta disponibilidad |
+
+### Ventajas del ORM (Sequelize):
+
+- Migración de SQLite a PostgreSQL solo cambiando connection string
+- Abstracción de diferencias de SQL entre motores
+- Migraciones de schema versionadas
+- Validaciones a nivel de modelo
+
+### Índices Recomendados:
+
+| Índice | Tabla | Columnas | Propósito |
+|--------|-------|----------|-----------|
+| idx_customers_telefono | customers | telefono | Búsqueda rápida de clientes |
+| idx_customers_email | customers | email | Búsqueda por email |
+| idx_conversations_session | conversations | session_id | Recuperar conversación activa |
+| idx_messages_conversation | messages | conversation_id | Cargar historial de mensajes |
+| idx_leads_estado | leads | estado | Filtrar leads por estado |
+| idx_leads_asesor | leads | asesor_asignado_id | Ver leads de un asesor |
+| idx_plans_activo | service_plans | activo | Listar planes activos |
+
+### Backups y Recuperación:
+
+| Aspecto | Configuración |
+|---------|---------------|
+| Frecuencia | Diaria automática |
+| Retención | 30 días |
+| RPO (Recovery Point Objective) | < 24 horas |
+| RTO (Recovery Time Objective) | < 4 horas |
+| Tipo | Backup completo |
+## COMPONENTE 7: Redis
+
+**Capa:** Datos y Caché  
+**Ubicación:** Azure Cache for Redis  
+**Tecnología:** Redis 7.x con cliente ioredis
+
+### Responsabilidades:
+- Almacenamiento de contexto conversacional temporal (F-04)
+- Caché de planes de servicio y promociones activas
+- Gestión de sesiones de usuario (opcional)
+- Rate limiting para prevención de abuso
+
+### Estructuras de Datos:
+
+| Clave | Tipo | TTL | Contenido |
+|-------|------|-----|-----------|
+| conversation:{userId} | String (JSON) | 30 min | Historial de conversación |
+| service_plans:active | String (JSON) | 1 hora | Lista de planes activos |
+| promotions:active | String (JSON) | 1 hora | Lista de promociones vigentes |
+| session:{sessionId} | Hash | 24 horas | Datos de sesión web |
+| rate_limit:{ip} | String | 1 min | Contador de peticiones |
+
+### Beneficios vs PostgreSQL:
+
+| Aspecto | Redis | PostgreSQL |
+|---------|-------|------------|
+| Latencia de lectura | < 1 ms | 10-50 ms |
+| Tipo de datos | Volátiles (TTL automático) | Persistentes |
+| Uso principal | Caché, sesiones | Datos definitivos |
+| Costo de consulta | Muy bajo | Moderado |
+
+### Configuración:
+
+| Tier Recomendado | Capacidad | Uso |
+|------------------|-----------|-----|
+| Basic C0 (MVP) | 250 MB | 30 conversaciones simultáneas |
+| Standard C1 (Producción) | 1 GB | 200+ conversaciones simultáneas |
+## COMPONENTE 8: Azure Services (Servicios de Soporte)
+
+**Capa:** Servicios Externos / Infraestructura  
+**Ubicación:** Microsoft Azure (PaaS)
+
+### Subcomponentes:
+
+#### 8.1. Azure Key Vault
+
+**Responsabilidad:** Gestión segura de secretos y API keys
+
+| Secreto Almacenado | Uso |
+|--------------------|-----|
+| Twilio Account SID | Autenticación con Twilio |
+| Twilio Auth Token | Autenticación con Twilio |
+| Azure OpenAI API Key | Llamadas a servicio de IA |
+| Database Connection String | Conexión a PostgreSQL |
+| JWT Secret | Firma de tokens |
+| SendGrid API Key | Envío de emails |
+
+**Beneficios:**
+- Rotación automática de secretos
+- Auditoría de accesos
+- Control de permisos granular
+- Integración nativa con App Service
+
+#### 8.2. Azure Application Insights
+
+**Responsabilidad:** Telemetría, APM y trazabilidad (NF-09)
+
+**Datos Recolectados:**
+- Logs estructurados de aplicación
+- Métricas de rendimiento (latencia, throughput)
+- Trazas distribuidas de requests
+- Excepciones y errores
+- Eventos personalizados (mensaje procesado, lead creado)
+
+**Trazabilidad de Mensajes:**
+- Cada mensaje tiene conversation_id único
+- Cada interacción tiene message_id único
+- Correlation ID permite seguir flujo completo
+- Logs incluyen timestamps precisos (ISO 8601)
+
+#### 8.3. Azure Monitor
+
+**Responsabilidad:** Monitoreo de infraestructura y alertas
+
+**Dashboards Configurados:**
+- Disponibilidad del sistema (uptime)
+- Consumo de recursos (CPU, RAM)
+- Tráfico de red
+- Latencia de base de datos
+
+**Alertas Críticas:**
+- Disponibilidad < 99% en 5 minutos
+- Tasa de errores > 5% en 10 minutos
+- Latencia promedio > 8 segundos
+- Tokens de OpenAI > umbral mensual
+
+#### 8.4. Azure SendGrid
+
+**Responsabilidad:** Envío de emails transaccionales
+
+| Métrica | Valor |
+|---------|-------|
+| Tier | Free (25,000 emails/mes) |
+| Deliverability | > 98% |
+| Latencia | < 2 segundos |
+| Reintentos | Automático (3 intentos) |
+
+#### 8.5. Azure Blob Storage
+
+**Responsabilidad:** Almacenamiento de archivos
+
+**Contenido Almacenado:**
+- Reportes exportados (CSV, PDF)
+- Logs históricos
+- Backups manuales
+- Archivos de configuración
+
+---
+
+## Tabla Resumen de Componentes
+
+| # | Componente | Capa | Tecnología Principal | Responsabilidad Clave | Requisitos Funcionales |
+|---|------------|------|---------------------|----------------------|------------------------|
+| 1 | Panel Administrativo | Presentación | React + TypeScript | Interfaz de gestión y visualización | F-09, F-10, F-11, F-17, F-18, F-20 |
+| 2 | Backend Core | Lógica de Negocio | Node.js + Express | Orquestación del sistema | F-06, F-07, F-08, F-12, F-13, F-14, F-15, F-16, F-19 |
+| 3 | WhatsApp Gateway | Servicios Especializados | Twilio SDK | Mensajería bidireccional | F-01, F-02 |
+| 4 | AI Service | Servicios Especializados | Azure OpenAI | Generación de respuestas IA | F-03, F-04, F-05 |
+| 5 | Notification Service | Servicios Especializados | Nodemailer + SendGrid | Notificaciones email | F-13 |
+| 6 | PostgreSQL | Datos | PostgreSQL 14+ | Persistencia ACID | F-06, NF-04 |
+| 7 | Redis | Datos | Redis 7.x | Caché y contexto temporal | F-04, NF-02 |
+| 8 | Azure Services | Soporte | Azure PaaS | Infraestructura y monitoreo | NF-03, NF-07, NF-09 |
+
+---
+
+## Requisitos No Funcionales Cubiertos por Componente
+
+| Requisito | Componente(s) Responsable(s) | Estrategia de Implementación |
+|-----------|------------------------------|------------------------------|
+| NF-01: Disponibilidad 24/7 | Backend Core, Azure App Service, PostgreSQL | Arquitectura stateless, auto-scaling, redundancia |
+| NF-02: Tiempo de respuesta | AI Service, Redis, Backend Core | Caché en Redis, optimización de prompts, índices en BD |
+| NF-03: Seguridad | Backend Core, Azure Key Vault | JWT, bcrypt, HTTPS, cifrado, Key Vault |
+| NF-04: Persistencia | PostgreSQL | Transacciones ACID, backups automáticos |
+| NF-05: Escalabilidad | Backend Core, Redis, PostgreSQL | Arquitectura en capas, stateless, ORM |
+| NF-06: Mantenibilidad | Todos los componentes | TypeScript, código modular, documentación |
+| NF-07: Portabilidad Azure | Todos los componentes | Servicios nativos Azure, containerización |
+| NF-08: Usabilidad | Panel Administrativo | React + Ant Design, diseño responsive |
+| NF-09: Trazabilidad | Backend Core, Azure App Insights | Logs estructurados, correlation IDs, telemetría |
 ## Diagrama de componentes del sistema
 
 ---
