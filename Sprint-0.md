@@ -112,7 +112,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 # Diseño de la Arquitectura
 
 ## Alcance del MVP
-###1.1 Funcionalidades Incluidas en el MVP
+**1.1 Funcionalidades Incluidas en el MVP
 El Minimum Viable Product (MVP) del Agente de Ventas Virtual Inteligente contempla las siguientes capacidades esenciales:
 Atención al Cliente Automatizada:
 
@@ -143,7 +143,7 @@ Panel Administrativo Básico:
 
 Visualización de leads capturados
 Consulta de agendamientos programados.
-
+**1.2
 Sistema funcional para validación de concepto en entorno académico
 Arquitectura preparada para escalamiento comercial posterior
 Infraestructura cloud lista para crecimiento
