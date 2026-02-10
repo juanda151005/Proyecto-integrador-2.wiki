@@ -403,34 +403,35 @@ Ajuste de información del negocio en contexto de IA
 <img width="1571" height="581" alt="Diagrama de arquitectura-Diagrama de logica drawio" src="https://github.com/user-attachments/assets/bd337c09-1eee-4db5-9ca5-666411fd8f94" />
 
 ## Descripción de los componentes
-<html>
-<body>
-<!--StartFragment--><div><div class="standard-markdown grid-cols-1 grid [&amp;_&gt;_*]:min-w-0 gap-3"><h2 class="text-text-100 mt-3 -mb-1 text-[1.125rem] font-bold"><strong>COMPONENTE 1: Panel Administrativo</strong></h2></div></div><div><div class="standard-markdown grid-cols-1 grid [&amp;_&gt;_*]:min-w-0 gap-3"><p class="font-claude-response-body break-words whitespace-normal leading-[1.7]"><strong>Capa:</strong> Presentación<br>
-<strong>Ubicación:</strong> Azure Static Web Apps<br>
-<strong>Tecnología:</strong> React 18.x + TypeScript + Ant Design</p></div></div><div><div class="standard-markdown grid-cols-1 grid [&amp;_&gt;_*]:min-w-0 gap-3"><h3 class="text-text-100 mt-2 -mb-1 text-base font-bold">Responsabilidades:</h3>
-<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
-<li class="whitespace-normal break-words pl-2">Dashboard con métricas en tiempo real (F-17)</li>
-<li class="whitespace-normal break-words pl-2">Gestión completa de leads: creación, actualización, asignación (F-07, F-08, F-19)</li>
-<li class="whitespace-normal break-words pl-2">Visualización de conversaciones e historial de mensajes (F-10)</li>
-<li class="whitespace-normal break-words pl-2">Generación y exportación de reportes diarios en CSV/PDF (F-11)</li>
-<li class="whitespace-normal break-words pl-2">Configuración de planes, promociones y parámetros del sistema (F-20)</li>
-<li class="whitespace-normal break-words pl-2">Autenticación con JWT y control de acceso basado en roles (F-15, F-16)</li>
-</ul></div></div><div><div class="standard-markdown grid-cols-1 grid [&amp;_&gt;_*]:min-w-0 gap-3"><h3 class="text-text-100 mt-2 -mb-1 text-base font-bold">Tecnologías Utilizadas:</h3></div></div><div><div class="standard-markdown grid-cols-1 grid [&amp;_&gt;_*]:min-w-0 gap-3"><div class="overflow-x-auto w-full px-2 mb-6">
-Tecnología | Versión | Justificación
--- | -- | --
-React | 18.x | Framework declarativo, componentes reutilizables
-TypeScript | 5.x | Type safety, mejor experiencia de desarrollo
-Ant Design | 5.x | Componentes UI empresariales, tablas avanzadas
-Recharts | 2.x | Gráficos estadísticos interactivos
-React Router | 6.x | Navegación SPA con rutas protegidas
-Axios | 1.x | Cliente HTTP para comunicación con backend
+## COMPONENTE 1: Panel Administrativo
 
-</div></div></div><div><div class="standard-markdown grid-cols-1 grid [&amp;_&gt;_*]:min-w-0 gap-3"><h3 class="text-text-100 mt-2 -mb-1 text-base font-bold">Interfaces:</h3>
-<ul class="[li_&amp;]:mb-0 [li_&amp;]:mt-1 [li_&amp;]:gap-1 [&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc flex flex-col gap-1 pl-8 mb-3">
-<li class="whitespace-normal break-words pl-2"><strong>Consume:</strong> API REST del Backend Core (formato JSON con autenticación JWT)</li>
-<li class="whitespace-normal break-words pl-2"><strong>Expone:</strong> Interfaz web responsive accesible desde navegadores modernos</li></ul></div></div><!--EndFragment-->
-</body>
-</html>
+**Capa:** Presentación  
+**Ubicación:** Azure Static Web Apps  
+**Tecnología:** React 18.x + TypeScript + Ant Design
+
+### Responsabilidades:
+- Dashboard con métricas en tiempo real (F-17)
+- Gestión completa de leads: creación, actualización, asignación (F-07, F-08, F-19)
+- Visualización de conversaciones e historial de mensajes (F-10)
+- Generación y exportación de reportes diarios en CSV/PDF (F-11)
+- Configuración de planes, promociones y parámetros del sistema (F-20)
+- Autenticación con JWT y control de acceso basado en roles (F-15, F-16)
+
+### Tecnologías Utilizadas:
+
+| Tecnología | Versión | Justificación |
+|------------|---------|---------------|
+| React | 18.x | Framework declarativo, componentes reutilizables |
+| TypeScript | 5.x | Type safety, mejor experiencia de desarrollo |
+| Ant Design | 5.x | Componentes UI empresariales, tablas avanzadas |
+| Recharts | 2.x | Gráficos estadísticos interactivos |
+| React Router | 6.x | Navegación SPA con rutas protegidas |
+| Axios | 1.x | Cliente HTTP para comunicación con backend |
+
+### Interfaces:
+- **Consume:** API REST del Backend Core (formato JSON con autenticación JWT)
+- **Expone:** Interfaz web responsive accesible desde navegadores modernos
+
 
 ## Diagrama de componentes del sistema
 
