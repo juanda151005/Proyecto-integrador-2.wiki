@@ -117,6 +117,16 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Estimación de esfuerzo** | -- |
 | **Responsable** | -- |
 
+### FR-02 – Envío automático de respuestas por WhatsApp
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como cliente, quiero recibir respuestas automáticas para obtener información inmediata. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Implementar envío de mensajes con la API de Twilio.<br>- Construir mensaje de respuesta automática.<br>- Validar confirmación de envío.  |
+| **Criterios de Aceptación** | - El sistema responde automáticamente a cada mensaje recibido.<br>- El usuario recibe la respuesta vía WhatsApp.<br>- El tiempo de respuesta es adecuado para una conversación casi en tiempo real. |
+| **Estimación de esfuerzo** | -- |
+| **Responsable** | -- |
 ---
 
 # Diseño de la Arquitectura
