@@ -115,7 +115,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Lista de tareas** | - Configurar cuenta y sandbox de Twilio.<br>- Crear endpoint webhook para recepción de mensajes.<br>- Validar formato y origen del mensaje.<br>- Manejar errores de recepción.  |
 | **Criterios de Aceptación** | - El sistema recibe mensajes enviados desde WhatsApp.<br>- Los mensajes llegan correctamente al backend mediante webhooks.<br>- Se gestionan errores de formato o conexión. |
 | **Estimación de esfuerzo** | 4 puntos |
-| **Responsable** | -- |
+| **Responsable** | Juan David Velasquez Restrepo  |
 
 ### FR-02 – Envío automático de respuestas por WhatsApp
 
@@ -126,7 +126,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Lista de tareas** | - Implementar envío de mensajes con la API de Twilio.<br>- Construir mensaje de respuesta automática.<br>- Validar confirmación de envío.  |
 | **Criterios de Aceptación** | - El sistema responde automáticamente a cada mensaje recibido.<br>- El usuario recibe la respuesta vía WhatsApp.<br>- El tiempo de respuesta es adecuado para una conversación casi en tiempo real. |
 | **Estimación de esfuerzo** | 3 puntos |
-| **Responsable** | -- |
+| **Responsable** | Jean Paul Guillot Gallego |
 
 ### FR-03 – Integración con Azure OpenAI Service
 
@@ -137,7 +137,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Lista de tareas** | - Configurar credenciales de Azure OpenAI.<br>- Enviar prompts al modelo de lenguaje.<br>- Procesar respuestas del modelo.<br>- Manejar errores de la API  |
 | **Criterios de Aceptación** | - El sistema genera respuestas usando Azure OpenAI.<br>- Las respuestas son coherentes con el mensaje del usuario.<br>- Ante un error, se devuelve un mensaje controlado. |
 | **Estimación de esfuerzo** | 2 puntos |
-| **Responsable** | -- |
+| **Responsable** | Santiago Sabogal Lozano |
 
 ### FR-04 – Gestión de contexto conversacional
 
@@ -148,7 +148,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Lista de tareas** | - Identificar conversaciones por usuario.<br>- Almacenar mensajes recientes.<br>- Enviar contexto básico al modelo de IA  |
 | **Criterios de Aceptación** | - El sistema mantiene el hilo de la conversación.<br>- Las respuestas son coherentes entre mensajes consecutivos. |
 | **Estimación de esfuerzo** | 5 puntos |
-| **Responsable** | -- |
+| **Responsable** | Emmanuel Castañeda Cano |
 
 ### FR-05 – Inyección de información del negocio en el prompt
 
@@ -159,7 +159,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Lista de tareas** | - Definir estructura de información del negocio.<br>- Inyectar productos, precios y promociones en el prompt.<br>- Validar uso correcto de la información por la IA  |
 | **Criterios de Aceptación** | - Las respuestas contienen información real del negocio.<br>- El chatbot no inventa productos o precios. |
 | **Estimación de esfuerzo** | 2 puntos |
-| **Responsable** | -- |
+| **Responsable** | Emmanuel Castañeda Cano |
 
 ### FR-06 – Registro de conversaciones
 
@@ -170,7 +170,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Lista de tareas** | - Diseñar modelo de base de datos.<br>- Guardar mensajes entrantes y salientes.<br>- Asociar mensajes a usuarios.  |
 | **Criterios de Aceptación** | - Todas las conversaciones quedan almacenadas.<br>- Cada mensaje incluye fecha, usuario y contenido. |
 | **Estimación de esfuerzo** | 3 puntos |
-| **Responsable** | -- |
+| **Responsable** | Esteban Salazar Orozco |
 
 ### Evidencias del plannig poker
 <img width="1200" height="450" alt="image" src="https://github.com/user-attachments/assets/381c4a39-1ca3-4be2-a27a-b2033cedbdf9" />
