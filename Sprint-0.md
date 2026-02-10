@@ -106,6 +106,16 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 - [Backlog](https://github.com/users/juanda151005/projects/7)
 
 ## Sprint 1 – Planning
+### HU-01 – Registro de usuario
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como **usuario nuevo**, quiero **registrarme en el sistema**, para poder acceder a sus funcionalidades. |
+| **Prioridad** | Alta |
+| **Sprint** | Sprint 1 |
+| **Criterios de Aceptación** | - El sistema permite registrar un usuario con datos obligatorios.<br>- No se permiten correos duplicados.<br>- Se muestra mensaje de confirmación al registrarse correctamente. |
+| **Estimación** | 3 puntos |
+| **Responsable** | Equipo de desarrollo |
 
 ---
 
