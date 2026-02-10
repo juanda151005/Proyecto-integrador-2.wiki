@@ -27,7 +27,7 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 |--------------|---------------------------------------------------------------|-------------------------------|
 | Santiago Sabogal Lozano | ssabogall@eafit.edu.co                                          | Líder del proyecto / Analista |
 | Juan David Velásquez Restrepo | jdvelasqu2@eafit.edu.co                                          | Desarrollador backend                 |
-| Integrante 3 | correo3@eafit.edu.co                                          | Diseñador / UX                |
+| Esteban Salazar Orozco | esalazaro@eafit.edu.co                                          | Diseñador / UX                |
 | Emmanuel Castañeda Cano | ecastanedc@eafit.edu.co                                          | Analista de negocio           |
 | Integrante 5 | correo5@eafit.edu.co                                          | Documentador / Tester         |
 
