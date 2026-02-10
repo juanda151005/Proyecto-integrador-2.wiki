@@ -34,6 +34,19 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 
 
 ## Público objetivo y contexto
+
+## Público objetivo (usuarios del sistema)
+
+**Tipo de usuario 1: Cliente interesado en adquirir el servicio.**  
+Corresponde a personas que han visto publicidad física o digital, o que se encuentran en un punto de venta de la empresa y muestran interés en adquirir servicios. Generalmente cuentan con un teléfono inteligente con acceso a WhatsApp o a un navegador web, lo que les permite interactuar con canales digitales. Este usuario valora recibir información de manera rápida y oportuna, sin necesidad de esperar a que un asesor comercial esté disponible. Además, tiene la capacidad de escanear un código QR con la cámara de su dispositivo para iniciar la comunicación con el agente virtual y explorar planes, promociones y condiciones del servicio.
+
+## Sistemas y hardware que interactúan con el sistema
+
+- **Smartphone del cliente:** Dispositivo móvil con cámara para escanear el código QR y acceso a internet para comunicarse con el agente virtual.  
+- **WhatsApp o página web del agente:** Canales digitales mediante los cuales el cliente interactúa con el Agente de Ventas en Línea, recibe información y envía sus datos.  
+- **Sistema interno de CRM de la empresa:** Plataforma donde se registran los datos del cliente, su interés en el servicio y el estado del proceso comercial (generación de leads).  
+- **Agenda de asesores comerciales humanos:** Sistema utilizado para gestionar la disponibilidad de los asesores y programar llamadas de seguimiento con los clientes interesados.
+
 ## Usuario
 <img width="1024" height="768" alt="Black and White Simple Empathy Map Brainstorm" src="https://github.com/user-attachments/assets/3767150d-6fa2-4cc7-b5e7-d4757e85117d" />
 
