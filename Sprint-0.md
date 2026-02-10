@@ -112,6 +112,88 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 # Diseño de la Arquitectura
 
 ## Alcance del MVP
+###1.1 Funcionalidades Incluidas en el MVP
+El Minimum Viable Product (MVP) del Agente de Ventas Virtual Inteligente contempla las siguientes capacidades esenciales:
+Atención al Cliente Automatizada:
+
+Interfaz conversacional mediante chatbot accesible 24/7
+Integración con WhatsApp a través de código QR
+Interfaz web responsive para acceso desde múltiples dispositivos
+Capacidad de responder preguntas frecuentes sobre servicios de Internet y TV
+
+Gestión de Información Comercial:
+
+Presentación de planes disponibles con sus características y precios
+Información sobre promociones vigentes
+Explicación de condiciones de servicio y cobertura
+
+Captura y Gestión de Leads:
+
+Recolección de datos básicos del cliente (nombre, contacto, ubicación, interés)
+Almacenamiento seguro de información en base de datos
+
+
+Sistema de Agendamiento:
+
+Programación de llamadas de seguimiento con asesores comerciales
+Selección de horarios disponibles en el siguiente día hábil
+Notificaciones automáticas al equipo comercial
+
+Panel Administrativo Básico:
+
+Visualización de leads capturados
+Consulta de agendamientos programados.
+
+Sistema funcional para validación de concepto en entorno académico
+Arquitectura preparada para escalamiento comercial posterior
+Infraestructura cloud lista para crecimiento
+
+Capacidad Inicial del MVP:
+
+Usuarios diarios: Hasta 1,000 usuarios
+Throughput: Hasta 10 mensajes por segundo
+Concurrencia: 10-30 usuarios simultáneos Patrones de Uso de Usuarios Finales:
+
+Consultas de productos: 40% de conversaciones
+
+"¿Qué planes de Internet tienen?"
+"¿Cuánto cuesta el plan de 100 Mbps?"
+
+Preguntas sobre promociones: 30% de conversaciones
+
+"¿Tienen descuentos actualmente?"
+"¿Hay promoción para nuevos clientes?"
+
+Solicitudes de contacto comercial: 30% de conversaciones
+"Quiero que me llamen"
+"Necesito contratar el servicio"
+Horarios Pico:
+Lunes a Viernes: 10:00 AM - 12:00 PM y 6:00 PM - 9:00 PM
+Fines de semana: 11:00 AM - 2:00 PM Funciones Principales de Administradores:
+
+Gestión de contenido del negocio:
+
+CRUD de productos y planes de servicio
+Actualización de promociones vigentes
+Configuración de precios
+
+Visualización de conversaciones:
+
+(Historial completo de chats por cliente)
+Búsqueda y filtrado por fecha/estado
+Exportación de conversaciones a PDF/CSV
+
+Seguimiento de clientes y leads:
+
+Visualización de nuevos leads capturados
+Actualización de estado de leads (nuevo >interesado >cerrado)
+Asignación de leads a asesores comerciales
+
+Configuración del agente conversacional:
+
+Edición de mensajes de bienvenida y despedida
+Personalización de respuestas frecuentes
+Ajuste de información del negocio en contexto de IA
 
 ## Dimensiones del sistema y requisitos no funcionales
 
