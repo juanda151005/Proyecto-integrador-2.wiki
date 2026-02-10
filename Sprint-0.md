@@ -116,6 +116,8 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 ## Dimensiones del sistema y requisitos no funcionales
 
 ## Modelado del dominio
+<img width="2412" height="2021" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/3d571d57-d16d-4f49-8761-f8ad81a150a6" />
+
 ### Caracterización del sistema y requisitos no funcionales
 **1. Usuarios esperados del sistema**
 
