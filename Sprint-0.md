@@ -160,6 +160,17 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 | **Criterios de Aceptación** | - Las respuestas contienen información real del negocio.<br>- El chatbot no inventa productos o precios. |
 | **Estimación de esfuerzo** | -- |
 | **Responsable** | -- |
+
+### FR-06 – Registro de conversaciones
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como empresa, quiero almacenar las conversaciones para análisis y seguimiento. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Diseñar modelo de base de datos.<br>- Guardar mensajes entrantes y salientes.<br>- Asociar mensajes a usuarios.  |
+| **Criterios de Aceptación** | - Todas las conversaciones quedan almacenadas.<br>- Cada mensaje incluye fecha, usuario y contenido. |
+| **Estimación de esfuerzo** | -- |
+| **Responsable** | -- |
 ---
 
 # Diseño de la Arquitectura
