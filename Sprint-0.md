@@ -310,7 +310,7 @@ Supervisa la ejecución del proceso de evaluación y consulta resultados general
 
 ---
 
-#### 4. Flujo General del MVP
+**4. Flujo General del MVP**
 
 1. El sistema evalúa la base de clientes prepago.
 2. Clasifica clientes elegibles.
