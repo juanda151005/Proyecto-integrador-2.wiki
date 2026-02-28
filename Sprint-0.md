@@ -4,21 +4,38 @@
 
 ### Problema
 
-La empresa presenta baja productividad y pérdida de ventas debido a que la atención comercial solo está disponible en horarios hábiles. Fuera de este horario, los clientes interesados en adquirir servicios de Internet o TV no reciben información ni pueden avanzar en el proceso de compra, lo que genera oportunidades de venta perdidas y frustración en los usuarios.
+# Proyecto: Sistema Inteligente de Migración de Clientes Prepago a Postpago
 
-### Solución software (resumen del sistema)
+## 🧩 Descripción del Proyecto
 
-Se propone desarrollar un Agente de Ventas Virtual Inteligente, accesible vía web o WhatsApp mediante un código QR. Este agente podrá:
+El proyecto consiste en el desarrollo de un sistema inteligente de análisis y notificación automática cuyo objetivo es identificar clientes de planes prepago con alto potencial de migración a planes postpago, contactarlos de manera automatizada y registrar su intención de cambio.
 
-Atender clientes 24/7.
+El sistema analizará periódicamente el comportamiento de los clientes (frecuencia de recargas, gasto mensual promedio, consumo de servicios y antigüedad) mediante un motor de reglas de negocio configurable. Con base en este análisis, determinará cuáles usuarios son elegibles para recibir una oferta de migración.
 
-Brindar información sobre planes, precios y promociones.
+Una vez identificado un cliente potencial, el sistema enviará una notificación automática vía WhatsApp o SMS utilizando un proveedor como Twilio, invitándolo a cambiar a un plan postpago.
 
-Resolver preguntas frecuentes.
+El flujo de interacción será simple y controlado:
 
-Recopilar datos del cliente interesado.
+- ✅ **Si el cliente responde “Sí”**, el sistema registrará su información como prospecto y almacenará sus datos en la base de datos para que un asesor comercial pueda contactarlo posteriormente y finalizar el proceso de migración.
 
-Agendar una llamada con un asesor humano en el siguiente día hábil.
+- ❌ **Si el cliente responde “No”**, el sistema registrará la respuesta y actualizará su estado como “No interesado” en el período actual. Sin embargo, el cliente podrá ser reevaluado automáticamente el mes siguiente y, si continúa cumpliendo los criterios de elegibilidad, recibirá nuevamente la oferta, brindándole una nueva oportunidad de migración en futuras campañas.
+
+Este enfoque permite una estrategia de contacto periódica, no invasiva y basada en comportamiento real del cliente.
+
+El sistema también incluirá un panel administrativo que permitirá visualizar métricas como:
+
+- Número de clientes evaluados  
+- Número de ofertas enviadas  
+- Tasa de aceptación  
+- Tasa de rechazo  
+- Total de prospectos generados  
+- Reintentos realizados por cliente  
+
+---
+
+## 🎯 Objetivo Principal
+
+Incrementar la tasa de migración de clientes prepago a postpago mediante un sistema automatizado que identifique oportunidades de negocio, envíe ofertas personalizadas, gestione reintentos mensuales y registre prospectos estructurados para su posterior gestión comercial.
 
 ## Personas y roles del proyecto
 
@@ -35,15 +52,46 @@ Agendar una llamada con un asesor humano en el siguiente día hábil.
 
 ## Público objetivo y contexto
 
-## Público objetivo (usuarios del sistema)
+## 👥 Público Objetivo
 
-**Tipo de usuario 1: Cliente interesado en adquirir el servicio.**  
-Corresponde a personas que han visto publicidad física o digital, o que se encuentran en un punto de venta de la empresa y muestran interés en adquirir servicios. Generalmente cuentan con un teléfono inteligente con acceso a WhatsApp o a un navegador web, lo que les permite interactuar con canales digitales. Este usuario valora recibir información de manera rápida y oportuna, sin necesidad de esperar a que un asesor comercial esté disponible. Además, tiene la capacidad de escanear un código QR con la cámara de su dispositivo para iniciar la comunicación con el agente virtual y explorar planes, promociones y condiciones del servicio.
+### 🏢 Público Interno (Empresa)
+
+El sistema está dirigido principalmente al área comercial y de marketing de la empresa de telecomunicaciones. 
+
+Incluye:
+
+- Gerentes comerciales
+- Analistas de negocio
+- Equipo de marketing
+- Asesores de ventas
+
+Este grupo utilizará el sistema para:
+
+- Identificar clientes con alto potencial de migración.
+- Monitorear métricas de desempeño (tasa de aceptación, rechazos, prospectos generados).
+- Gestionar prospectos interesados.
+- Optimizar campañas de conversión de prepago a postpago.
+
+El sistema les permitirá tomar decisiones basadas en datos y automatizar procesos que actualmente podrían ser manuales.
+
+---
+
+### 📱 Público Externo (Clientes Finales)
+
+El público externo está conformado por clientes de planes prepago que:
+
+- Tienen alta frecuencia de recargas.
+- Presentan un gasto mensual constante o creciente.
+- Tienen cierta antigüedad como clientes.
+- Utilizan activamente los servicios móviles.
+
+Estos usuarios representan oportunidades reales de migración a planes postpago debido a su comportamiento de consumo.
+
+El sistema busca ofrecerles una alternativa más conveniente y personalizada, sin ser invasivo, brindándoles la posibilidad de aceptar o rechazar la oferta de manera simple y directa.
 
 ## Sistemas y hardware que interactúan con el sistema
 
-- **Smartphone del cliente:** Dispositivo móvil con cámara para escanear el código QR y acceso a internet para comunicarse con el agente virtual.  
-- **WhatsApp o página web del agente:** Canales digitales mediante los cuales el cliente interactúa con el Agente de Ventas en Línea, recibe información y envía sus datos.  
+- **WhatsApp y página web del agente:** Canales digitales mediante los cuales el cliente interactúa con el Agente de Ventas en Línea, recibe información y envía sus datos.  
 - **Sistema interno de CRM de la empresa:** Plataforma donde se registran los datos del cliente, su interés en el servicio y el estado del proceso comercial (generación de leads).  
 - **Agenda de asesores comerciales humanos:** Sistema utilizado para gestionar la disponibilidad de los asesores y programar llamadas de seguimiento con los clientes interesados.
 
@@ -105,72 +153,83 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 ## Backlog del Producto
 - [Backlog](https://github.com/users/juanda151005/projects/7)
 
-## Sprint 1 – Planning
-### FR-01 – Recepción de mensajes vía WhatsApp
+## Sprint 1 – Fundamentos del Sistema de Evaluación y Notificación
+
+### FR-01 – Diseño e implementación de base de datos
 
 | Campo | Descripción |
 |------|------------|
-| **Historia de Usuario** | Como cliente, quiero enviar mensajes por WhatsApp para comunicarme con la empresa fuera del horario laboral. |
+| **Historia de Usuario** | Como empresa, quiero almacenar información estructurada de clientes prepago para poder analizarlos y evaluar su elegibilidad de migración. |
 | **Sprint** | Sprint 1 |
-| **Lista de tareas** | - Configurar cuenta y sandbox de Twilio.<br>- Crear endpoint webhook para recepción de mensajes.<br>- Validar formato y origen del mensaje.<br>- Manejar errores de recepción.  |
-| **Criterios de Aceptación** | - El sistema recibe mensajes enviados desde WhatsApp.<br>- Los mensajes llegan correctamente al backend mediante webhooks.<br>- Se gestionan errores de formato o conexión. |
-| **Estimación de esfuerzo** | 4 puntos |
-| **Responsable** | Juan David Velasquez Restrepo  |
-
-### FR-02 – Envío automático de respuestas por WhatsApp
-
-| Campo | Descripción |
-|------|------------|
-| **Historia de Usuario** | Como cliente, quiero recibir respuestas automáticas para obtener información inmediata. |
-| **Sprint** | Sprint 1 |
-| **Lista de tareas** | - Implementar envío de mensajes con la API de Twilio.<br>- Construir mensaje de respuesta automática.<br>- Validar confirmación de envío.  |
-| **Criterios de Aceptación** | - El sistema responde automáticamente a cada mensaje recibido.<br>- El usuario recibe la respuesta vía WhatsApp.<br>- El tiempo de respuesta es adecuado para una conversación casi en tiempo real. |
-| **Estimación de esfuerzo** | 3 puntos |
-| **Responsable** | Jean Paul Guillot Gallego |
-
-### FR-03 – Integración con Azure OpenAI Service
-
-| Campo | Descripción |
-|------|------------|
-| **Historia de Usuario** | Como empresa, quiero que las respuestas sean generadas por IA para atender múltiples consultas automáticamente. |
-| **Sprint** | Sprint 1 |
-| **Lista de tareas** | - Configurar credenciales de Azure OpenAI.<br>- Enviar prompts al modelo de lenguaje.<br>- Procesar respuestas del modelo.<br>- Manejar errores de la API  |
-| **Criterios de Aceptación** | - El sistema genera respuestas usando Azure OpenAI.<br>- Las respuestas son coherentes con el mensaje del usuario.<br>- Ante un error, se devuelve un mensaje controlado. |
-| **Estimación de esfuerzo** | 2 puntos |
-| **Responsable** | Santiago Sabogal Lozano |
-
-### FR-04 – Gestión de contexto conversacional
-
-| Campo | Descripción |
-|------|------------|
-| **Historia de Usuario** | Como cliente, quiero que el chatbot recuerde el contexto de la conversación para no repetir información. |
-| **Sprint** | Sprint 1 |
-| **Lista de tareas** | - Identificar conversaciones por usuario.<br>- Almacenar mensajes recientes.<br>- Enviar contexto básico al modelo de IA  |
-| **Criterios de Aceptación** | - El sistema mantiene el hilo de la conversación.<br>- Las respuestas son coherentes entre mensajes consecutivos. |
+| **Lista de tareas** | - Diseñar modelo entidad-relación.<br>- Crear tablas: clientes, recargas, evaluaciones, estados y prospectos.<br>- Implementar relaciones y llaves foráneas.<br>- Validar integridad de datos. |
+| **Criterios de Aceptación** | - Las tablas están creadas correctamente.<br>- Se pueden insertar y consultar registros.<br>- Las relaciones entre tablas funcionan sin errores. |
 | **Estimación de esfuerzo** | 5 puntos |
-| **Responsable** | Emmanuel Castañeda Cano |
+| **Responsable** | (Asignar responsable) |
 
-### FR-05 – Inyección de información del negocio en el prompt
+---
 
-| Campo | Descripción |
-|------|------------|
-| **Historia de Usuario** | Como empresa, quiero que el chatbot responda usando información real de mis servicios. |
-| **Sprint** | Sprint 1 |
-| **Lista de tareas** | - Definir estructura de información del negocio.<br>- Inyectar productos, precios y promociones en el prompt.<br>- Validar uso correcto de la información por la IA  |
-| **Criterios de Aceptación** | - Las respuestas contienen información real del negocio.<br>- El chatbot no inventa productos o precios. |
-| **Estimación de esfuerzo** | 2 puntos |
-| **Responsable** | Emmanuel Castañeda Cano |
-
-### FR-06 – Registro de conversaciones
+### FR-02 – Motor de reglas de negocio para elegibilidad
 
 | Campo | Descripción |
 |------|------------|
-| **Historia de Usuario** | Como empresa, quiero almacenar las conversaciones para análisis y seguimiento. |
+| **Historia de Usuario** | Como empresa, quiero evaluar automáticamente el comportamiento de los clientes para identificar cuáles pueden migrar a postpago. |
 | **Sprint** | Sprint 1 |
-| **Lista de tareas** | - Diseñar modelo de base de datos.<br>- Guardar mensajes entrantes y salientes.<br>- Asociar mensajes a usuarios.  |
-| **Criterios de Aceptación** | - Todas las conversaciones quedan almacenadas.<br>- Cada mensaje incluye fecha, usuario y contenido. |
+| **Lista de tareas** | - Definir criterios de evaluación (recargas, gasto promedio, antigüedad, consumo).<br>- Implementar servicio de evaluación.<br>- Permitir configuración básica de parámetros.<br>- Manejar resultados elegible / no elegible. |
+| **Criterios de Aceptación** | - El sistema evalúa clientes correctamente.<br>- Se clasifica cada cliente como elegible o no elegible.<br>- Los criterios pueden modificarse sin alterar toda la lógica. |
+| **Estimación de esfuerzo** | 5 puntos |
+| **Responsable** | (Asignar responsable) |
+
+---
+
+### FR-03 – Ejecución automática periódica de evaluación
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como empresa, quiero que el sistema evalúe clientes automáticamente cada mes sin intervención manual. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Implementar tarea programada (cron job o scheduler).<br>- Configurar periodicidad mensual.<br>- Registrar ejecución en logs.<br>- Manejar errores de ejecución. |
+| **Criterios de Aceptación** | - La evaluación se ejecuta automáticamente en la fecha programada.<br>- Se generan logs de ejecución.<br>- En caso de error, se registra y notifica. |
 | **Estimación de esfuerzo** | 3 puntos |
-| **Responsable** | Esteban Salazar Orozco |
+| **Responsable** | (Asignar responsable) |
+
+---
+
+### FR-04 – Envío automático de oferta vía WhatsApp/SMS
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como empresa, quiero enviar automáticamente una oferta de migración a los clientes elegibles. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Configurar cuenta en Twilio.<br>- Implementar envío de mensajes vía API.<br>- Crear plantilla de mensaje de oferta.<br>- Validar confirmación de entrega. |
+| **Criterios de Aceptación** | - El sistema envía mensajes solo a clientes elegibles.<br>- El cliente recibe la oferta vía WhatsApp o SMS.<br>- Se registra el estado del envío. |
+| **Estimación de esfuerzo** | 4 puntos |
+| **Responsable** | (Asignar responsable) |
+
+---
+
+### FR-05 – Registro de respuestas del cliente
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como empresa, quiero registrar si el cliente acepta o rechaza la oferta para hacer seguimiento comercial. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Crear endpoint webhook para recibir respuestas.<br>- Validar respuesta (“Sí” / “No”).<br>- Actualizar estado del cliente.<br>- Guardar histórico de respuestas. |
+| **Criterios de Aceptación** | - El sistema recibe respuestas correctamente.<br>- Se actualiza el estado del cliente según su decisión.<br>- Las respuestas quedan almacenadas con fecha y hora. |
+| **Estimación de esfuerzo** | 4 puntos |
+| **Responsable** | (Asignar responsable) |
+
+---
+
+### FR-06 – Gestión de prospectos interesados
+
+| Campo | Descripción |
+|------|------------|
+| **Historia de Usuario** | Como asesor comercial, quiero acceder a la lista de clientes que aceptaron la oferta para contactarlos. |
+| **Sprint** | Sprint 1 |
+| **Lista de tareas** | - Crear tabla de prospectos.<br>- Registrar automáticamente clientes que respondan “Sí”.<br>- Crear consulta/listado básico de prospectos. |
+| **Criterios de Aceptación** | - Los clientes que aceptan se almacenan como prospectos.<br>- Se puede consultar el listado de interesados.<br>- Cada registro incluye datos de contacto y fecha de aceptación. |
+| **Estimación de esfuerzo** | 3 puntos |
+| **Responsable** | (Asignar responsable) |
 
 ### Evidencias del plannig poker
 <img width="1200" height="450" alt="image" src="https://github.com/user-attachments/assets/381c4a39-1ca3-4be2-a27a-b2033cedbdf9" />
@@ -180,80 +239,171 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 # Diseño de la Arquitectura
 
 ## Alcance del MVP
-**1.1** Funcionalidades Incluidas en el MVP. 
-El Minimum Viable Product (MVP) del Agente de Ventas Virtual Inteligente contempla las siguientes capacidades esenciales: 
-**Atención al Cliente Automatizada:**
-- Interfaz conversacional mediante chatbot accesible 24/7
-- Integración con WhatsApp a través de código QR
-- Interfaz web responsive para acceso desde múltiples dispositivos
-- Capacidad de responder preguntas frecuentes sobre servicios de Internet y TV
+# 🚀 MVP – Sistema Inteligente de Migración de Clientes Prepago a Postpago
 
-**Gestión de Información Comercial:**
-- Presentación de planes disponibles con sus características y precios
-- Información sobre promociones vigentes
-- Explicación de condiciones de servicio y cobertura
+---
 
-**Captura y Gestión de Leads:**
-- Recolección de datos básicos del cliente (nombre, contacto, ubicación, interés)
-- Almacenamiento seguro de información en base de datos
+## 1. Contexto del MVP
 
+El sistema está diseñado para una empresa de telecomunicaciones con una base activa de clientes en modalidad prepago.
 
-**Sistema de Agendamiento:**
-- Programación de llamadas de seguimiento con asesores comerciales
-- Selección de horarios disponibles en el siguiente día hábil
-- Notificaciones automáticas al equipo comercial
+Se ha identificado que un segmento de estos clientes presenta patrones de consumo estables (recargas frecuentes, gasto mensual constante y antigüedad significativa) que los convierten en candidatos potenciales para migrar a planes postpago.
 
-**Panel Administrativo Básico:**
-- Visualización de leads capturados
-- Consulta de agendamientos programados.
+Actualmente, la empresa no cuenta con un mecanismo automatizado para:
 
-**1.2**
-- Sistema funcional para validación de concepto en entorno académico
-- Arquitectura preparada para escalamiento comercial posterior
-- Infraestructura cloud lista para crecimiento
+- Identificar sistemáticamente estos clientes.
+- Contactarlos de forma proactiva.
+- Medir su intención de migración.
 
-**Capacidad Inicial del MVP:**
-- Usuarios diarios: Hasta 1,000 usuarios
-- Throughput: Hasta 10 mensajes por segundo
-- Concurrencia: 10-30 usuarios simultáneos Patrones de Uso de Usuarios Finales:
+El MVP busca validar que un sistema automatizado puede generar prospectos reales y medibles para el área comercial.
 
-**Consultas de productos:** 40% de conversaciones
+---
 
-- "¿Qué planes de Internet tienen?"
-- "¿Cuánto cuesta el plan de 100 Mbps?"
+# 2. Funcionalidades Incluidas en el MVP
 
-**Preguntas sobre promociones: 30% de conversaciones**
+## 2.1 Evaluación Automatizada de Clientes
 
-- "¿Tienen descuentos actualmente?"
-- "¿Hay promoción para nuevos clientes?"
+- Base de datos estructurada de clientes prepago.
+- Motor básico de reglas de negocio (hardcodeado en esta fase).
+- Clasificación automática:
+  - Elegible
+  - No elegible
+- Ejecución periódica mediante proceso programado (mensual o manual).
 
-**Solicitudes de contacto comercial:** 30% de conversaciones
-- "Quiero que me llamen"
-- "Necesito contratar el servicio"
-**Horarios Pico:**
-- Lunes a Viernes: 10:00 AM - 12:00 PM y 6:00 PM - 9:00 PM
-- Fines de semana: 11:00 AM - 2:00 PM Funciones Principales de Administradores:
+---
 
-**Gestión de contenido del negocio:**
-- CRUD de productos y planes de servicio
-- Actualización de promociones vigentes
-- Configuración de precios
+## 2.2 Envío Automático de Oferta
 
-**Visualización de conversaciones:**
-- (Historial completo de chats por cliente)
-- Búsqueda y filtrado por fecha/estado
-- Exportación de conversaciones a PDF/CSV
+- Integración con proveedor de mensajería (WhatsApp o SMS).
+- Envío automático únicamente a clientes elegibles.
+- Registro de estado del mensaje:
+  - Enviado
+  - Entregado
+  - Fallido
 
-**Seguimiento de clientes y leads:**
-- Visualización de nuevos leads capturados
-- Actualización de estado de leads (nuevo >interesado >cerrado)
-- Asignación de leads a asesores comerciales
+Mensaje tipo:
 
-**Configuración del agente conversacional:**
-- Edición de mensajes de bienvenida y despedida
-- Personalización de respuestas frecuentes
-- Ajuste de información del negocio en contexto de IA
+> "Hemos notado que puedes beneficiarte de un plan postpago. ¿Te interesa cambiar? Responde SI o NO."
 
+---
+
+## 2.3 Recepción y Registro de Respuestas
+
+- Webhook para recepción de mensajes entrantes.
+- Validación de respuestas:
+  - “SI” → Prospecto interesado
+  - “NO” → No interesado
+- Actualización automática del estado del cliente.
+- Registro con fecha y hora.
+
+---
+
+## 2.4 Generación de Prospectos
+
+- Creación automática de registro en tabla de prospectos.
+- Consulta básica de clientes interesados.
+- Exportación simple (consulta o archivo).
+
+---
+
+# 3. Roles del Sistema
+
+## 📱 Cliente Prepago
+Recibe la oferta automática y decide aceptar o rechazar la migración.
+
+## 👨‍💼 Asesor Comercial
+Accede al listado de prospectos generados y realiza contacto manual para cerrar la migración.
+
+## 👨‍💻 Administrador del Sistema
+Supervisa la ejecución del proceso de evaluación y consulta resultados generales.
+
+---
+
+# 4. Flujo General del MVP
+
+1. El sistema evalúa la base de clientes prepago.
+2. Clasifica clientes elegibles.
+3. Envía oferta automática vía WhatsApp o SMS.
+4. Recibe respuesta del cliente.
+5. Registra aceptación o rechazo.
+6. Genera listado de prospectos.
+7. El asesor comercial contacta y gestiona el cierre.
+
+---
+
+# 5. Arquitectura Mínima del MVP
+
+- Base de datos relacional.
+- Backend con:
+  - Endpoint de evaluación.
+  - Endpoint webhook de respuesta.
+- Integración con API de mensajería.
+- Proceso programado (cron o scheduler).
+- Sistema básico de logs.
+
+---
+
+# 6. Capacidad Inicial del MVP
+
+- Clientes evaluados por ciclo: Hasta 10,000.
+- Mensajes enviados por campaña: Hasta 2,000.
+- Procesamiento por lote: Ejecución mensual.
+- Tiempo máximo de evaluación: 30 minutos por ciclo.
+- Concurrencia estimada: Baja (procesamiento batch).
+- Throughput requerido: Bajo (envío progresivo de mensajes).
+
+---
+
+# 7. Métricas de Validación del MVP
+
+## 7.1 Métricas Operativas
+
+- Tasa de entrega de mensajes (% enviados correctamente).
+- Tiempo promedio de procesamiento por campaña.
+- Tasa de respuesta (% clientes que responden).
+
+## 7.2 Métricas de Negocio
+
+- Tasa de aceptación (% clientes que responden “SI”).
+- Número de prospectos generados por campaña.
+- Costo por prospecto generado.
+- Conversión final a postpago (seguimiento manual).
+
+---
+
+# 8. Criterios de Éxito del MVP
+
+El MVP se considera validado si:
+
+- La tasa de aceptación supera el X% definido por negocio.
+- El costo por prospecto es menor que el costo de adquisición tradicional.
+- Se generan prospectos reales y contactables para el equipo comercial.
+- El sistema ejecuta campañas sin fallos críticos.
+
+---
+
+# 9. Alcance Fuera del MVP (Fase Posterior)
+
+- Panel administrativo avanzado.
+- Métricas gráficas en tiempo real.
+- Reintentos automáticos mensuales.
+- Segmentación avanzada.
+- Modelos predictivos con IA.
+- Integración directa con CRM.
+- Automatización con herramientas externas.
+- Motor de reglas configurable dinámicamente.
+
+---
+
+# 🎯 Definición Estratégica del MVP
+
+Este MVP no busca optimización avanzada ni automatización total.
+
+Busca validar el modelo de negocio:
+
+> ¿Es rentable automatizar la identificación y contacto de clientes prepago para migrarlos a postpago?
+
+Si la respuesta es positiva, el sistema puede escalarse técnica y comercialmente para luego automatizar mas de este mismo proceso y solo sea una conversacion con el chatbot de alguna forma quitando todo lo manual de este proceso.
 ## Dimensiones del sistema y requisitos no funcionales
 
 ## Modelado del dominio
@@ -400,14 +550,6 @@ El Minimum Viable Product (MVP) del Agente de Ventas Virtual Inteligente contemp
 **Ubicación:** Azure Static Web Apps  
 **Tecnología:** React 18.x + TypeScript + Ant Design
 
-### Responsabilidades:
-- Dashboard con métricas en tiempo real (F-17)
-- Gestión completa de leads: creación, actualización, asignación (F-07, F-08, F-19)
-- Visualización de conversaciones e historial de mensajes (F-10)
-- Generación y exportación de reportes diarios en CSV/PDF (F-11)
-- Configuración de planes, promociones y parámetros del sistema (F-20)
-- Autenticación con JWT y control de acceso basado en roles (F-15, F-16)
-
 ### Tecnologías Utilizadas:
 
 | Tecnología | Versión | Justificación |
@@ -422,21 +564,6 @@ El Minimum Viable Product (MVP) del Agente de Ventas Virtual Inteligente contemp
 ### Interfaces:
 - **Consume:** API REST del Backend Core (formato JSON con autenticación JWT)
 - **Expone:** Interfaz web responsive accesible desde navegadores modernos
-
-## COMPONENTE 2: Backend Core
-
-**Capa:** Lógica de Negocio  
-**Ubicación:** Azure App Service  
-**Tecnología:** Node.js 18 LTS + Express + TypeScript + Sequelize ORM
-
-### Responsabilidades:
-- Orquestación de toda la lógica de negocio del sistema
-- Gestión de autenticación mediante JWT y autorización por roles (F-12, F-15, F-16)
-- Recepción y procesamiento de mensajes desde WhatsApp (F-01, F-06)
-- Coordinación con AI Service para generación de respuestas
-- Gestión completa de leads: identificación, clasificación y asignación (F-07, F-08, F-19)
-- Generación de reportes y registro de métricas (F-11, F-14)
-- Validación de datos de entrada y manejo centralizado de errores
 
 ### Arquitectura Interna:
 
@@ -531,23 +658,129 @@ El Minimum Viable Product (MVP) del Agente de Ventas Virtual Inteligente contemp
 - Envío de respuestas automáticas a usuarios vía Twilio API (F-02)
 - Manejo de estados de entrega de mensajes
 
-### Flujo de Mensajería:
+### Flujo de Solución:
 
-**Recepción:**
-1. Usuario envía mensaje en WhatsApp
-2. Twilio recibe el mensaje
-3. Twilio dispara webhook POST al backend
-4. WhatsApp Gateway valida firma de seguridad
-5. Extrae datos del mensaje
-6. Envía al Backend Core para procesamiento
 
-**Envío:**
-1. Backend Core genera respuesta
-2. WhatsApp Gateway recibe solicitud de envío
-3. Llama a Twilio API para enviar mensaje
-4. Twilio entrega mensaje al usuario
-5. Retorna estado de envío
+**1) Preparación de Datos**
 
+1. Se cargan los datos de clientes prepago en la base de datos.
+2. Se almacenan variables clave:
+   - Número telefónico
+   - Frecuencia de recarga
+   - Gasto mensual promedio
+   - Consumo de servicios
+   - Antigüedad
+3. Los datos quedan listos para ser evaluados por el sistema.
+
+---
+
+**2) Ejecución del Proceso de Evaluación**
+
+1. Se activa el proceso programado (mensual o manual).
+2. El sistema ejecuta el motor de reglas de negocio.
+3. Cada cliente es clasificado como:
+   - **Elegible**
+   - **No elegible**
+4. Se registra el resultado de la evaluación en la base de datos.
+
+---
+
+**3) Identificación de Clientes Elegibles**
+
+1. El sistema filtra los clientes clasificados como **Elegibles**.
+2. Se genera una lista temporal de clientes aptos para recibir la oferta.
+3. Se valida que el cliente no haya sido contactado recientemente (según reglas del MVP).
+
+---
+
+**4) Envío Automático de Oferta**
+
+1. El sistema envía mensaje automático vía WhatsApp o SMS.
+2. El mensaje contiene:
+   - Información breve de la oferta.
+   - Instrucción clara para responder “SI” o “NO”.
+3. Se registra el estado del envío:
+   - Enviado
+   - Entregado
+   - Fallido
+
+---
+
+**5) Recepción de Respuesta del Cliente**
+
+1. El cliente responde al mensaje recibido.
+2. El sistema recibe la respuesta mediante webhook.
+3. Se valida el contenido del mensaje:
+   - Si responde **“SI”**
+   - Si responde **“NO”**
+   - Si la respuesta es inválida (mensaje no reconocido)
+
+---
+
+**6) Procesamiento de la Respuesta**
+
+### Caso 1: Cliente responde “SI”
+
+1. Se actualiza su estado a **Prospecto interesado**.
+2. Se registra fecha y hora de aceptación.
+3. Se almacena en la tabla de prospectos.
+4. Se notifica al equipo comercial (si aplica en el MVP).
+
+### Caso 2: Cliente responde “NO”
+
+1. Se actualiza su estado a **No interesado**.
+2. Se registra fecha y hora de rechazo.
+3. Podrá ser reevaluado en el siguiente ciclo mensual.
+
+---
+
+**7) Generación de Prospectos**
+
+1. Se consolida la lista de clientes interesados.
+2. El asesor comercial accede al listado.
+3. Se realiza contacto manual para:
+   - Confirmar interés
+   - Explicar condiciones
+   - Finalizar migración
+
+---
+
+**8) Cierre del Proceso**
+
+1. El equipo comercial gestiona la conversión.
+2. Se pueden registrar resultados finales:
+   - Migración exitosa
+   - Cliente desistió
+   - No contactado
+
+---
+
+**Resumen Visual del Flujo**
+
+Evaluación de clientes  
+        ↓  
+Clasificación (Elegible / No elegible)  
+        ↓  
+Envío de oferta automática  
+        ↓  
+Recepción de respuesta  
+        ↓  
+Registro de decisión  
+        ↓  
+Generación de prospectos  
+        ↓  
+Gestión comercial  
+
+---
+
+**Resultado Final**
+
+El sistema transforma datos de comportamiento en oportunidades comerciales concretas, permitiendo:
+
+- Contacto automatizado
+- Registro estructurado de intención
+- Generación de prospectos medibles
+- Validación del modelo de migración prepago a postpago
 ### Configuración Requerida:
 
 | Variable | Descripción |
@@ -622,31 +855,6 @@ El sistema construye prompts con cuatro componentes:
 | AZURE_OPENAI_DEPLOYMENT | Nombre del deployment (gpt-35-turbo) |
 | AZURE_OPENAI_API_VERSION | Versión de API (2023-05-15) |
 
-### Flujo de Procesamiento:
-
-1. Backend Core recibe mensaje del usuario
-2. Consulta Redis para obtener historial conversacional
-3. Consulta PostgreSQL para obtener planes y promociones actualizadas
-4. AI Service construye prompt completo
-5. Llama a Azure OpenAI API
-6. Azure OpenAI procesa y genera respuesta (latencia: 1.5-4 segundos)
-7. AI Service recibe respuesta con metadatos (tokens, latencia)
-8. Retorna respuesta al Backend Core
-9. Backend Core guarda en BD y actualiza contexto en Redis
-
-## COMPONENTE 5: Notification Service
-
-**Capa:** Servicios Especializados  
-**Ubicación:** Integrado en Backend Core  
-**Tecnología:** Nodemailer 6.x + Azure SendGrid + Handlebars
-
-### Responsabilidades:
-- Envío de notificaciones por email a asesores comerciales
-- Alertas de nuevos leads asignados (F-13)
-- Recordatorios de leads que requieren seguimiento
-- Templates HTML profesionales personalizados
-- Cola de reintentos para mensajes fallidos
-
 ### Tipos de Notificaciones:
 
 | Tipo | Destinatario | Trigger |
@@ -654,15 +862,9 @@ El sistema construye prompts con cuatro componentes:
 | Nuevo lead asignado | Asesor específico | Lead asignado manualmente |
 | Seguimiento requerido | Asesor asignado | Lead sin contacto >48 horas |
 | Escalamiento a humano | Equipo comercial | Conversación marcada para seguimiento manual |
-| Reporte diario | Supervisor/Administrador | Automático a las 8:00 AM |
+| Reporte diario | Supervisor/Administrador | A las 8:00 AM |
 
 ### Tecnologías Utilizadas:
-
-| Tecnología | Propósito |
-|------------|-----------|
-| Nodemailer | Biblioteca para envío de emails |
-| Azure SendGrid | Servicio de email transaccional |
-| Handlebars | Motor de templates HTML |
 
 ## COMPONENTE 6: PostgreSQL / Azure SQL Database
 
@@ -676,21 +878,6 @@ El sistema construye prompts con cuatro componentes:
 - Ejecución de transacciones ACID para operaciones críticas
 - Consultas eficientes mediante índices optimizados
 - Backups automáticos diarios con retención de 30 días (NF-04)
-
-### Tablas Principales:
-
-| Tabla | Descripción | Registros Estimados/Mes |
-|-------|-------------|-------------------------|
-| customers | Clientes que han interactuado | ~400 |
-| conversations | Sesiones de chat | ~5,000 |
-| messages | Mensajes individuales | ~15,000 |
-| leads | Leads comerciales capturados | ~1,000 |
-| service_plans | Planes de servicio ofrecidos | ~10-20 |
-| promotions | Promociones vigentes | ~5-10 |
-| advisors | Asesores comerciales | ~5-10 |
-| admin_users | Usuarios del panel administrativo | ~5-10 |
-| system_config | Configuración del sistema | ~20-30 parámetros |
-| metrics | Métricas diarias agregadas | ~30 |
 
 ### Estrategia de Base de Datos por Ambiente:
 
@@ -728,27 +915,6 @@ El sistema construye prompts con cuatro componentes:
 | RPO (Recovery Point Objective) | < 24 horas |
 | RTO (Recovery Time Objective) | < 4 horas |
 | Tipo | Backup completo |
-## COMPONENTE 7: Redis
-
-**Capa:** Datos y Caché  
-**Ubicación:** Azure Cache for Redis  
-**Tecnología:** Redis 7.x con cliente ioredis
-
-### Responsabilidades:
-- Almacenamiento de contexto conversacional temporal (F-04)
-- Caché de planes de servicio y promociones activas
-- Gestión de sesiones de usuario (opcional)
-- Rate limiting para prevención de abuso
-
-### Estructuras de Datos:
-
-| Clave | Tipo | TTL | Contenido |
-|-------|------|-----|-----------|
-| conversation:{userId} | String (JSON) | 30 min | Historial de conversación |
-| service_plans:active | String (JSON) | 1 hora | Lista de planes activos |
-| promotions:active | String (JSON) | 1 hora | Lista de promociones vigentes |
-| session:{sessionId} | Hash | 24 horas | Datos de sesión web |
-| rate_limit:{ip} | String | 1 min | Contador de peticiones |
 
 ### Beneficios vs PostgreSQL:
 
@@ -758,92 +924,6 @@ El sistema construye prompts con cuatro componentes:
 | Tipo de datos | Volátiles (TTL automático) | Persistentes |
 | Uso principal | Caché, sesiones | Datos definitivos |
 | Costo de consulta | Muy bajo | Moderado |
-
-### Configuración:
-
-| Tier Recomendado | Capacidad | Uso |
-|------------------|-----------|-----|
-| Basic C0 (MVP) | 250 MB | 30 conversaciones simultáneas |
-| Standard C1 (Producción) | 1 GB | 200+ conversaciones simultáneas |
-## COMPONENTE 8: Azure Services (Servicios de Soporte)
-
-**Capa:** Servicios Externos / Infraestructura  
-**Ubicación:** Microsoft Azure (PaaS)
-
-### Subcomponentes:
-
-#### 8.1. Azure Key Vault
-
-**Responsabilidad:** Gestión segura de secretos y API keys
-
-| Secreto Almacenado | Uso |
-|--------------------|-----|
-| Twilio Account SID | Autenticación con Twilio |
-| Twilio Auth Token | Autenticación con Twilio |
-| Azure OpenAI API Key | Llamadas a servicio de IA |
-| Database Connection String | Conexión a PostgreSQL |
-| JWT Secret | Firma de tokens |
-| SendGrid API Key | Envío de emails |
-
-**Beneficios:**
-- Rotación automática de secretos
-- Auditoría de accesos
-- Control de permisos granular
-- Integración nativa con App Service
-
-#### 8.2. Azure Application Insights
-
-**Responsabilidad:** Telemetría, APM y trazabilidad (NF-09)
-
-**Datos Recolectados:**
-- Logs estructurados de aplicación
-- Métricas de rendimiento (latencia, throughput)
-- Trazas distribuidas de requests
-- Excepciones y errores
-- Eventos personalizados (mensaje procesado, lead creado)
-
-**Trazabilidad de Mensajes:**
-- Cada mensaje tiene conversation_id único
-- Cada interacción tiene message_id único
-- Correlation ID permite seguir flujo completo
-- Logs incluyen timestamps precisos (ISO 8601)
-
-#### 8.3. Azure Monitor
-
-**Responsabilidad:** Monitoreo de infraestructura y alertas
-
-**Dashboards Configurados:**
-- Disponibilidad del sistema (uptime)
-- Consumo de recursos (CPU, RAM)
-- Tráfico de red
-- Latencia de base de datos
-
-**Alertas Críticas:**
-- Disponibilidad < 99% en 5 minutos
-- Tasa de errores > 5% en 10 minutos
-- Latencia promedio > 8 segundos
-- Tokens de OpenAI > umbral mensual
-
-#### 8.4. Azure SendGrid
-
-**Responsabilidad:** Envío de emails transaccionales
-
-| Métrica | Valor |
-|---------|-------|
-| Tier | Free (25,000 emails/mes) |
-| Deliverability | > 98% |
-| Latencia | < 2 segundos |
-| Reintentos | Automático (3 intentos) |
-
-#### 8.5. Azure Blob Storage
-
-**Responsabilidad:** Almacenamiento de archivos
-
-**Contenido Almacenado:**
-- Reportes exportados (CSV, PDF)
-- Logs históricos
-- Backups manuales
-- Archivos de configuración
 
 ---
 
