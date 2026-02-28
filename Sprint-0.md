@@ -795,6 +795,7 @@ Un **backend monolítico modular**, donde:
 **📦 Estructura General del Proyecto**
 
 
+```plaintext
 src/
 │
 ├── routes/
@@ -807,6 +808,7 @@ src/
 ├── utils/
 ├── config/
 └── app.js
+```
 
 ---
 
