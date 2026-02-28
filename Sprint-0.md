@@ -2,11 +2,9 @@
 
 ## Descripción del problema y su solución software
 
-### Problema
+**Proyecto: Sistema Inteligente de Migración de Clientes Prepago a Postpago**
 
-# Proyecto: Sistema Inteligente de Migración de Clientes Prepago a Postpago
-
-## 🧩 Descripción del Proyecto
+**🧩 Descripción del Proyecto**
 
 El proyecto consiste en el desarrollo de un sistema inteligente de análisis y notificación automática cuyo objetivo es identificar clientes de planes prepago con alto potencial de migración a planes postpago, contactarlos de manera automatizada y registrar su intención de cambio.
 
@@ -33,11 +31,11 @@ El sistema también incluirá un panel administrativo que permitirá visualizar 
 
 ---
 
-## 🎯 Objetivo Principal
+**🎯 Objetivo Principal**
 
 Incrementar la tasa de migración de clientes prepago a postpago mediante un sistema automatizado que identifique oportunidades de negocio, envíe ofertas personalizadas, gestione reintentos mensuales y registre prospectos estructurados para su posterior gestión comercial.
 
-## Personas y roles del proyecto
+### Personas y roles del proyecto
 
 
 | Nombre       | Correo institucional                                          | Rol en el proyecto            |
@@ -51,10 +49,7 @@ Incrementar la tasa de migración de clientes prepago a postpago mediante un sis
 
 
 ## Público objetivo y contexto
-
-## 👥 Público Objetivo
-
-### 🏢 Público Interno (Empresa)
+**🏢 Público Interno (Empresa)**
 
 El sistema está dirigido principalmente al área comercial y de marketing de la empresa de telecomunicaciones. 
 
@@ -76,7 +71,7 @@ El sistema les permitirá tomar decisiones basadas en datos y automatizar proces
 
 ---
 
-### 📱 Público Externo (Clientes Finales)
+**📱 Público Externo (Clientes Finales)**
 
 El público externo está conformado por clientes de planes prepago que:
 
@@ -89,19 +84,17 @@ Estos usuarios representan oportunidades reales de migración a planes postpago 
 
 El sistema busca ofrecerles una alternativa más conveniente y personalizada, sin ser invasivo, brindándoles la posibilidad de aceptar o rechazar la oferta de manera simple y directa.
 
-## Sistemas y hardware que interactúan con el sistema
+**Sistemas y hardware que interactúan con el sistema**
 
 - **WhatsApp y página web del agente:** Canales digitales mediante los cuales el cliente interactúa con el Agente de Ventas en Línea, recibe información y envía sus datos.  
 - **Sistema interno de CRM de la empresa:** Plataforma donde se registran los datos del cliente, su interés en el servicio y el estado del proceso comercial (generación de leads).  
 - **Agenda de asesores comerciales humanos:** Sistema utilizado para gestionar la disponibilidad de los asesores y programar llamadas de seguimiento con los clientes interesados.
 
-## Usuario
+### Usuario
 <img width="1024" height="768" alt="Black and White Simple Empathy Map Brainstorm" src="https://github.com/user-attachments/assets/3767150d-6fa2-4cc7-b5e7-d4757e85117d" />
 
 ### Administrador
 <img width="1024" height="768" alt="Diagrama de empatia desde el punto de vista del administrador" src="https://github.com/user-attachments/assets/f6250fbe-acaf-4ad6-a3b7-531280d19481" />
-
-
 
 ### Descripción del proceso de interacción
 <img width="1920" height="1080" alt="Texto del párrafo" src="https://github.com/user-attachments/assets/0ea48137-ff44-4439-b73b-7e2c2eaedce4" />
@@ -119,18 +112,16 @@ El sistema busca ofrecerles una alternativa más conveniente y personalizada, si
 - **Lead:** Cliente potencial interesado en un servicio.  
 - **Canal digital:** Medio de comunicación como WhatsApp o página web.
 
-
-
 ---
 
 # Sección 2. Determinación de necesidades
 
-## Requisitos funcionales
+**Requisitos funcionales**
 Los requisitos, se determinaron, a parti de la reunion hecho con el product owner y luego una reunion entre todos los integrantes del equipo que podian estar en ese momento, ademas utilizamos una pagina llamada [planing poker](https://planningpokeronline.com/nmCkYyaPPYJP0msuFBSd/), la cual permite determinar que tan importantes son los requisitos.
 
 <img width="1173" height="642" alt="image" src="https://github.com/user-attachments/assets/6b0351de-0d8c-47e9-b13d-ad9bbdbf2080" />
 
-## Análisis de la competencia
+**Análisis de la competencia**
 
 | Aplicación | Empresa    | Costo típico                    | Enfoque                      | Diferencia principal con la solución propuesta                                  |
 | ---------- | ---------- | ------------------------------- | ---------------------------- | -------------------------------------------------------------------------------- |
@@ -153,9 +144,9 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 ## Backlog del Producto
 - [Backlog](https://github.com/users/juanda151005/projects/7)
 
-## Sprint 1 – Fundamentos del Sistema de Evaluación y Notificación
+### Sprint 1 – Fundamentos del Sistema de Evaluación y Notificación
 
-### FR-01 – Diseño e implementación de base de datos
+**FR-01 – Diseño e implementación de base de datos**
 
 | Campo | Descripción |
 |------|------------|
@@ -168,7 +159,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ---
 
-### FR-02 – Motor de reglas de negocio para elegibilidad
+**FR-02 – Motor de reglas de negocio para elegibilidad**
 
 | Campo | Descripción |
 |------|------------|
@@ -181,7 +172,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ---
 
-### FR-03 – Ejecución automática periódica de evaluación
+**FR-03 – Ejecución automática periódica de evaluación**
 
 | Campo | Descripción |
 |------|------------|
@@ -194,7 +185,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ---
 
-### FR-04 – Envío automático de oferta vía WhatsApp/SMS
+**FR-04 – Envío automático de oferta vía WhatsApp/SMS**
 
 | Campo | Descripción |
 |------|------------|
@@ -207,7 +198,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ---
 
-### FR-05 – Registro de respuestas del cliente
+**FR-05 – Registro de respuestas del cliente**
 
 | Campo | Descripción |
 |------|------------|
@@ -220,7 +211,7 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 
 ---
 
-### FR-06 – Gestión de prospectos interesados
+**FR-06 – Gestión de prospectos interesados**
 
 | Campo | Descripción |
 |------|------------|
@@ -239,11 +230,11 @@ Las tres aplicaciones tienen funcionalidades similares al proyecto — como chat
 # Diseño de la Arquitectura
 
 ## Alcance del MVP
-# 🚀 MVP – Sistema Inteligente de Migración de Clientes Prepago a Postpago
+**🚀 MVP – Sistema Inteligente de Migración de Clientes Prepago a Postpago**
 
 ---
 
-## 1. Contexto del MVP
+**1. Contexto del MVP**
 
 El sistema está diseñado para una empresa de telecomunicaciones con una base activa de clientes en modalidad prepago.
 
@@ -259,9 +250,9 @@ El MVP busca validar que un sistema automatizado puede generar prospectos reales
 
 ---
 
-# 2. Funcionalidades Incluidas en el MVP
+**2. Funcionalidades Incluidas en el MVP**
 
-## 2.1 Evaluación Automatizada de Clientes
+**2.1 Evaluación Automatizada de Clientes**
 
 - Base de datos estructurada de clientes prepago.
 - Motor básico de reglas de negocio (hardcodeado en esta fase).
@@ -272,7 +263,7 @@ El MVP busca validar que un sistema automatizado puede generar prospectos reales
 
 ---
 
-## 2.2 Envío Automático de Oferta
+**2.2 Envío Automático de Oferta**
 
 - Integración con proveedor de mensajería (WhatsApp o SMS).
 - Envío automático únicamente a clientes elegibles.
@@ -287,7 +278,7 @@ Mensaje tipo:
 
 ---
 
-## 2.3 Recepción y Registro de Respuestas
+**2.3 Recepción y Registro de Respuestas**
 
 - Webhook para recepción de mensajes entrantes.
 - Validación de respuestas:
@@ -298,7 +289,7 @@ Mensaje tipo:
 
 ---
 
-## 2.4 Generación de Prospectos
+**2.4 Generación de Prospectos**
 
 - Creación automática de registro en tabla de prospectos.
 - Consulta básica de clientes interesados.
@@ -306,20 +297,20 @@ Mensaje tipo:
 
 ---
 
-# 3. Roles del Sistema
+**3. Roles del Sistema**
 
-## 📱 Cliente Prepago
+**📱 Cliente Prepago**
 Recibe la oferta automática y decide aceptar o rechazar la migración.
 
-## 👨‍💼 Asesor Comercial
+**👨‍💼 Asesor Comercial**
 Accede al listado de prospectos generados y realiza contacto manual para cerrar la migración.
 
-## 👨‍💻 Administrador del Sistema
+**👨‍💻 Administrador del Sistema**
 Supervisa la ejecución del proceso de evaluación y consulta resultados generales.
 
 ---
 
-# 4. Flujo General del MVP
+#### 4. Flujo General del MVP
 
 1. El sistema evalúa la base de clientes prepago.
 2. Clasifica clientes elegibles.
@@ -331,7 +322,7 @@ Supervisa la ejecución del proceso de evaluación y consulta resultados general
 
 ---
 
-# 5. Arquitectura Mínima del MVP
+**5. Arquitectura Mínima del MVP**
 
 - Base de datos relacional.
 - Backend con:
@@ -343,7 +334,7 @@ Supervisa la ejecución del proceso de evaluación y consulta resultados general
 
 ---
 
-# 6. Capacidad Inicial del MVP
+**6. Capacidad Inicial del MVP**
 
 - Clientes evaluados por ciclo: Hasta 10,000.
 - Mensajes enviados por campaña: Hasta 2,000.
@@ -354,15 +345,15 @@ Supervisa la ejecución del proceso de evaluación y consulta resultados general
 
 ---
 
-# 7. Métricas de Validación del MVP
+**7. Métricas de Validación del MVP**
 
-## 7.1 Métricas Operativas
+**7.1 Métricas Operativas**
 
 - Tasa de entrega de mensajes (% enviados correctamente).
 - Tiempo promedio de procesamiento por campaña.
 - Tasa de respuesta (% clientes que responden).
 
-## 7.2 Métricas de Negocio
+**7.2 Métricas de Negocio**
 
 - Tasa de aceptación (% clientes que responden “SI”).
 - Número de prospectos generados por campaña.
@@ -371,7 +362,7 @@ Supervisa la ejecución del proceso de evaluación y consulta resultados general
 
 ---
 
-# 8. Criterios de Éxito del MVP
+**8. Criterios de Éxito del MVP**
 
 El MVP se considera validado si:
 
@@ -382,7 +373,7 @@ El MVP se considera validado si:
 
 ---
 
-# 9. Alcance Fuera del MVP (Fase Posterior)
+**9. Alcance Fuera del MVP (Fase Posterior)**
 
 - Panel administrativo avanzado.
 - Métricas gráficas en tiempo real.
@@ -394,18 +385,6 @@ El MVP se considera validado si:
 - Motor de reglas configurable dinámicamente.
 
 ---
-
-# 🎯 Definición Estratégica del MVP
-
-Este MVP no busca optimización avanzada ni automatización total.
-
-Busca validar el modelo de negocio:
-
-> ¿Es rentable automatizar la identificación y contacto de clientes prepago para migrarlos a postpago?
-
-Si la respuesta es positiva, el sistema puede escalarse técnica y comercialmente para luego automatizar mas de este mismo proceso y solo sea una conversacion con el chatbot de alguna forma quitando todo lo manual de este proceso.
-## Dimensiones del sistema y requisitos no funcionales
-
 ## Modelado del dominio
 [Diagrama modelado del dominio](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=auto#R%3Cmxfile%3E%3Cdiagram%20name%3D%22P%C3%A1gina-1%22%20id%3D%22_CZDCQsZXoi9ec72b6ad%22%3E7V1rc6O4tv01qUrfqnQBNn58xI%2F0%2BFTspOwk03O%2F3FKMYqsbkA%2BPPObXX0kgDELGBIPtpDlnKm2EECAtLZb2lrYuWkP77YcLNuspNqF1oSnm20VrdKFpra6ikH9oynuYovVavTBl5SIzTFO3CQv0L4wSowtXATKhl8roY2z5aJNOXGLHgUs%2FlQZcF7%2Bmsz1jK33XDVjBTMJiCaxs6t%2FI9Ndhak%2FrbtP%2Fgmi15ndWO%2F3wjA145uhNvDUw8WsiqTW%2BaA1djP3wl%2F02hBatPV4v4XXXO87GD%2BZCxy9ywfNb9%2Ff49Ze1uNICI0C%2FlPnk4UpSSpTk%2Be%2B8Dnz4Rs4N1r5tkQSV%2FPR8F%2F%2BGQ2xhl6Q42CE5B8%2FIsoQkYKGVQw6XpHRI0gcv0PURqV0jOmEj06S3GbyukQ8XG7Ck93wlYCJpLg4cE9LHV2jx2PEjfGjxcfSQ0TO%2FACuInnk0MX7MjalBUkdj8md4YyzGC%2FLjiqbcTiezyS07d0P%2BzsY%2Fbof0uHOhtVRauLGiT0yBS%2F88kgPg0R%2FI9QNAa3VCTpN3CHOxe5M3g2%2BJKoxa4QfENvTdd5JlnQBKJ0LF6xZUHd5ZolL6%2FDjqO%2B3oEESQXsUlb1ud%2FIga%2FgMg0IqAwHtFtgXChk7VfIFW9jFtzuUaWeYNeMcBvYnng%2BVvfjRYYxf9S4oFW4QBlzd3W0nlWNArI1C40CN57viTq0LSFLylMt4Az48SltiywMZDT%2FFr2MBdIWeAfR%2FbHHMJSBNojNVr%2Ffo6g38Kmn63MyJtPsgAkYDK8tmJ8N%2Bx4yOftFlnFaXyfzn0hoFHHoDUYxlYtSS40nppXOlpWKl6XbhqZXGVh78s43yUZiz47O%2BEn0fIBTmrG5Zn1N6mzKPqo0mYXPtsMZpeE2qCDqMhH%2FggxAltoA1Gjs%2FqSh%2BQ%2F0jtDZXv%2BoVOHnxIjtXtMfmPZnf9IXbIuwDEqgESEL5Cz5eh5SqqUyOkmAQs6BkH208uDM8ufJc8u5CBcBIkvRPnZIE2QFbOeRO5cLlE2Mm7DdrgBXRfEMlHidClX%2BjddyR92cx7pOeA0WhOBrhcgzlcIQqIMN8I%2BPAe2VDIGRBlYAP2TCDxFjtyO5jSeuq%2BJfqc2svpc3Vzd7t0H7MQ6zthH%2BPaRi3VweKveNSj7mmHG12pmV7Xyva6lqSHWeAJWnfYQz5rwZEb5hV63r7O9SGSLtHuvb2tHmu%2Fyptdb6j1o9R6oQ1oSyypgEP%2FAnfMaOnyW9j%2FXzCp7y07RJlXLlwBd0ae8pJyRZIq8q6D3iyAL3HZAzJggcDJZPMRtDd4BD0TPoi8xa%2BlSauSYkBtaQUg2qsJop1GVZ6TqsQOqT8PMEYtpSwlX7mWIirLY0nLbhZceSBs%2BG%2BftFxGo45JlANlcnjQ8wh4eAapUFsCB1i7CmAqbuJQ0Ziryli%2Ba5Qv3faKShf%2BN0BEmS7gKkA2IjDBU%2BAE%2FPGynHzFcAo97BoeaVxSelwXppCNYBiYgH8P%2FrO4nZXjZ8lgrXWsQX%2BvdA9qhGPlwlFsdU2pq9n7DXGWFI6hFpxCxwO%2F4KXtrcLePyW0CFYwTw4SCbAELtEOIEFG%2BcKTMRAhIkpHl8B8QR6tW5rfCA%2FyribVvAws4I4CIiZlWlLI%2F4ycUBJzkZC8KLxDGXbrZtVnFud1qU%2FuP2jk51nIz6iXlAKSJrOvdARbuSYAq7bvpipxmeQisKHQvdozMTbJlZfU7pg8LSnIhw7K1YVknE21o73JlZcyhZcu5hVZCEewXiDzcCuiloPyusWgKnEBFQV1IwertyMK7R4PFKpv%2BKI%2BmobNREEIvRF88ALgor2GPi7IbrCzQn5gVmLc4302Fze1ySuJ36GRVyeTVzcQlBPpMn%2BxaNVTBdHeqW1wqhZ1a3D4NWz0Ubue3GxXVIAlrW6eLIPcgDYRDWjMxDcEG5%2BMUPfbAkPniME9N2XcuqnzG0LZLjJB3ptuXGwGS1%2Fu3v5stj5V4osp2q8aefeJrX1qUT9JQ6gZe9%2BBJjj7CcU%2B5iRthkn0g13EhHfPXMRjJ%2B2s3mXIg96QNANVVBlFWoay9JMa8CQOikZhnkxhRpgvJzIlpo04bYfruEaRWdQFwhHYcKIgMkU1t3da4r45h0WmLb750PHypyWCpY9ecJ5%2Fl3RXOl4fIW%2BDHfSErK0KLO%2FFzUN37VO3JW6OomBulF31yk47luFOtv6jYbFCyg4%2FESqBLpVgHh%2BpelwwMUtKCK6suvIBZw4LXlIuSQ9D91gBybAUPZOac9nkQHqjSwty%2BskIwqoEWwaRdQk23okawXYWgi2cnw%2FvrJLqX2oZbKdFm%2Bh1rU%2B0aYXXkmgN3VUj2kRnq3D6BVp4SeXT9Gnj7RqWxnMCYW6WjQu3kwLJT5susUuvSoHe0kWbPetS9gtA7JJmeESeaEk8yBOj5%2FSU2gVg4QUg2Y7RCMDqBaDQ7mq%2FtoYvvASkYcTsGhD0AtzcGXiEcIpkAxuLKro7F9uYzZrb0F%2FhBSyR4vfbLmZL6dE7RoLkVUaE64LkFMH4wlJ%2BB4kmzIC0Nk3YLAI5J00YI7I6RSiY8dRW52iSsKhvg4OwIcB9zmICn8DKE30ZGZYtw%2BTsdYdd2mvBL7hP2LHsU9IBcyWgbPkI8AssH5FlCrk9dykIY3bSKgYdQnH9Wt5KKBOJR7MSFl3sIekqjUis30pYn0gs6utoODI7vc8Hj2GAl33T%2ByIRaFxuqLElZM%2Bt9WWP%2BosXa8SqTzIarksIZoBYlxBsNcsxzkkIGqaNnAevbJAZmcdLMA2KkwZVpb4wM0VdIRyEDcntsQ0GBBkOsA9x6W6A571i1%2FwLeOu8Vbo4r5D99jwW7wUbyyX0MouKq%2FLlHsuUx6M1lMFxo9LqN%2BXV5sttFXVuNASWMeUFPqkyqr4uOeNIgrTsEm4rancD7j2puni9a4aI4lgtDryDro08otDCfz9wp23YmYcEYx2%2Bxlbm8c3gtjZR1ywCOSdRt3j3fGiTDvSMys1Rjyd35oV4EYcMNeq6oh6OVjN5uehqEAu85Kk6UhCf5CyzDuY6hIu5aG1sskkwpDbusMvGIRXMVM4Dbu2yrejiCglMG9lW%2B%2BIKtb6GL%2BqAaPhpxxS8R0o3XAQZznuObAqzJviJZM9zzJKcyNw6b%2BteB6G2axNZzTqIcxJZU9KoaFlOXski6Ikz6o5oNivqG2g1M4gLyivmesz1O9ph%2BCjvzsVkAEgnHudOnUvEY4Ie830CE%2BReQmcUez%2FYuHZP4T4d9Xq3G%2BgYE%2Fr%2BAVEQ%2Bx7H83F4wdijS3LNXIctf9d7Fipl7Lyg%2Fe9LbhBlL3CDMH7qHHqbgHpr6OwGaCI8Fe9RhvO7JzQE8oLL9MxGUdZuCIz3Jqm%2B4Qt7MhpKFhQld6MOGYWQ21uZ2XOi4xXbpJ5Z0LtLTO50nSJvvpgj%2FN6P0PPzLuvhHNLHjZ3E4WE50ikwV09T6xKabYn7oRGaMqF5fX3dH7ZlXHStd4eKUkxoBjZBTzgZb6faDJd9D8M13SUxJQkrJtj0xLBBV%2FW5OtpFXR0cjQ3DadrsYfyY3JxoMrsfz8cLY5RMHN7O7o3hfSbxcTy%2Fn6QSR%2BPF0JiHOSvykWrHMra1G5fDuZJUYqxSPa6iYjptkal6tSGtqPeh3Vj3YgARApo8GglsXE9mxs3kf41RMtEYGLPR7YwlllHop%2BSfZkHD2fHPkG06UJXfSBUjC2copzaLXLuoQ4GjsKEcTfv7L%2BN%2BYdzdJQDx93hQCg4SqaweKwJvuzHznx2x3KMNjuL9V6ZoVGEzRjUTUas%2BiBU1%2BLcb61KMnIfFgzFPbw27mCzux2QIlpx6Q5OmlckZ9Vi7B%2FJPWcM658M62wCB5UingMFH7Qp7wLbqQ1hRkzZ%2FooZ0Chp8xrP%2FW4x%2FPEymE0JGKaPPeD43vozFh0%2B%2BaCjqfCjqLg6gXJksEkZdBF5HY6iiJmmOxIahNM24uU9adKbj0SR5PDD%2BU50YOtYQTG9sy2fHNHQIVjqEWRGiUVvdNLxUpTbnl17UpKw3JuUYN0z7zMb3SVA8plxc00E5WXNSrmnsyGfHNXNsRfv5lGOb9v6Bl64KZBOzT%2FUIK2pM1htj8lbWjKaT2WRxT8dP86R95%2BFuPH%2BcLFKJxmKcTiAZHkJvF02uyB9xvIFWY4E%2BO0qi8ueABX0ySsr4t8QFfXpt%2Fi29qAFabwzQMXAIGU1mPxKYmD1MB%2BMk7Qxub2%2FGRnKDyvJRqvIconUTEL8PNFcwRT8yRsKBu4Q5hWXH6tAxDddlDRmBZO3bnGfIyYhlVI3TjpA7SUVqmydcI%2FqSDAX0uTkfkhZe4xV2gDXepgqzsjWGpMAxoclLeEP%2BT%2F5E5Pc%2FNP27pkeHo7dEvtE7P3BI5f9MHiQvo8fb69gRvzCsIfISK5jXGTsSLpPhyIUWobOXdNPJcCQDTlTcHe1IW25q9dPQy2AvhEF01RZ%2BmYLa%2BwoKayFTEMNx%2FI4HQDuqjiV2HLjk1EHSis7053WXxDMB1g2dUp9G8t6vcDytn30Ld7LYSEZGamFWkaIhuuRK%2Bd5LN8dHgXGlp66P96%2FlJeDnZw%2FW05La12hJ5fv3%2F6mkMQ9uS2FIdMy2bH2NtmSxSSpqTDUtBgs35glar12hXMiOgUvLBRMBGzumqBh6gmJQv65i4D36FJKhp1YkGfr7CqpbMuiHklPWiNxIhpMQVeeLtGQjGa463a%2FRluT5%2F1DV0KtQNXxqIwO1SG1FAxcQ%2BxTD91gj%2FJOSCIcJhvbpBIMmzO%2BPA5x9VDBkChKjetctGPqHUlPW6vonCwY1LRj0YzEU9wh%2B9nY8HwuD4OG4Ol5THmz2O4%2BmDCMdnFgrCI15hNbTKpQKqkT3fR6tcF7mhd7p1EJbGHp0xI98WY9EpqCa1UL3UNsn7x1f5SvzmS0M3faXacxq1N8ntjB0D7X7nUlbgmhnbVppJ1YOJ2jEToXSQZM06GeVDuWUQ0XCQTvhVAZVE%2BaZd8XIJUWVg9rS95RUt3Q41AbalXjbGulwos9Nr2nMLyMdDrUAnklbhvvp%2FXGigdP4EewNeMPmsZ5YNKgZ0WACb80OuGoIfQ7dpKciVg37PBVaylWhVqMhjichSO2D90SGqOPs5J2WJhisozvs0hF6Nzc%2F%2BRE%2Bwa677fF2FJUzujC9WD%2FyPIveoTZa3m1PTJrYpZuVngtpHs1I29MqJM3cWWCfmTMLe3e7tbh3j2ew%2FShpdj9Iml3Ryfsh0szcrezktMxjHNl63DvUesy77YlJ04OrANk0ujK1U22we2L%2B5N9EoXWPRqZVTqnNtVp9KjJNm7CKcmktJiweFvscVuOovU459lIz63paR6YvvREN%2B3F%2BUlstj6p8FnPIlW5JoIvxqjNbh9QN9Cr9EF8V6NpJcX5Cn0QG51pZQu%2BJhK4cGefdCnGuSgb0DdAPBvoJZ%2B2oagafJZG%2BXSF%2FKkavdP76l9XoJ9Uu%2Bgm1S8bP3OFP82FSF40MPfFp6oZ6v0KotxpSrwPpJ1QvbcFKoqpqWaSLm6ypx2Z1%2FnmqBupfx%2FV3TlA%2FoX7ptTJQLzt5SBeNOEeHeg6yE2HG1mADGf58Cp7XNfLhYgMY7l9dsEkj%2BAksf68YnG4DP9wBlaWbwP19S0M6%2BayxvysUC9lgXnp%2FFANUFsyrWDCpqHd0LiR25vnsSlHUcIPIML47%2BWFC8ife2y8O3vTgkOQlTybd3WK26QCy%2FHSjWzeRm7r8lMCJzvDplopF%2F7zAf7%2Bndq3cxhVzgeOhcFthmvFi2LowVLpjusceMhFsikUiVy7G2kWvc9Gn75WMRp48Id2KLnVlcju6gnb2vaHthQ201b6gf3riULSyeFV97U9FshYiebvlG8XPoOUkgyM%2BAcck3wATyBH44FCELrMlKB6FuQ3cZfLKJbYptJM7hykeIn8cnMi1Dn1%2FS0K%2FYXTy0KWjbCPrKZTtFBuVDCgsC%2FGppQGYCdhYX%2BTyviRy%2BZ8BwFYIwHCTDMUIaKhGRmGkNLwLcBfh7ugcYksXMggGFKhp1mOcpVwYWpKg2YbBFvTpRSbwsZe6D4XVpYPtJxeyA5rkQ4s9Vf8ZU5hGqSZy4TIG%2FLcdt6XUCd82LvTo%2FRDzfbKyvPBEWPKItEeF0WrbIpSFST6d%2BqBcLPb6F4RyN4TyHQEFDTxMKZEdEsKT8WoyKC1imNKZlPCWAfNip3HMYLnhRdPS%2Bl0KVFK1yhW%2F%2BlpVlG9iuTYOfeLP6Fd%2BoVfbzOkSgP2EPdmlkKLhvwHtJ2aIaUb474yqt29SmUIQt5YQd1dSlfokgiTiexbW6YHQHlQLQB2z%2F8mAOhjR%2F8twV6pq4wl%2FiartiPsKCZ8%2BNRNMobqaLRRAPYoam6i%2BigLIxpNOZK2Vbk8WJjlBA%2BmwyWLb3Iz%2FGc9KbozakoBfbKFMtN%2F6WkgSgPxPiydNU%2FbHkx6r1%2Fr1tawPk9FMh62tkvRhMZ60T79nOduKkQxld%2ByRbYwpjrtEE5peW2T7fhOovCCwjrhpXZgroVjqgVlL3EChRph9xP1wxKWZ2YWX0g%2F8cbxNYq%2FvlF3VqImiLFNSzXbJWLucv6LItLfhkbFCyohySY2Ns29VyQhx11px01q109F3Y%2Begbqgq6nH74Qfit551V%2ByWDmQmdsVMSbV3xUKW1bPsikNsbzA1rZ%2BuL3aV%2Bvpi69C%2BWI%2F7MetcTLkTz6lXimWU75VHno6hKoVsdGfZK0eQwM6EDvlKHq8btuvrhoXMSmdpLd2%2FjGefyfTnz5%2BhyXQOV1a55pRucyOMNHTR594pMdIghy7GfrIjkopfT7FJlzmN%2Fx8%3D%3C%2Fdiagram%3E%3C%2Fmxfile%3E#%7B%22pageId%22%3A%22_CZDCQsZXoi9ec72b6ad%22%7D)
 ### Caracterización del sistema y requisitos no funcionales
@@ -432,7 +411,7 @@ Si la respuesta es positiva, el sistema puede escalarse técnica y comercialment
 
 **2. Volumen de mensajes y peticiones**
 
-### 2.1 Mensajes entrantes (WhatsApp)
+ **2.1 Mensajes entrantes (WhatsApp)**
 - Promedio: 1 – 3 mensajes por conversación
 - Mensajes diarios estimados:
   - Bajo: ~150 mensajes/día
@@ -442,7 +421,7 @@ Si la respuesta es positiva, el sistema puede escalarse técnica y comercialment
 
 **2.2 Peticiones a servicios externos**
 
-#### Azure OpenAI Service
+**Azure OpenAI Service**
 - 1 petición por mensaje recibido
 - Latencia esperada:
   - 1.5 – 4 segundos por respuesta
@@ -548,7 +527,7 @@ Si la respuesta es positiva, el sistema puede escalarse técnica y comercialment
 
 La capa de datos es responsable de almacenar y gestionar toda la información del sistema.
 
-## 1.1 Base de Datos Relacional
+**1.1 Base de Datos Relacional**
 
 **Responsabilidades:**
 
@@ -575,7 +554,7 @@ La capa de datos es responsable de almacenar y gestionar toda la información de
 
 ---
 
-## 1.2 Módulo de Acceso a Datos (Repository Layer)
+**1.2 Módulo de Acceso a Datos (Repository Layer)**
 
 **Responsabilidades:**
 
@@ -598,7 +577,7 @@ Aquí reside la inteligencia del sistema.
 
 ---
 
-## 2.1 Motor de Reglas de Negocio
+**2.1 Motor de Reglas de Negocio**
 
 **Responsabilidades:**
 
@@ -618,7 +597,7 @@ Aquí reside la inteligencia del sistema.
 
 ---
 
-## 2.2 Servicio de Evaluación Masiva
+**2.2 Servicio de Evaluación Masiva**
 
 **Responsabilidades:**
 
@@ -634,7 +613,7 @@ Debe manejar:
 
 ---
 
-## 2.3 Servicio de Gestión de Prospectos
+**2.3 Servicio de Gestión de Prospectos**
 
 **Responsabilidades:**
 
@@ -650,7 +629,7 @@ Gestiona la comunicación con sistemas externos.
 
 ---
 
-## 3.1 Módulo de Mensajería
+**3.1 Módulo de Mensajería**
 
 Integración con proveedor externo de mensajería como Twilio.
 
@@ -668,7 +647,7 @@ Integración con proveedor externo de mensajería como Twilio.
 
 ---
 
-## 3.2 Scheduler / Job Runner
+**3.2 Scheduler / Job Runner**
 
 **Responsabilidades:**
 
@@ -690,7 +669,7 @@ Coordina y orquesta los procesos del sistema.
 
 ---
 
-## 4.1 Orquestador de Campaña
+**4.1 Orquestador de Campaña**
 
 **Responsabilidades:**
 
@@ -707,7 +686,7 @@ Conecta:
 
 ---
 
-## 4.2 API REST
+**4.2 API REST**
 
 **Responsabilidades:**
 
@@ -725,7 +704,7 @@ Conecta:
 
 ---
 
-## 5.1 Panel Administrativo Básico
+**5.1 Panel Administrativo Básico**
 
 **Responsabilidades:**
 
@@ -746,7 +725,7 @@ Aplican a todas las capas del sistema.
 
 ---
 
-## 6.1 Sistema de Logs
+**6.1 Sistema de Logs**
 
 Debe registrar:
 
@@ -757,7 +736,7 @@ Debe registrar:
 
 ---
 
-## 6.2 Manejo de Errores y Reintentos
+**6.2 Manejo de Errores y Reintentos**
 
 Debe contemplar:
 
@@ -768,7 +747,7 @@ Debe contemplar:
 
 ---
 
-## 6.3 Seguridad
+**6.3 Seguridad**
 
 - Protección de endpoints.
 - Validación de firma de webhook.
