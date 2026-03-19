@@ -14,14 +14,13 @@ Equivalent to Prettier + ESLint for Django.
 | `isort` | Import order |
 | `flake8` | Linter |
 | `pytest` | Tests |
-| `pre-commit` | Auto checks on commit |
 
 ---
 
 ## 📦 Installation
 
 ```bash
-pip install black isort flake8 pytest pre-commit
+pip install black isort flake8 pytest
 ```
 
 ---
