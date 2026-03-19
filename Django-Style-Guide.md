@@ -84,38 +84,6 @@ Detects:
 
 ---
 
-## 🔁 Pre-commit (Required)
-
-Create `.pre-commit-config.yaml` in the project root:
-
-```yaml
-repos:
-  - repo: https://github.com/psf/black
-    rev: 23.0.0
-    hooks:
-      - id: black
-
-  - repo: https://github.com/PyCQA/isort
-    rev: 5.0.0
-    hooks:
-      - id: isort
-
-  - repo: https://github.com/PyCQA/flake8
-    rev: 6.0.0
-    hooks:
-      - id: flake8
-```
-
-Install hooks:
-
-```bash
-pre-commit install
-```
-
-Runs automatically before every commit.
-
----
-
 ## ⏱️ When to Format
 
 - Before commit
@@ -148,6 +116,4 @@ Runs automatically before every commit.
 - `black`
 - `flake8`
 - `isort`
-- `pre-commit`
-- Clean commits
 - PR review before merge
