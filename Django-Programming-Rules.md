@@ -1,24 +1,22 @@
-# 🐍 Django Programming Rules
+# Reglas de Programación Django
 
-Backend architecture rules for the project.
-
-These rules are mandatory.
+Reglas de arquitectura backend para el proyecto. Estas reglas son obligatorias.
 
 ---
 
-## 📌 General Principles
+## Principios Generales
 
-- App-based architecture
-- One responsibility per app
-- No business logic in views
-- Use services layer
-- Use environment variables
-- Use migrations
-- Write tests
+- Arquitectura basada en apps
+- Una responsabilidad por app
+- Sin lógica de negocio en las vistas
+- Usar capa de servicios
+- Usar variables de entorno
+- Usar migraciones
+- Escribir pruebas
 
 ---
 
-## 📂 Project Structure
+## Estructura del Proyecto
 
 ```
 backend/
@@ -30,9 +28,9 @@ backend/
 └── common/
 ```
 
-Each feature must be inside its own app.
+Cada funcionalidad debe estar dentro de su propia app.
 
-✅ Good
+Correcto:
 
 ```
 users/
@@ -40,7 +38,7 @@ transactions/
 payments/
 ```
 
-❌ Bad
+Incorrecto:
 
 ```
 core/
@@ -50,22 +48,22 @@ utils/
 
 ---
 
-## ⚙️ Environment Variables
+## Variables de Entorno
 
-Required files:
+Archivos requeridos:
 
 ```
 .env
 .env.example
 ```
 
-Rules:
+Reglas:
 
-- Never commit secrets
-- Never hardcode passwords
-- Never hardcode API keys
+- Nunca subir secretos al repositorio
+- Nunca escribir contraseñas directamente en el código
+- Nunca escribir claves de API directamente en el código
 
-Recommended packages:
+Paquetes recomendados:
 
 ```
 django-environ
@@ -74,7 +72,7 @@ python-decouple
 
 ---
 
-## ⚙️ Settings Structure
+## Estructura de Settings
 
 ```
 config/settings/
@@ -83,20 +81,20 @@ config/settings/
     prod.py
 ```
 
-Do not use one big `settings.py`.
+No usar un único `settings.py`.
 
 ---
 
-## 📦 Imports Order
+## Orden de Importaciones
 
-Order:
+Orden:
 
-1. Python standard library
+1. Librería estándar de Python
 2. Django
-3. Third party
-4. Local apps
+3. Terceros
+4. Apps locales
 
-Example:
+Ejemplo:
 
 ```python
 import os
@@ -110,15 +108,17 @@ from users.models import User
 
 ---
 
-## 🧩 Models Rules
+## Modelos
 
-- One model per entity
-- Use `snake_case` fields
-- Use `PascalCase` classes
-- Use `related_name`
-- Use `verbose_name`
+Reglas:
 
-Example:
+- Un modelo por entidad
+- Usar `snake_case` en los campos
+- Usar `PascalCase` en las clases
+- Usar `related_name`
+- Usar `verbose_name`
+
+Ejemplo:
 
 ```python
 class Transaction(models.Model):
@@ -135,10 +135,10 @@ class Transaction(models.Model):
     )
 ```
 
-Rules:
+Reglas adicionales:
 
-- No complex logic in models
-- Always use migrations
+- Sin lógica compleja en los modelos
+- Usar siempre migraciones
 
 ```bash
 python manage.py makemigrations
@@ -147,13 +147,15 @@ python manage.py migrate
 
 ---
 
-## 📑 Serializers Rules
+## Serializadores
 
-- One serializer per model
-- No business logic
-- Use validation methods
+Reglas:
 
-Example:
+- Un serializador por modelo
+- Sin lógica de negocio
+- Usar métodos de validación
+
+Ejemplo:
 
 ```python
 class TransactionSerializer(serializers.ModelSerializer):
@@ -163,14 +165,14 @@ class TransactionSerializer(serializers.ModelSerializer):
         fields = "__all__"
 ```
 
-Validation:
+Validación:
 
 ```python
 def validate_amount(self, value):
 
     if value <= 0:
         raise serializers.ValidationError(
-            "Amount must be positive"
+            "El monto debe ser positivo"
         )
 
     return value
@@ -178,23 +180,23 @@ def validate_amount(self, value):
 
 ---
 
-## 🎯 Views Rules
+## Vistas
 
-Views only handle HTTP.
+Las vistas solo manejan HTTP.
 
-❌ Bad
-
-```
-view → logic → model
-```
-
-✅ Good
+Incorrecto:
 
 ```
-view → service → model
+vista → lógica → modelo
 ```
 
-Example:
+Correcto:
+
+```
+vista → servicio → modelo
+```
+
+Ejemplo:
 
 ```python
 class TransactionViewSet(ModelViewSet):
@@ -203,13 +205,13 @@ class TransactionViewSet(ModelViewSet):
     serializer_class = TransactionSerializer
 ```
 
-Rule: No business logic in views.
+Regla: Sin lógica de negocio en las vistas.
 
 ---
 
-## ⚙️ Services Layer (Required)
+## Capa de Servicios (Obligatoria)
 
-Structure:
+Estructura:
 
 ```
 transactions/
@@ -220,7 +222,7 @@ transactions/
     urls.py
 ```
 
-Example:
+Ejemplo:
 
 ```python
 def create_transaction(user, amount):
@@ -231,29 +233,29 @@ def create_transaction(user, amount):
     )
 ```
 
-Rules:
+Reglas:
 
-- Logic goes in services
-- Not in views
+- La lógica va en los servicios
+- No en las vistas
 
 ---
 
-## 🌐 URLs Rules
+## URLs
 
-Each app must have its own `urls.py`:
+Cada app debe tener su propio `urls.py`:
 
 ```
 users/urls.py
 transactions/urls.py
 ```
 
-Main router:
+Enrutador principal:
 
 ```
 config/urls.py
 ```
 
-Example:
+Ejemplo:
 
 ```python
 urlpatterns = [
@@ -266,17 +268,17 @@ urlpatterns = [
 
 ---
 
-## 🧪 Tests
+## Pruebas
 
-Each app must have tests in `tests.py`.
+Cada app debe tener pruebas en `tests.py`.
 
-Test coverage required for:
+Cobertura de pruebas requerida para:
 
-- Models
-- Services
-- Views
+- Modelos
+- Servicios
+- Vistas
 
-Run:
+Ejecutar:
 
 ```bash
 python manage.py test
