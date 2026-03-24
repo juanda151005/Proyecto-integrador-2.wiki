@@ -47,38 +47,30 @@ El análisis del mercado demuestra que existe una oportunidad clara para impleme
 ## Sección 3: Producto o Servicio
 
 ### Descripción del Producto / Servicio
-- **Características y funcionalidades**: ¿Cuáles son las características principales del producto/servicio?
 
 El sistema propuesto es una solución inteligente orientada al análisis de datos y automatización de procesos comerciales, cuyo propósito es identificar clientes prepago con alto potencial de migración a planes postpago. Entre sus principales funcionalidades se encuentra un motor de reglas de negocio configurable, el cual analiza periódicamente variables clave como la frecuencia de recargas, el gasto mensual promedio, el consumo de servicios y la antigüedad del cliente.
 
 Adicionalmente, el sistema incorpora un módulo de comunicación automatizada que permite el envío de notificaciones a través de canales como WhatsApp o SMS, integrándose con servicios externos como Twilio. También incluye un sistema de gestión de respuestas que procesa las decisiones del cliente (aceptación o rechazo), registrando su intención y actualizando su estado dentro de la base de datos.
 
-Por último, cuenta con un panel administrativo que permite visualizar métricas relevantes como la tasa de aceptación, número de prospectos generados y comportamiento de las campañas, facilitando la toma de decisiones estratégicas. En conjunto, estas funcionalidades permiten comprender claramente el flujo del sistema y su impacto dentro del proceso comercial.
+Por último, cuenta con un panel administrativo que permite visualizar métricas relevantes como la tasa de aceptación, número de prospectos generados y comportamiento de las campañas, facilitando la toma de decisiones estratégicas.
 
-- **Solución al problema del cliente**: ¿Cómo el producto/servicio resuelve el problema del cliente?
-Sí, el sistema aborda directamente la problemática de baja conversión de clientes prepago a postpago, la cual generalmente se debe a la falta de segmentación adecuada y a procesos manuales poco eficientes. Mediante el uso de análisis automatizado basado en datos reales de comportamiento, el sistema permite identificar de forma precisa a los clientes con mayor probabilidad de migración.
+El sistema aborda directamente la problemática de baja conversión de clientes prepago a postpago, la cual generalmente se debe a la falta de segmentación adecuada y a procesos manuales poco eficientes. Mediante el uso de análisis automatizado basado en datos reales de comportamiento, permite identificar de forma precisa a los clientes con mayor probabilidad de migración, automatiza el proceso de contacto eliminando la necesidad de intervención manual inicial, y estructura la información de los clientes interesados para que los asesores se enfoquen únicamente en prospectos calificados.
 
-Asimismo, automatiza el proceso de contacto, eliminando la necesidad de intervención manual inicial y garantizando que las ofertas lleguen en el momento adecuado. Esto reduce costos operativos y aumenta la efectividad de las campañas.
-
-El sistema también mejora la gestión del proceso comercial al estructurar la información de los clientes interesados, permitiendo a los asesores enfocarse únicamente en prospectos calificados. De esta manera, no solo optimiza el proceso, sino que incrementa la tasa de conversión y mejora la eficiencia general del negocio.
+---
 
 ### Propuesta de Valor
-- **Claridad en la propuesta de valor**: ¿Qué es lo que hace único al producto/servicio?
 
-La propuesta de valor del sistema se centra en la automatización inteligente del proceso de migración de clientes, combinando análisis de datos, comunicación automatizada y gestión estructurada de prospectos en una única solución. Esta propuesta es clara, ya que ofrece una mejora significativa frente a los métodos tradicionales basados en campañas masivas o contactos manuales sin segmentación.
+La propuesta de valor del sistema se centra en la automatización inteligente del proceso de migración de clientes, combinando análisis de datos, comunicación automatizada y gestión estructurada de prospectos en una única solución. Esta propuesta representa una mejora significativa frente a los métodos tradicionales basados en campañas masivas o contactos manuales sin segmentación.
 
-El sistema permite a la organización tomar decisiones basadas en datos, identificar oportunidades de negocio de manera proactiva y ejecutar campañas personalizadas de forma eficiente. Además, introduce un enfoque de contacto periódico y no invasivo, que respeta el comportamiento del cliente y mejora la experiencia del usuario.
+El sistema permite a la organización tomar decisiones basadas en datos, identificar oportunidades de negocio de manera proactiva y ejecutar campañas personalizadas de forma eficiente. Además, introduce un enfoque de contacto periódico y no invasivo que respeta el comportamiento del cliente y mejora su experiencia. En este sentido, la solución no solo digitaliza el proceso, sino que lo optimiza estratégicamente, alineando los objetivos comerciales con el análisis inteligente de la información disponible.
 
-En este sentido, la solución no solo digitaliza el proceso, sino que lo optimiza estratégicamente, alineando los objetivos comerciales con el análisis inteligente de la información disponible.
+Entre los beneficios clave destacan:
 
-- **Beneficios clave para el cliente**: ¿Qué beneficios se destacan para el cliente?
-
-Sí, el sistema destaca múltiples beneficios clave tanto para la empresa como para los clientes finales. En primer lugar, permite incrementar la tasa de conversión de prepago a postpago mediante la identificación precisa de oportunidades de migración. También reduce significativamente los costos operativos al automatizar tareas como el análisis de datos y el envío de notificaciones.
-
-Otro beneficio importante es la mejora en la eficiencia comercial, ya que los asesores van a poder aumentar la eficiencia gracias al filtrado de candidatos, lo que optimiza su tiempo y aumenta la probabilidad de cierre. Además, el enfoque de reintentos mensuales permite maximizar las oportunidades de conversión sin resultar invasivo para el cliente.
-
-Finalmente, el sistema proporciona visibilidad total del proceso mediante métricas y reportes en tiempo real, lo que facilita la toma de decisiones estratégicas y la mejora continua de las campañas. En conjunto, estos beneficios generan un impacto directo en la productividad, rentabilidad y calidad del proceso comercial.
-
+- **Mayor tasa de conversión**: identificación precisa de oportunidades de migración mediante análisis de comportamiento real.
+- **Reducción de costos operativos**: automatización del análisis de datos y el envío de notificaciones, eliminando tareas manuales repetitivas.
+- **Eficiencia comercial**: los asesores reciben únicamente prospectos calificados, optimizando su tiempo y aumentando la probabilidad de cierre.
+- **Contacto no invasivo**: el esquema de reintentos mensuales maximiza las oportunidades de conversión sin saturar al cliente.
+- **Visibilidad total del proceso**: métricas y reportes en tiempo real que facilitan la toma de decisiones estratégicas y la mejora continua de las campañas.
 ---
 
 # Diseño y Ejecución de Pruebas Funcionales (Sprint 1)
