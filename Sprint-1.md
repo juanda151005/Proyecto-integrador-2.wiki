@@ -183,26 +183,8 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
   Se desarrolló y probó en todas las vistas la inyección del Guard centralizado `SecurityService.initPage()`. Este Guard aplica el rol `[data-rbac-roles="ADMIN"]` dinámicamente sobre todo el DOM garantizando que ninguna opción vuelva a desaparecer de forma dispar.
 * **Evidencia de Cierre:** El bug fue corregido y empaquetado formalmente en el commit `7cc14f7` (*"fix: correccion de sidebar y visibilidad de opciones administrador"*). Posteriormente el **CP-19-01 se re-ejecutó de manera exitosa.**
 
-
 ---
 
-## Calidad del Software
-
-### Estándares de Nominamiento
-- **Estándar de nombramiento**: ¿Qué estándar de nombramiento se sigue en el proyecto? 
-- **Documentación del estándar**: ¿Está documentado el estándar en la Wiki? 
-- **Justificación**: ¿Por qué se eligió este estándar?
-
-### Análisis Estático de Código
-- **Herramientas de análisis estático**: ¿Qué herramientas de análisis estático de código se están utilizando?
-- **Configuración**: ¿Cómo se ha configurado la herramienta? 
-- **Justificación**: ¿Por qué se eligió esta herramienta?
-
-### Puntos adicionales
-- **Enforzamiento del estándar**: ¿Los estándares de nombramiento están siendo enforzados por las herramientas de análisis estático?
-- **Soporte para corrección automática**: ¿La herramienta soporta corrección automática de errores estéticos?
-
----
 
 ## Extras
 
