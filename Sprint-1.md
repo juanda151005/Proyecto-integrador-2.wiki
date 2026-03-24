@@ -64,7 +64,7 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ## 1. Diseño de Casos de Prueba por Historia de Usuario
 
-### 📖 HU 1: RF 01 - Gestión de Usuarios y Roles (#30)
+### HU 1: RF 01 - Gestión de Usuarios y Roles (#30)
 **Descripción:** Como Administrador, quiero crear nuevos usuarios y asignarles roles específicos para controlar permisos.
 
 #### Criterios de Aceptación (Formato BDD)
@@ -81,13 +81,13 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 #### Casos de Prueba (CP)
 | ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
 |---|---|---|---|---|
-| **CP-01-01** | CA 1 | Nombre: Juan, Correo: j@ejemplo.com, Rol: Asesor | Código 201 (Created). Usuario aparece en lista con rol "Asesor". | ✅ Aprobado |
-| **CP-01-02** | CA 2 | Correo: admin@smartmig.com (Ya existente) | Código 400 (Bad Request). Mensaje: "Correo duplicado". | ✅ Aprobado |
-| **CP-01-03** | CA 3 | Contraseña plana: `Segura123!` | En BD se observa hash tipo `$2b$12$...` | ✅ Aprobado |
+| **CP-01-01** | CA 1 | Nombre: Juan, Correo: j@ejemplo.com, Rol: Asesor | Código 201 (Created). Usuario aparece en lista con rol "Asesor". | Aprobado |
+| **CP-01-02** | CA 2 | Correo: admin@smartmig.com (Ya existente) | Código 400 (Bad Request). Mensaje: "Correo duplicado". | Aprobado |
+| **CP-01-03** | CA 3 | Contraseña plana: `Segura123!` | En BD se observa hash tipo `$2b$12$...` | Aprobado |
 
 ---
 
-### 📖 HU 2: RF 02 - Autenticación de Usuarios (#31)
+### HU 2: RF 02 - Autenticación de Usuarios (#31)
 **Descripción:** Como Usuario, quiero ingresar al sistema mediante mis credenciales para acceder a funcionalidades de mi rol.
 
 #### Criterios de Aceptación (Formato BDD)
@@ -101,12 +101,12 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 #### Casos de Prueba (CP)
 | ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
 |---|---|---|---|---|
-| **CP-02-01** | CA 1 | Usuario: inactivo@ejemplo.com, Pass: `1234` | Código 401 (Unauthorized). "Cuenta desactivada". | ✅ Aprobado |
-| **CP-02-02** | CA 2 | Token con más de 1h de antigüedad | Código 401 al intentar acceder a `/api/v1/clients/`. | ✅ Aprobado |
+| **CP-02-01** | CA 1 | Usuario: inactivo@ejemplo.com, Pass: `1234` | Código 401 (Unauthorized). "Cuenta desactivada". | Aprobado |
+| **CP-02-02** | CA 2 | Token con más de 1h de antigüedad | Código 401 al intentar acceder a `/api/v1/clients/`. | Aprobado |
 
 ---
 
-### 📖 HU 3: RF 11 - Registro de Recargas (#40)
+### HU 3: RF 11 - Registro de Recargas (#40)
 **Descripción:** Como Sistema, debo registrar cada recarga realizada por clientes prepago.
 
 #### Criterios de Aceptación (Formato BDD)
@@ -117,11 +117,11 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 #### Casos de Prueba (CP)
 | ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
 |---|---|---|---|---|
-| **CP-11-01** | CA 1 | Cliente: ID 15, Monto: 25000, Fecha: Hoy | La recarga y los 3 atributos requeridos se guardan en BD. | ✅ Aprobado |
+| **CP-11-01** | CA 1 | Cliente: ID 15, Monto: 25000, Fecha: Hoy | La recarga y los 3 atributos requeridos se guardan en BD. | Aprobado |
 
 ---
 
-### 📖 HU 4: RF 16 - Configuración de parámetros generales (#45)
+### HU 4: RF 16 - Configuración de parámetros generales (#45)
 **Descripción:** Como Administrador, quiero ajustar variables globales (ej. límites Twilio).
 
 #### Criterios de Aceptación (Formato BDD)
@@ -132,11 +132,11 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 #### Casos de Prueba (CP)
 | ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
 |---|---|---|---|---|
-| **CP-16-01** | CA 1 | Cambiar `analysis_interval_minutes` de 60 a 30 | Base de datos actualiza el *Settings Singleton* y el sistema lo lee en la próxima ejecución. | ✅ Aprobado |
+| **CP-16-01** | CA 1 | Cambiar `analysis_interval_minutes` de 60 a 30 | Base de datos actualiza el *Settings Singleton* y el sistema lo lee en la próxima ejecución. | Aprobado |
 
 ---
 
-### 📖 HU 5: RF 19 - Control de acceso basado en roles (RBAC) (#48)
+### HU 5: RF 19 - Control de acceso basado en roles (RBAC) (#48)
 **Descripción:** Como Sistema, debo restringir acceso a rutas y botones según el rol del usuario.
 
 #### Criterios de Aceptación (Formato BDD)
@@ -148,7 +148,7 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 | ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
 |---|---|---|---|---|
 | **CP-19-01** | CA 1 | Login como Asesor y navegación por el menú lateral | Botones "Configuración" y "Usuraios" ocultos (`d-none`). | ✅ Aprobado con Correcciones (Ver Sección 2) |
-| **CP-19-02** | CA 1 | Login como Asesor e intentar entrar a [/usuarios.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/usuarios.html:0:0-0:0) a la fuerza | Redirección a [acceso-denegado.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/acceso-denegado.html:0:0-0:0). | ✅ Aprobado |
+| **CP-19-02** | CA 1 | Login como Asesor e intentar entrar a [/usuarios.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/usuarios.html:0:0-0:0) a la fuerza | Redirección a [acceso-denegado.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/acceso-denegado.html:0:0-0:0). | Aprobado |
 
 ---
 
@@ -156,7 +156,7 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 Para garantizar la conexión lógica exigida (**HU -> CP -> Error**), todas las pruebas fueron ejecutadas manualmente sobre el entorno local y respaldadas por los *Unit Tests* y la Consola de Desarrollador del navegador.
 
-### 📌 Reporte Oficial de Bug Encontrado en Ejecución
+### Reporte Oficial de Bug Encontrado en Ejecución
 Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Roles RBAC), se detectó el siguiente incidente:
 
 * **Trazabilidad del Requisito:** HU `RF 19 (#48)` ➜ Caso de Prueba `CP-19-01`.
@@ -164,7 +164,7 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 * **Diagnóstico Lógico:** Se encontró que los archivos HTML ([clientes.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/clientes.html:0:0-0:0)) tenían bloques de Javascript antiguos y asilados (hard-coded) que solo validaban específicamente el botón de Usuarios, en vez de usar la función global de protección del software. 
 * **Solución Aplicada (Fix):** 
   Se desarrolló y probó en todas las vistas la inyección del Guard centralizado `SecurityService.initPage()`. Este Guard aplica el rol `[data-rbac-roles="ADMIN"]` dinámicamente sobre todo el DOM garantizando que ninguna opción vuelva a desaparecer de forma dispar.
-* **Evidencia de Cierre:** El bug fue corregido y empaquetado formalmente en el commit `7cc14f7` (*"fix: correccion de sidebar y visibilidad de opciones administrador"*). Posteriormente el **CP-19-01 se re-ejecutó de manera exitosa ✅.**
+* **Evidencia de Cierre:** El bug fue corregido y empaquetado formalmente en el commit `7cc14f7` (*"fix: correccion de sidebar y visibilidad de opciones administrador"*). Posteriormente el **CP-19-01 se re-ejecutó de manera exitosa.**
 
 
 ---
