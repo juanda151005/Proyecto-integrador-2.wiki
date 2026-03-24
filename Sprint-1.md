@@ -185,18 +185,41 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ---
 
+## Calidad del Software
+
+### Estándares de Nominamiento
+
+- **Estándar de nombramiento**: ¿Qué estándar de nombramiento se sigue en el proyecto?
+- **Documentación del estándar**: ¿Está documentado el estándar en la Wiki?
+- **Justificación**: ¿Por qué se eligió este estándar?
+
+### Análisis Estático de Código
+
+- **Herramientas de análisis estático**: ¿Qué herramientas de análisis estático de código se están utilizando?
+- **Configuración**: ¿Cómo se ha configurado la herramienta?
+- **Justificación**: ¿Por qué se eligió esta herramienta?
+
+### Puntos adicionales
+
+- **Enforzamiento del estándar**: ¿Los estándares de nombramiento están siendo enforzados por las herramientas de análisis estático?
+- **Soporte para corrección automática**: ¿La herramienta soporta corrección automática de errores estéticos?
+
+---
 
 ## Extras
 
 ### Estrategia de Branching en Git
+
 - **Estrategia de branching**: ¿Qué estrategia de branching se está utilizando? (GitFlow, Github Flow, Trunk Based Development, etc.)
 - **Documentación**: ¿Está documentada en la Wiki la estrategia usada y su justificación?
 
 ### Pipeline de Integración Continua
+
 - **Pipeline de calidad**: ¿Se tiene un pipeline de integración continua que automatiza el proceso de calidad?
 - **Aprobación de Pull Requests**: ¿Se bloquea la fusión de un pull request hasta que el pipeline esté "green" y haya sido aprobado por un revisor?
 
 ### Herramientas de Seguridad y Vulnerabilidades
+
 - **Análisis de seguridad**: ¿Se están utilizando herramientas de análisis de seguridad y vulnerabilidades?
 
 ---
@@ -204,17 +227,21 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 ## Desarrollo de Código
 
 ### Entregable Asociado
+
 - **Desarrollo funcional mínimo viable (MVP)**: ¿El MVP contiene las funcionalidades planeadas en el Sprint 1?
 
 ### Desarrollo Sprint 1
 
 #### Cumplimiento Funcional
+
 - **Historias de Usuario implementadas**: ¿Las historias de usuario planeadas para el Sprint 1 fueron implementadas correctamente en el MVP?
 
 #### Gestión Técnica del Desarrollo
+
 - **Herramientas de desarrollo**: ¿Se usaron adecuadamente las herramientas de desarrollo como Git?
 
 ---
 
 ## Comentarios Adicionales
-- **Aquí puedes agregar cualquier otra información relevante que se quiera destacar sobre el trabajo realizado o próximos pasos a seguir.**
+
+- Aquí puedes agregar cualquier otra información relevante que se quiera destacar sobre el trabajo realizado o próximos pasos a seguir.
