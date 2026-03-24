@@ -42,17 +42,44 @@ R=/Sí. Se presentan insights relevantes sobre el comportamiento de los clientes
 
 ---
 
-## Diseño de Casos de Pruebas Funcionales
+# Diseño y Ejecución de Pruebas Funcionales
 
-### Casos de Pruebas (CP)
-- **Historias de Usuario**: ¿Las historias de usuario del Sprint 1 tienen criterios de aceptación y casos de prueba funcionales asociados en la herramienta de gestión de proyectos?
+## 1. Trazabilidad: Historia de Usuario -> Caso de Prueba -> Error
 
-### Ejecución de Pruebas y Reporte de Errores
-- **Evidencia de ejecución**: ¿Se han ejecutado los casos de prueba? ¿Se ha reportado algún error?
-- **Reporte de errores**: ¿Se ha reportado y documentado algún error encontrado en la herramienta de gestión de proyectos?
+### 📖 Historia de Usuario (HU): RF11 - Registro de Recargas
+**Descripción:** Como Asesor o Administrador, necesito registrar, visualizar y editar las recargas de los clientes prepago para llevar un control del sistema.
 
-### Conexión HU-CP-Errores
-- **Conexión lógica entre Historia de Usuario, Caso de Prueba y Reporte de Error**: ¿Existe una conexión clara entre estos tres elementos?
+#### Criterios de Aceptación (Formato BDD)
+1. **Dado** que soy un usuario con rol "Asesor" o "Administrador" autenticado en el sistema.
+   **Cuando** ingreso a la pantalla de "Registro de Recargas" y envío el formulario con datos válidos.
+   **Entonces** el sistema debe registrar la recarga en la base de datos y mostrar un mensaje de éxito.
+
+2. **Dado** que soy un usuario con rol "Asesor".
+   **Cuando** intento navegar a la vista de "Configuración global" o "Gestión de Usuarios".
+   **Entonces** el sistema no debe mostrarme esos botones en el menú lateral y debe denegarme el acceso.
+
+---
+
+## 2. Casos de Prueba (CP) Diseñados
+
+| ID CP | Descripción de la Prueba | Criterio Asociado | Datos de Prueba | Resultado Esperado | Estado |
+|---|---|---|---|---|---|
+| **CP-11-01** | Creación exitosa de recarga | Criterio 1 | Cliente: 3001234567, Monto: 20000 | Recarga HTTP 201 (Created) y mensaje verde en UI. | ✅ Aprobado |
+| **CP-11-02** | Validación campos vacíos | Criterio 1 | Cliente: nulo, Monto: vacío | La interfaz bloquea el formulario (HTML required). | ✅ Aprobado |
+| **CP-19-01** | Ocultamiento de menú (RBAC) | Criterio 2 | Rol: Agente / Asesor | Botones de Admin no existen en el sidebar (`d-none`). | ✅ Aprobado (Tras corrección) |
+
+---
+
+## 3. Ejecución de Pruebas y Reporte de Errores (Bugs)
+
+Durante la ejecución de las pruebas funcionales del Sprint, se evidenció el siguiente escenario:
+
+* **Reporte de Error asociado a CP-19-01:**
+  * **Problema encontrado (Bug):** Al ejecutar la prueba manual en la vista [clientes.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/clientes.html:0:0-0:0), la lógica RBAC estaba incompleta. Esto causaba que, incluso siendo Administrador, los botones de *Bitácora* y *Configuración* desaparecieran de la interfaz gráfica.
+  * **Evidencia del Error:** (Aquí puedes poner los pantallazos que me mandaste donde se cortaba el menú).
+  * **Conexión (Link) al Bug en el Proyecto:** (Aquí pones el enlace al Issue del bug si lo creaste, ej: `#Bug-45`).
+  * **Solución (Fix):** Se inyectó dinámicamente la función centralizada `SecurityService.initPage()` en todas las vistas HTML para garantizar que las validaciones de roles fueran consistentes. **[Evidencia del Commit `7cc14f7`]**
+
 
 ---
 
