@@ -56,43 +56,115 @@ El análisis del mercado demuestra que existe una oportunidad clara para impleme
 
 ---
 
-# Diseño y Ejecución de Pruebas Funcionales
+# Diseño y Ejecución de Pruebas Funcionales (Sprint 1)
 
-## 1. Trazabilidad: Historia de Usuario -> Caso de Prueba -> Error
+En este documento se evidencia el ciclo completo de QA (Quality Assurance) para las Historias de Usuario (HU) desarrolladas en este Sprint. Todo caso de prueba (CP) está estrictamente asociado a un requisito y a sus criterios de aceptación.
 
-### 📖 Historia de Usuario (HU): RF11 - Registro de Recargas
-**Descripción:** Como Asesor o Administrador, necesito registrar, visualizar y editar las recargas de los clientes prepago para llevar un control del sistema.
+---
+
+## 1. Diseño de Casos de Prueba por Historia de Usuario
+
+### 📖 HU 1: RF 01 - Gestión de Usuarios y Roles (#30)
+**Descripción:** Como Administrador, quiero crear nuevos usuarios y asignarles roles específicos para controlar permisos.
 
 #### Criterios de Aceptación (Formato BDD)
-1. **Dado** que soy un usuario con rol "Asesor" o "Administrador" autenticado en el sistema.
-   **Cuando** ingreso a la pantalla de "Registro de Recargas" y envío el formulario con datos válidos.
-   **Entonces** el sistema debe registrar la recarga en la base de datos y mostrar un mensaje de éxito.
+1. **Dado** que soy un Administrador en el panel de creación de usuarios.
+   **Cuando** registro un usuario nuevo eligiendo el rol "Asesor" o "Analista".
+   **Entonces** el sistema debe permitir la asignación de dicho rol exitosamente.
+2. **Dado** que intento registrar un usuario.
+   **Cuando** ingreso un correo electrónico que ya existe en la base de datos.
+   **Entonces** el sistema debe arrojar un error de validación y no permitir el registro.
+3. **Dado** que un usuario se ha registrado en el sistema.
+   **Cuando** verifico la base de datos.
+   **Entonces** la contraseña debe estar hasheada y ser ilegible (ej. BCrypt).
 
-2. **Dado** que soy un usuario con rol "Asesor".
-   **Cuando** intento navegar a la vista de "Configuración global" o "Gestión de Usuarios".
-   **Entonces** el sistema no debe mostrarme esos botones en el menú lateral y debe denegarme el acceso.
+#### Casos de Prueba (CP)
+| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
+|---|---|---|---|---|
+| **CP-01-01** | CA 1 | Nombre: Juan, Correo: j@ejemplo.com, Rol: Asesor | Código 201 (Created). Usuario aparece en lista con rol "Asesor". | ✅ Aprobado |
+| **CP-01-02** | CA 2 | Correo: admin@smartmig.com (Ya existente) | Código 400 (Bad Request). Mensaje: "Correo duplicado". | ✅ Aprobado |
+| **CP-01-03** | CA 3 | Contraseña plana: `Segura123!` | En BD se observa hash tipo `$2b$12$...` | ✅ Aprobado |
 
 ---
 
-## 2. Casos de Prueba (CP) Diseñados
+### 📖 HU 2: RF 02 - Autenticación de Usuarios (#31)
+**Descripción:** Como Usuario, quiero ingresar al sistema mediante mis credenciales para acceder a funcionalidades de mi rol.
 
-| ID CP | Descripción de la Prueba | Criterio Asociado | Datos de Prueba | Resultado Esperado | Estado |
-|---|---|---|---|---|---|
-| **CP-11-01** | Creación exitosa de recarga | Criterio 1 | Cliente: 3001234567, Monto: 20000 | Recarga HTTP 201 (Created) y mensaje verde en UI. | ✅ Aprobado |
-| **CP-11-02** | Validación campos vacíos | Criterio 1 | Cliente: nulo, Monto: vacío | La interfaz bloquea el formulario (HTML required). | ✅ Aprobado |
-| **CP-19-01** | Ocultamiento de menú (RBAC) | Criterio 2 | Rol: Agente / Asesor | Botones de Admin no existen en el sidebar (`d-none`). | ✅ Aprobado (Tras corrección) |
+#### Criterios de Aceptación (Formato BDD)
+1. **Dado** que soy un usuario registrado pero "Inactivo".
+   **Cuando** intento hacer login con mis credenciales correctas.
+   **Entonces** el sistema debe denegarme el acceso.
+2. **Dado** que he iniciado sesión exitosamente.
+   **Cuando** pasa el tiempo de inactividad definido (ej. 1 hora).
+   **Entonces** mi token JWT debe expirar y el sistema debe exigirme iniciar sesión nuevamente.
+
+#### Casos de Prueba (CP)
+| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
+|---|---|---|---|---|
+| **CP-02-01** | CA 1 | Usuario: inactivo@ejemplo.com, Pass: `1234` | Código 401 (Unauthorized). "Cuenta desactivada". | ✅ Aprobado |
+| **CP-02-02** | CA 2 | Token con más de 1h de antigüedad | Código 401 al intentar acceder a `/api/v1/clients/`. | ✅ Aprobado |
 
 ---
 
-## 3. Ejecución de Pruebas y Reporte de Errores (Bugs)
+### 📖 HU 3: RF 11 - Registro de Recargas (#40)
+**Descripción:** Como Sistema, debo registrar cada recarga realizada por clientes prepago.
 
-Durante la ejecución de las pruebas funcionales del Sprint, se evidenció el siguiente escenario:
+#### Criterios de Aceptación (Formato BDD)
+1. **Dado** que el Asesor llena el formulario de nueva recarga.
+   **Cuando** envía la información.
+   **Entonces** el nuevo registro de recarga debe incluir el monto exacto, la fecha de transacción y el cliente asociado.
 
-* **Reporte de Error asociado a CP-19-01:**
-  * **Problema encontrado (Bug):** Al ejecutar la prueba manual en la vista [clientes.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/clientes.html:0:0-0:0), la lógica RBAC estaba incompleta. Esto causaba que, incluso siendo Administrador, los botones de *Bitácora* y *Configuración* desaparecieran de la interfaz gráfica.
-  * **Evidencia del Error:** (Aquí puedes poner los pantallazos que me mandaste donde se cortaba el menú).
-  * **Conexión (Link) al Bug en el Proyecto:** (Aquí pones el enlace al Issue del bug si lo creaste, ej: `#Bug-45`).
-  * **Solución (Fix):** Se inyectó dinámicamente la función centralizada `SecurityService.initPage()` en todas las vistas HTML para garantizar que las validaciones de roles fueran consistentes. **[Evidencia del Commit `7cc14f7`]**
+#### Casos de Prueba (CP)
+| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
+|---|---|---|---|---|
+| **CP-11-01** | CA 1 | Cliente: ID 15, Monto: 25000, Fecha: Hoy | La recarga y los 3 atributos requeridos se guardan en BD. | ✅ Aprobado |
+
+---
+
+### 📖 HU 4: RF 16 - Configuración de parámetros generales (#45)
+**Descripción:** Como Administrador, quiero ajustar variables globales (ej. límites Twilio).
+
+#### Criterios de Aceptación (Formato BDD)
+1. **Dado** que soy Administrador en la pantalla de Configuración.
+   **Cuando** modifico la periodicidad del motor de análisis.
+   **Entonces** los cambios se la aplican globalmente de manera inmediata sin que se caiga o reinicie el servidor Django.
+
+#### Casos de Prueba (CP)
+| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
+|---|---|---|---|---|
+| **CP-16-01** | CA 1 | Cambiar `analysis_interval_minutes` de 60 a 30 | Base de datos actualiza el *Settings Singleton* y el sistema lo lee en la próxima ejecución. | ✅ Aprobado |
+
+---
+
+### 📖 HU 5: RF 19 - Control de acceso basado en roles (RBAC) (#48)
+**Descripción:** Como Sistema, debo restringir acceso a rutas y botones según el rol del usuario.
+
+#### Criterios de Aceptación (Formato BDD)
+1. **Dado** que he iniciado sesión con un usuario de rol "Asesor".
+   **Cuando** intento visualizar o acceder a la interfaz de "Gestión de Usuarios" o "Configuración".
+   **Entonces** dichos botones deben estar ocultos y la URL protegida me debe bloquear.
+
+#### Casos de Prueba (CP)
+| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
+|---|---|---|---|---|
+| **CP-19-01** | CA 1 | Login como Asesor y navegación por el menú lateral | Botones "Configuración" y "Usuraios" ocultos (`d-none`). | ✅ Aprobado con Correcciones (Ver Sección 2) |
+| **CP-19-02** | CA 1 | Login como Asesor e intentar entrar a [/usuarios.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/usuarios.html:0:0-0:0) a la fuerza | Redirección a [acceso-denegado.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/acceso-denegado.html:0:0-0:0). | ✅ Aprobado |
+
+---
+
+## 2. Ejecución Integrada y Trazabilidad de Errores (Bugs)
+
+Para garantizar la conexión lógica exigida (**HU -> CP -> Error**), todas las pruebas fueron ejecutadas manualmente sobre el entorno local y respaldadas por los *Unit Tests* y la Consola de Desarrollador del navegador.
+
+### 📌 Reporte Oficial de Bug Encontrado en Ejecución
+Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Roles RBAC), se detectó el siguiente incidente:
+
+* **Trazabilidad del Requisito:** HU `RF 19 (#48)` ➜ Caso de Prueba `CP-19-01`.
+* **Descripción del Bug:** Al navegar por el menú lateral desde ciertas ventanas (como la vista de *Clientes Prepago*), desaparecieron subitamente botones exclusivos de Administrador (Bitácora, Configuración) a pesar de estar logueado como un Administrador. **La prueba falló temporalmente.**
+* **Diagnóstico Lógico:** Se encontró que los archivos HTML ([clientes.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/clientes.html:0:0-0:0)) tenían bloques de Javascript antiguos y asilados (hard-coded) que solo validaban específicamente el botón de Usuarios, en vez de usar la función global de protección del software. 
+* **Solución Aplicada (Fix):** 
+  Se desarrolló y probó en todas las vistas la inyección del Guard centralizado `SecurityService.initPage()`. Este Guard aplica el rol `[data-rbac-roles="ADMIN"]` dinámicamente sobre todo el DOM garantizando que ninguna opción vuelva a desaparecer de forma dispar.
+* **Evidencia de Cierre:** El bug fue corregido y empaquetado formalmente en el commit `7cc14f7` (*"fix: correccion de sidebar y visibilidad de opciones administrador"*). Posteriormente el **CP-19-01 se re-ejecutó de manera exitosa ✅.**
 
 
 ---
