@@ -173,6 +173,9 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 Para garantizar la conexión lógica exigida (**HU -> CP -> Error**), todas las pruebas fueron ejecutadas manualmente sobre el entorno local y respaldadas por los *Unit Tests* y la Consola de Desarrollador del navegador.
 
+<img width="1513" height="899" alt="image" src="https://github.com/user-attachments/assets/b29be4fe-b2a6-44d5-9773-c29c0dd5aca4" />
+
+
 ### Reporte Oficial de Bug Encontrado en Ejecución
 Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Roles RBAC), se detectó el siguiente incidente:
 
@@ -218,6 +221,17 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ### Herramientas de Seguridad y Vulnerabilidades
 * **Análisis de seguridad:** Durante el Sprint 1 se adoptaron medidas prácticas de seguridad (como encriptación Bcrypt, JWT Tokens y control centralizado de roles RBAC). De cara al repositorio, se soportan alertas nativas de **Dependabot** para el análisis de vulnerabilidades en las librerías descritas en el archivo [requirements.txt](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/requirements.txt:0:0-0:0).
+
+
+### Ceremonias agiles
+<img width="833" height="494" alt="image" src="https://github.com/user-attachments/assets/e56d5825-f354-4a02-a90f-87d0d3f2781a" />
+
+<img width="1600" height="803" alt="image" src="https://github.com/user-attachments/assets/61f3f4a4-936f-4d8f-893b-b5b04097c3b6" />
+
+
+<img width="1600" height="844" alt="image" src="https://github.com/user-attachments/assets/ba3dc981-7e42-4b78-88a1-ef07e62b3610" />
+
+
 
 ---
 
