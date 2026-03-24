@@ -56,7 +56,6 @@ Por último, cuenta con un panel administrativo que permite visualizar métricas
 
 El sistema aborda directamente la problemática de baja conversión de clientes prepago a postpago, la cual generalmente se debe a la falta de segmentación adecuada y a procesos manuales poco eficientes. Mediante el uso de análisis automatizado basado en datos reales de comportamiento, permite identificar de forma precisa a los clientes con mayor probabilidad de migración, automatiza el proceso de contacto eliminando la necesidad de intervención manual inicial, y estructura la información de los clientes interesados para que los asesores se enfoquen únicamente en prospectos calificados.
 
----
 
 ### Propuesta de Valor
 
@@ -71,6 +70,7 @@ Entre los beneficios clave destacan:
 - **Eficiencia comercial**: los asesores reciben únicamente prospectos calificados, optimizando su tiempo y aumentando la probabilidad de cierre.
 - **Contacto no invasivo**: el esquema de reintentos mensuales maximiza las oportunidades de conversión sin saturar al cliente.
 - **Visibilidad total del proceso**: métricas y reportes en tiempo real que facilitan la toma de decisiones estratégicas y la mejora continua de las campañas.
+
 ---
 
 # Diseño y Ejecución de Pruebas Funcionales (Sprint 1)
