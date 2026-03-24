@@ -3,12 +3,12 @@
 ## Sección 1: Descripción del Negocio
 
 ### Descripción del Negocio
-- Nuestro proyecto consiste en la creación de un equipo de consultoría y desarrollo conformado por estudiantes, que ofrecen soluciones tecnológicas y estratégicas a organizaciones reales. El problema que resolvemos es la necesidad de las empresas de contar con apoyo especializado para analizar, diseñar o mejorar procesos, sistemas o modelos de negocio, sin incurrir en altos costos de consultoría tradicional. Como equipo, nos encargamos de diagnosticar necesidades, proponer soluciones viables, diseñar e implementar prototipos o modelos funcionales y presentar resultados medibles. Nuestras actividades principales incluyen análisis de requerimientos, investigación, desarrollo técnico, validación de soluciones y presentación de entregables al cliente.
+- Somos un equipo de desarrollo enfocado en soluciones de automatización para el sector de telecomunicaciones. Resolvemos la ineficiencia en la conversión de clientes prepago a postpago mediante inteligencia de datos y comunicación automatizada.
 
 ### Misión y Visión
-- **Misión**: Dirección para el negocio a largo plazo.
-- **Visión**: Coherencia con la solución propuesta.
-- **Claridad con la propuesta de valor**: ¿Cómo la misión y visión se alinean con la propuesta de valor del negocio?
+- **Misión**: Potenciar el crecimiento de las empresas de telecomunicaciones mediante sistemas inteligentes que automaticen la identificación y contacto de clientes potenciales, optimizando la gestión comercial.
+- **Visión**: Ser el referente en herramientas de automatización de ventas para el sector telco, transformando datos de consumo en oportunidades reales de negocio de forma no invasiva.
+- **Claridad con la propuesta de valor**: Ofrecemos un sistema que no solo identifica quién es elegible para migrar, sino que ejecuta el contacto y gestiona la respuesta automáticamente, reduciendo costos operativos y mejorando la experiencia del cliente.
 
 ---
 
