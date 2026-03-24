@@ -15,18 +15,32 @@
 ## Sección 2: Análisis del Mercado
 
 ### Investigación de Mercado
-- **Profundidad y amplitud de la investigación**: ¿Qué fuentes confiables se han utilizado para obtener datos de mercado?
-- **Fuentes**: ¿Se muestran fuentes fiables y actualizadas?
+
+- **Profundidad y amplitud de la investigación:**  
+  Sí. La investigación de mercado se apoya en el análisis del sector de telecomunicaciones, específicamente en la oportunidad de migración de clientes de planes prepago a postpago. Para ello, se consideran fuentes oficiales y especializadas que permiten comprender el comportamiento del mercado, el tamaño del segmento objetivo y la necesidad de soluciones de automatización comercial. Además, se toma en cuenta el contexto de transformación digital del sector, la importancia de la analítica de datos y el uso de canales de comunicación automatizados como WhatsApp y SMS.
+
+- **Fuentes:**  
+  Sí. Se muestran fuentes fiables y actualizadas, como informes del sector TIC, estadísticas oficiales del mercado móvil, estudios de transformación digital y reportes sobre tendencias de comunicación empresarial. Estas fuentes permiten sustentar la viabilidad del proyecto, demostrar la relevancia del segmento prepago dentro del mercado de telecomunicaciones y justificar la necesidad de herramientas que automaticen la identificación y contacto de clientes potenciales.
 
 ### Segmentación del Mercado
-- **Claridad en la segmentación**: ¿Cómo está segmentado el mercado? 
-- **Identificación de segmentos**: ¿Se identifican segmentos específicos y sus necesidades?
+
+- **Claridad en la segmentación:**  
+  Sí. El mercado está segmentado en dos niveles principales: por un lado, las empresas de telecomunicaciones como clientes directos de la solución, y por otro, los usuarios prepago como público final impactado por el sistema. Esta segmentación permite distinguir entre quienes utilizarán la herramienta para gestionar campañas de migración y quienes recibirán las ofertas de cambio a postpago.
+
+- **Identificación de segmentos:**  
+  Sí. Se identifican segmentos específicos y sus necesidades. En el nivel empresarial, el sistema está dirigido al área comercial, marketing, analistas de negocio y asesores de ventas de las compañías de telecomunicaciones, quienes necesitan automatizar la detección de oportunidades, mejorar la eficiencia operativa y dar seguimiento a prospectos. En el nivel del cliente final, se identifican usuarios prepago con características como recargas frecuentes, gasto mensual constante, antigüedad en la compañía y uso activo de servicios móviles. Estos clientes necesitan ofertas claras, personalizadas y poco invasivas que les permitan decidir de manera rápida y sencilla.
 
 ### Clientes Objetivo
-- **Comprensión profunda de los clientes objetivo**: ¿Qué insights se muestran sobre los clientes objetivo?
-R=/Sí. En el proyecto se identifican claramente los clientes objetivo, los cuales se dividen en público interno y público externo. El público interno corresponde al área comercial, marketing y asesores de la empresa de telecomunicaciones, quienes utilizarán el sistema para identificar oportunidades de migración y gestionar prospectos. El público externo está conformado por clientes de planes prepago que presentan un comportamiento de consumo activo, como recargas frecuentes, gasto mensual constante y antigüedad en el servicio. Esta segmentación demuestra que existe una comprensión clara de quiénes utilizarán el sistema y quiénes serán impactados por él.
-- **Comportamientos y preferencias**: ¿Se muestran insights relevantes sobre sus comportamientos y preferencias?
-R=/Sí. Se presentan insights relevantes sobre el comportamiento de los clientes prepago, como la frecuencia de recargas, el gasto promedio mensual, el uso continuo de servicios móviles y la permanencia en la compañía. Estos factores permiten identificar clientes con alta probabilidad de migrar a planes postpago. Además, se reconoce que el área comercial necesita automatizar la detección de oportunidades y obtener métricas sobre las campañas, lo que justifica el desarrollo de un sistema que analice datos de consumo, envíe ofertas automáticas y registre la intención del cliente. Estos insights orientan el diseño del sistema hacia una solución basada en datos y enfocada en mejorar la conversión comercial.
+
+- **Comprensión profunda de los clientes objetivo:**  
+  **R=/** Sí. En el proyecto se identifican claramente los clientes objetivo, los cuales se dividen en público interno y público externo. El público interno corresponde al área comercial, marketing y asesores de la empresa de telecomunicaciones, quienes utilizarán el sistema para identificar oportunidades de migración y gestionar prospectos. El público externo está conformado por clientes de planes prepago que presentan un comportamiento de consumo activo, como recargas frecuentes, gasto mensual constante y antigüedad en el servicio. Esta segmentación demuestra que existe una comprensión clara de quiénes utilizarán el sistema y quiénes serán impactados por él.
+
+- **Comportamientos y preferencias:**  
+  **R=/** Sí. Se presentan insights relevantes sobre el comportamiento de los clientes prepago, como la frecuencia de recargas, el gasto promedio mensual, el uso continuo de servicios móviles y la permanencia en la compañía. Estos factores permiten identificar clientes con alta probabilidad de migrar a planes postpago. Además, se reconoce que el área comercial necesita automatizar la detección de oportunidades y obtener métricas sobre las campañas, lo que justifica el desarrollo de un sistema que analice datos de consumo, envíe ofertas automáticas y registre la intención del cliente. Estos insights orientan el diseño del sistema hacia una solución basada en datos y enfocada en mejorar la conversión comercial.
+
+### Conclusión
+
+El análisis del mercado demuestra que existe una oportunidad clara para implementar un sistema inteligente de migración de clientes prepago a postpago en el sector de telecomunicaciones. La propuesta responde tanto a las necesidades internas de automatización, control y seguimiento comercial de las empresas, como a las características y comportamientos del cliente final. De esta manera, el proyecto presenta coherencia entre la problemática identificada, la segmentación del mercado y la solución planteada.
 
 ---
 
