@@ -44,7 +44,7 @@ Incrementar la tasa de migración de clientes prepago a postpago mediante un sis
 | Juan David Velásquez Restrepo | jdvelasqu2@eafit.edu.co                                          | Desarrollador backend                 |
 | Esteban Salazar Orozco | esalazaro@eafit.edu.co                                          | Diseñador / UX                |
 | Emmanuel Castañeda Cano | ecastanedc@eafit.edu.co                                          | Analista de negocio           |
-| Integrante 5 | correo5@eafit.edu.co                                          | Documentador / Tester         |
+| Jean Paul Gillot Gallego | jpguillot1@eafit.edu.co                                          | Documentador / Tester         |
 
 
 
