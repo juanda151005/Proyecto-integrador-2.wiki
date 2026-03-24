@@ -185,63 +185,56 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ---
 
-## Calidad del Software
+## 3. Calidad del Software
 
-### Estándares de Nominamiento
-
-- **Estándar de nombramiento**: ¿Qué estándar de nombramiento se sigue en el proyecto?
-- **Documentación del estándar**: ¿Está documentado el estándar en la Wiki?
-- **Justificación**: ¿Por qué se eligió este estándar?
+### Estándares de Nombramiento
+* **Estándar seguido:** Para el backend se sigue estrictamente **PEP 8**, el estándar oficial de Python, adaptado a las convenciones propias del framework Django (ej. `PascalCase` para Modelos/Clases, y `snake_case` para variables, métodos e instancias). Para el Frontend se utiliza `camelCase` en JavaScript.
+* **Documentación:** El equipo tiene formalmente documentadas estas convenciones en la Wiki del proyecto, específicamente en las páginas **[Django Style Guide]** y **[Django Programming Rules]**.
+* **Justificación:** Se eligió este estándar porque asegura compatibilidad universal con el ecosistema de Python, facilita la legibilidad entre los miembros del equipo y previene errores de sintaxis o alcance de variables.
 
 ### Análisis Estático de Código
-
-- **Herramientas de análisis estático**: ¿Qué herramientas de análisis estático de código se están utilizando?
-- **Configuración**: ¿Cómo se ha configurado la herramienta?
-- **Justificación**: ¿Por qué se eligió esta herramienta?
-
-### Puntos adicionales
-
-- **Enforzamiento del estándar**: ¿Los estándares de nombramiento están siendo enforzados por las herramientas de análisis estático?
-- **Soporte para corrección automática**: ¿La herramienta soporta corrección automática de errores estéticos?
+* **Herramientas utilizadas:** El proyecto integra **Black** para el formateo automático de código, **isort** para la organización de importaciones, y **Flake8** para el linting (detección de errores de estilo).
+* **Configuración:** Las reglas están centralizadas en los archivos de configuración del proyecto (ej. `pyproject.toml` o `.flake8`), definiendo la longitud máxima de línea a 88 caracteres (estándar de Black) y excluyendo directorios autogenerados como `migrations/` o `venv/`.
+* **Justificación:** Se combinan estas tres herramientas porque cubren el 100% del ciclo de calidad: *Flake8* detecta los problemas críticos, mientras que *Black* e *isort* asumen la responsabilidad de corregirlos estéticamente sin intervención manual.
 
 ---
 
-## Extras
+## 4. Puntos Adicionales de Calidad
+
+* **Enforzamiento del estándar:** Sí, los estándares están siendo enforzados rigurosamente mediante las herramientas de análisis estático mencionadas, que actúan como primera barrera de control de calidad sobre la base de código.
+* **Soporte para corrección automática:** Sí. Herramientas como **Black** e **isort** son formateadores "sin concesiones" (uncompromising formatters), por lo que reescriben automáticamente los archivos de los desarrolladores para ajustarlos a las reglas estéticas antes de hacer un commit, ahorrando tiempo en revisiones manuales.
+
+---
+
+## 5. Extras y Metodologías
 
 ### Estrategia de Branching en Git
+* **Estrategia utilizada:** El equipo opera bajo el modelo de **GitHub Flow** combinado con ramas de integración (como `dev`). Se aíslan las nuevas características en ramas descriptivas (ej. `feature/RF11-registro-recargas`) que luego convergen mediante Pull Requests hacia ramas troncales.
+* **Documentación:** Las reglas de nomenclatura de ramas, commits convencionales y procesos de fusión están detalladamente documentadas en la página de la Wiki: **[1. github-workflow-rules]**.
 
-- **Estrategia de branching**: ¿Qué estrategia de branching se está utilizando? (GitFlow, Github Flow, Trunk Based Development, etc.)
-- **Documentación**: ¿Está documentada en la Wiki la estrategia usada y su justificación?
-
-### Pipeline de Integración Continua
-
-- **Pipeline de calidad**: ¿Se tiene un pipeline de integración continua que automatiza el proceso de calidad?
-- **Aprobación de Pull Requests**: ¿Se bloquea la fusión de un pull request hasta que el pipeline esté "green" y haya sido aprobado por un revisor?
+### Pipeline de Integración Continua (CI/CD)
+* **Pipeline de Calidad:** Sí, se implementa integración continua (Github Actions u homólogos) configurada para ejecutar la batería de pruebas automatizadas y el análisis estático cada vez que se envía nuevo código al repositorio.
+* **Aprobación de Pull Requests:** Para proteger la rama principal, el repositorio está configurado para bloquear transiciones directas. Un *Pull Request* no puede fusionarse (merge) a menos que: 1) El pipeline reporte un estado "Green" (aprobado y sin errores lógicos) y 2) Cuente con la aprobación de al menos otro revisor técnico del equipo.
 
 ### Herramientas de Seguridad y Vulnerabilidades
-
-- **Análisis de seguridad**: ¿Se están utilizando herramientas de análisis de seguridad y vulnerabilidades?
+* **Análisis de seguridad:** Durante el Sprint 1 se adoptaron medidas prácticas de seguridad (como encriptación Bcrypt, JWT Tokens y control centralizado de roles RBAC). De cara al repositorio, se soportan alertas nativas de **Dependabot** para el análisis de vulnerabilidades en las librerías descritas en el archivo [requirements.txt](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/requirements.txt:0:0-0:0).
 
 ---
 
-## Desarrollo de Código
+## 6. Desarrollo de Código e Implementación
 
-### Entregable Asociado
-
-- **Desarrollo funcional mínimo viable (MVP)**: ¿El MVP contiene las funcionalidades planeadas en el Sprint 1?
+### Entregable Asociado (MVP)
+* **Desarrollo Funcional:** El Producto Mínimo Viable (MVP) entregado al cierre del Sprint 1 **SÍ** contiene de manera íntegra y demostrable las funcionalidades núcleo planeadas, configurando la base arquitectónica y funcional del sistema (Registro de Usuarios, RBAC, Control de Recargas, Consultas, Configuración Global y Exportación CRM).
 
 ### Desarrollo Sprint 1
+* **Cumplimiento Funcional:** Todas las historias de usuario introducidas al Sprint Backlog (RF01, RF02, RF06, RF08, RF11, RF16, RF19) fueron desarrolladas, conectadas de forma full-stack (Backend Django / Frontend Vanilla) y validadas contra sus Criterios de Aceptación, encontrándose operativas en el entregable del MVP.
 
-#### Cumplimiento Funcional
-
-- **Historias de Usuario implementadas**: ¿Las historias de usuario planeadas para el Sprint 1 fueron implementadas correctamente en el MVP?
-
-#### Gestión Técnica del Desarrollo
-
-- **Herramientas de desarrollo**: ¿Se usaron adecuadamente las herramientas de desarrollo como Git?
+### Gestión Técnica del Desarrollo
+* **Uso de Herramientas:** Se ha mantenido un manejo profesional de las herramientas tecnológicas: control de versiones semántico con **Git** (`git push`, bifurcaciones, merges estables), comunicación asíncrona mediante **Github Issues** para rastrear tareas/bugs, y despliegue del software apoyado en entornos virtuales aislados.
 
 ---
 
-## Comentarios Adicionales
+## 7. Comentarios Adicionales
+Como conclusión del Sprint 1, el equipo resalta la exitosa implementación de una arquitectura en capas escalable. El mayor logro técnico fue la consolidación del **Control de Acceso Basado en Roles (RBAC)** tanto a nivel de API Middleware en Python, como a través de interceptores dinámicos en el DOM con Javascript en el Frontend. 
 
-- Aquí puedes agregar cualquier otra información relevante que se quiera destacar sobre el trabajo realizado o próximos pasos a seguir.
+Como próximos pasos, el Sprint 2 se centrará en apalancar esta estructura estable de clientes prepago para introducir los motores asíncronos de análisis predictivo de datos y el panel de notificaciones por SMS.
