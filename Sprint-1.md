@@ -24,7 +24,9 @@
 
 ### Clientes Objetivo
 - **Comprensión profunda de los clientes objetivo**: ¿Qué insights se muestran sobre los clientes objetivo?
+R=/Sí. En el proyecto se identifican claramente los clientes objetivo, los cuales se dividen en público interno y público externo. El público interno corresponde al área comercial, marketing y asesores de la empresa de telecomunicaciones, quienes utilizarán el sistema para identificar oportunidades de migración y gestionar prospectos. El público externo está conformado por clientes de planes prepago que presentan un comportamiento de consumo activo, como recargas frecuentes, gasto mensual constante y antigüedad en el servicio. Esta segmentación demuestra que existe una comprensión clara de quiénes utilizarán el sistema y quiénes serán impactados por él.
 - **Comportamientos y preferencias**: ¿Se muestran insights relevantes sobre sus comportamientos y preferencias?
+R=/Sí. Se presentan insights relevantes sobre el comportamiento de los clientes prepago, como la frecuencia de recargas, el gasto promedio mensual, el uso continuo de servicios móviles y la permanencia en la compañía. Estos factores permiten identificar clientes con alta probabilidad de migrar a planes postpago. Además, se reconoce que el área comercial necesita automatizar la detección de oportunidades y obtener métricas sobre las campañas, lo que justifica el desarrollo de un sistema que analice datos de consumo, envíe ofertas automáticas y registre la intención del cliente. Estos insights orientan el diseño del sistema hacia una solución basada en datos y enfocada en mejorar la conversión comercial.
 
 ---
 
