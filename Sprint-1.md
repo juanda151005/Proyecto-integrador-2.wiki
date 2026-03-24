@@ -3,7 +3,7 @@
 ## Sección 1: Descripción del Negocio
 
 ### Descripción del Negocio
-- **Breve descripción del negocio para el que están trabajando.**
+- Nuestro proyecto consiste en la creación de un equipo de consultoría y desarrollo conformado por estudiantes, que ofrecen soluciones tecnológicas y estratégicas a organizaciones reales. El problema que resolvemos es la necesidad de las empresas de contar con apoyo especializado para analizar, diseñar o mejorar procesos, sistemas o modelos de negocio, sin incurrir en altos costos de consultoría tradicional. Como equipo, nos encargamos de diagnosticar necesidades, proponer soluciones viables, diseñar e implementar prototipos o modelos funcionales y presentar resultados medibles. Nuestras actividades principales incluyen análisis de requerimientos, investigación, desarrollo técnico, validación de soluciones y presentación de entregables al cliente.
 
 ### Misión y Visión
 - **Misión**: Dirección para el negocio a largo plazo.
