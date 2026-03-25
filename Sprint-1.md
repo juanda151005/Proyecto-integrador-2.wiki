@@ -176,7 +176,7 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ---
 
-## 3. Calidad del Software
+## Calidad del Software
 
 ### Estándares de Nombramiento
 * **Estándar seguido:** Para el backend se sigue estrictamente **PEP 8**, el estándar oficial de Python, adaptado a las convenciones propias del framework Django (ej. `PascalCase` para Modelos/Clases, y `snake_case` para variables, métodos e instancias). Para el Frontend se utiliza `camelCase` en JavaScript.
@@ -190,14 +190,14 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ---
 
-## 4. Puntos Adicionales de Calidad
+## Puntos Adicionales de Calidad
 
 * **Enforzamiento del estándar:** Sí, los estándares están siendo enforzados rigurosamente mediante las herramientas de análisis estático mencionadas, que actúan como primera barrera de control de calidad sobre la base de código.
 * **Soporte para corrección automática:** Sí. Herramientas como **Black** e **isort** son formateadores "sin concesiones" (uncompromising formatters), por lo que reescriben automáticamente los archivos de los desarrolladores para ajustarlos a las reglas estéticas antes de hacer un commit, ahorrando tiempo en revisiones manuales.
 
 ---
 
-## 5. Extras y Metodologías
+## Extras y Metodologías
 
 ### Estrategia de Branching en Git
 * **Estrategia utilizada:** El equipo opera bajo el modelo de **GitHub Flow** combinado con ramas de integración (como `dev`). Se aíslan las nuevas características en ramas descriptivas (ej. `feature/RF11-registro-recargas`) que luego convergen mediante Pull Requests hacia ramas troncales.
@@ -223,7 +223,7 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ---
 
-## 6. Desarrollo de Código e Implementación
+## Desarrollo de Código e Implementación
 
 ### Entregable Asociado (MVP)
 * **Desarrollo Funcional:** El Producto Mínimo Viable (MVP) entregado al cierre del Sprint 1 **SÍ** contiene de manera íntegra y demostrable las funcionalidades núcleo planeadas, configurando la base arquitectónica y funcional del sistema (Registro de Usuarios, RBAC, Control de Recargas, Consultas, Configuración Global y Exportación CRM).
@@ -236,7 +236,7 @@ Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Role
 
 ---
 
-## 7. Comentarios Adicionales
+## Comentarios Adicionales
 Como conclusión del Sprint 1, el equipo resalta la exitosa implementación de una arquitectura en capas escalable. El mayor logro técnico fue la consolidación del **Control de Acceso Basado en Roles (RBAC)** tanto a nivel de API Middleware en Python, como a través de interceptores dinámicos en el DOM con Javascript en el Frontend. 
 
 Como próximos pasos, el Sprint 2 se centrará en apalancar esta estructura estable de clientes prepago para introducir los motores asíncronos de análisis predictivo de datos y el panel de notificaciones por SMS.
