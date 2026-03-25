@@ -92,22 +92,14 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
-### HU 2: RF 02 - Autenticación de Usuarios (#31)
-**Descripción:** Como Usuario, quiero ingresar al sistema mediante mis credenciales para acceder a funcionalidades de mi rol.
+### HU 2 - RF02: Autenticación de Usuarios
 
-#### Criterios de Aceptación (Formato BDD)
-1. **Dado** que soy un usuario registrado pero "Inactivo".
-   **Cuando** intento hacer login con mis credenciales correctas.
-   **Entonces** el sistema debe denegarme el acceso.
-2. **Dado** que he iniciado sesión exitosamente.
-   **Cuando** pasa el tiempo de inactividad definido (ej. 1 hora).
-   **Entonces** mi token JWT debe expirar y el sistema debe exigirme iniciar sesión nuevamente.
-
-#### Casos de Prueba (CP)
-| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
-|---|---|---|---|---|
-| **CP-02-01** | CA 1 | Usuario: inactivo@ejemplo.com, Pass: `1234` | Código 401 (Unauthorized). "Cuenta desactivada". | Aprobado |
-| **CP-02-02** | CA 2 | Token con más de 1h de antigüedad | Código 401 al intentar acceder a `/api/v1/clients/`. | Aprobado |
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | El sistema permite el acceso solo a usuarios registrados y activos | CP 1.1 (Acceso exitoso de usuario activo) | El usuario está registrado y con estado "activo" | Se inicia sesión con el correo y contraseña correctos | El sistema valida las credenciales, genera el token de sesión (JWT) y permite el ingreso al panel principal |
+| CA-1 | El sistema permite el acceso solo a usuarios registrados y activos | CP 1.2 (Denegación por credenciales inválidas) | Se intenta ingresar con datos erróneos o no registrados | Se envía el formulario de login | El sistema muestra un mensaje de error indicando "credenciales inválidas" y mantiene al usuario en la pantalla de inicio de sesión |
+| CA-1 | El sistema permite el acceso solo a usuarios registrados y activos | CP 1.3 (Denegación por usuario inactivo) | El usuario está registrado pero marcado como "inactivo" | Se intenta autenticar con credenciales correctas | El sistema bloquea el acceso y notifica que la cuenta se encuentra deshabilitada |
+| CA-2 | El token de sesión expira después de un tiempo de inactividad definido | CP 2.1 (Cierre de sesión por inactividad) | El usuario tiene una sesión iniciada en la plataforma | Se produce un periodo de inactividad que supera el tiempo configurado en el sistema | El token JWT pierde su validez y el usuario es redirigido automáticamente al login al intentar realizar cualquier acción |
 
 ---
 
