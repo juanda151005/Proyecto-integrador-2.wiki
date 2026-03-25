@@ -114,6 +114,17 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
+### HU 4 - RF08: Actualización de Registros Existentes
+
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | El sistema mantiene la integridad de los datos relacionados | CP 1.1 (Persistencia de relaciones tras edición) | Existe un cliente prepago con un histórico de recargas vinculado | Se actualiza el tipo de plan en su perfil | El sistema guarda el cambio correctamente y todas las recargas históricas siguen asociadas de forma íntegra al identificador del cliente |
+| CA-1 | El sistema mantiene la integridad de los datos relacionados | CP 1.2 (Validación de integridad en campos críticos) | El usuario está editando un registro de cliente | Se intenta guardar una modificación con datos inválidos (ej. un número de teléfono con formato erróneo) | El sistema bloquea la actualización y mantiene la información original sin alteraciones en la base de datos |
+| CA-2 | Solo los usuarios con permisos de edición pueden realizar esta acción | CP 2.1 (Restricción de edición por rol) | El usuario está autenticado con el rol de "Asesor" (quien no posee permisos de edición) | Se intenta acceder a la interfaz de edición o enviar una petición `PATCH` al sistema | La plataforma deniega la acción y muestra un mensaje de acceso restringido |
+| CA-2 | Solo los usuarios con permisos de edición pueden realizar esta acción | CP 2.2 (Ejecución de edición autorizada) | El usuario está autenticado como "Analista" | Se corrige un dato en un registro existente y se guarda el cambio | El sistema valida el permiso del usuario, aplica la actualización con éxito y confirma la operación mediante una notificación |
+
+---
+
 ### HU 5 - RF11: Registro de Recargas
 
 | ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
