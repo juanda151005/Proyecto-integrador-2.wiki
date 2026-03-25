@@ -103,6 +103,17 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
+### HU 3 - RF06: Registro de Clientes Prepago
+
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | El sistema permite guardar la fecha de activación y el plan actual del cliente | CP 1.1 (Registro exitoso de datos básicos) | El usuario está autenticado como Analista en el formulario de creación de clientes | Se ingresa un número de teléfono válido, la fecha de activación y el nombre del plan prepago | El sistema almacena el registro satisfactoriamente y lo visualiza en la tabla general de clientes |
+| CA-1 | El sistema permite guardar la fecha de activación y el plan actual del cliente | CP 1.2 (Validación de campos obligatorios) | El usuario está completando el registro de un cliente | Se intenta guardar la información dejando vacía la fecha de activación o el tipo de plan | El sistema impide el registro y resalta los campos obligatorios pendientes por diligenciar |
+| CA-2 | Se valida que el número de teléfono sea único en la base de datos | CP 2.1 (Validación de unicidad de teléfono) | El número `3001234567` ya se encuentra registrado en el sistema | Se intenta crear un nuevo cliente utilizando ese mismo número telefónico | El backend bloquea la operación y muestra una alerta indicando que el número ya está vinculado a otro registro |
+| CA-2 | Se valida que el número de teléfono sea único en la base de datos | CP 2.2 (Validación de formato de teléfono) | El usuario se encuentra en el formulario de registro | Se ingresa un valor inválido en el campo de teléfono (ej. letras o menos de 10 dígitos) | El sistema activa el mensaje de error de formato y no permite habilitar el botón de guardado |
+
+---
+
 ### HU 5 - RF11: Registro de Recargas
 
 | ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
