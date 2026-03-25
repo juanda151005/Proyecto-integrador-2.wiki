@@ -161,15 +161,16 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ### Evidencias de la ejecución de pruebas:
 
-**RF11:**  
+### RF11:  
 <img width="750" height="450" alt="image" src="https://github.com/user-attachments/assets/b29be4fe-b2a6-44d5-9773-c29c0dd5aca4" />
 
 
-**RF19:**
+### RF19:
 
-Vista desde el rol asesor:
+** Vista desde el rol asesor: ** Las funciones se limitan con base en su rol y también si intenta acceder por la url a direcciones que son solo para usuarios tipo **ADMIN** aparecerá una advertencia.
 
-<img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/eee7f9bc-cadc-4746-99fb-b3ee8eb73ec2" />
+<img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/eee7f9bc-cadc-4746-99fb-b3ee8eb73ec2" />  
+<img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/9d30e191-ca1f-45e9-abdf-8aaa0831257a" />
 
 
 
