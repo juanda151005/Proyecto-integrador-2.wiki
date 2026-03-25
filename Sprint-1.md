@@ -170,7 +170,7 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 **Vista desde el rol asesor:** Las funciones se limitan con base en su rol y también si intenta acceder por la url a direcciones que son solo para usuarios tipo **ADMIN** aparecerá una advertencia.
 
 <img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/eee7f9bc-cadc-4746-99fb-b3ee8eb73ec2" />  
-<img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/9d30e191-ca1f-45e9-abdf-8aaa0831257a" />
+<img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/9d30e191-ca1f-45e9-abdf-8aaa0831257a" />  
 
 **Vista desde el rol administrador:** El menú lateral muestra **todas** las opciones (incluyendo Usuarios, Configuración Global y Bitácora).  
 <img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/909f6b12-0cae-474c-b601-1a6761bf75e2" />
