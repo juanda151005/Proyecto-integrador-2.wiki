@@ -133,19 +133,14 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
-### HU 5: RF 19 - Control de acceso basado en roles (RBAC) (#48)
-**Descripción:** Como Sistema, debo restringir acceso a rutas y botones según el rol del usuario.
+### HU 7 - RF19: Control de acceso basado en roles (RBAC)
 
-#### Criterios de Aceptación (Formato BDD)
-1. **Dado** que he iniciado sesión con un usuario de rol "Asesor".
-   **Cuando** intento visualizar o acceder a la interfaz de "Gestión de Usuarios" o "Configuración".
-   **Entonces** dichos botones deben estar ocultos y la URL protegida me debe bloquear.
-
-#### Casos de Prueba (CP)
-| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
-|---|---|---|---|---|
-| **CP-19-01** | CA 1 | Login como Asesor y navegación por el menú lateral | Botones "Configuración" y "Usuraios" ocultos (`d-none`). | ✅ Aprobado con Correcciones (Ver Sección 2) |
-| **CP-19-02** | CA 1 | Login como Asesor e intentar entrar a [/usuarios.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/usuarios.html:0:0-0:0) a la fuerza | Redirección a [acceso-denegado.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/acceso-denegado.html:0:0-0:0). | Aprobado |
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | Un "Asesor" no puede acceder a las configuraciones de "Administrador" | CP 1.1 (Restricción de acceso por URL) | El usuario está autenticado en el sistema con el rol de "Asesor" | Se intenta ingresar manualmente mediante la URL a la sección de configuraciones globales del sistema | El sistema bloquea el acceso, deniega la petición y redirige al usuario a su panel de inicio |
+| CA-1 | Un "Asesor" no puede acceder a las configuraciones de "Administrador" | CP 1.2 (Ocultamiento de elementos en la UI) | El usuario con rol de "Asesor" está visualizando el panel de gestión de clientes | Se carga la interfaz | Los botones o menús exclusivos de administración (como "Eliminar Registro" o "Configuración de Reglas") no son visibles ni interactuables para el usuario |
+| CA-1 | Un "Asesor" no puede acceder a las configuraciones de "Administrador" | CP 1.3 (Acceso permitido para rol autorizado) | El usuario está autenticado con el rol de "Administrador" | Se accede a los módulos de configuración del sistema | El sistema permite el ingreso sin restricciones y habilita todas las herramientas de gestión administrativa |
+| CA-1 | Un "Asesor" no puede acceder a las configuraciones de "Administrador" | CP 1.4 (Validación de permisos en el Backend) | Se envía una petición API desde un cliente autenticado como "Asesor" hacia un endpoint protegido (ej. `/api/config`) | El servidor recibe la solicitud | El middleware de seguridad rechaza la petición con un código de estado `403 Forbidden` |
 
 ---
 
