@@ -165,6 +165,14 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 <img width="750" height="450" alt="image" src="https://github.com/user-attachments/assets/b29be4fe-b2a6-44d5-9773-c29c0dd5aca4" />
 
 
+**RF19:**
+
+Vista desde el rol asesor:
+
+<img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/eee7f9bc-cadc-4746-99fb-b3ee8eb73ec2" />
+
+
+
 ### Reporte Oficial de Bug Encontrado en Ejecución
 Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Roles RBAC), se detectó el siguiente incidente:
 
