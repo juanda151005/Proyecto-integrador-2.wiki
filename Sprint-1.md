@@ -136,7 +136,7 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
-### HU 5: RF16: Configuración de Parámetros Generales
+### HU 6: RF16: Configuración de Parámetros Generales
 
 | ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
 |----|------------------------|----------------|------|--------|----------|
