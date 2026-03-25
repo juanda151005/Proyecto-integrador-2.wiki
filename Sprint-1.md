@@ -157,10 +157,11 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
-## 2. Ejecución Integrada y Trazabilidad de Errores (Bugs)
+## 2. Ejecución de pruebas y reporte de errores
 
-Para garantizar la conexión lógica exigida (**HU -> CP -> Error**), todas las pruebas fueron ejecutadas manualmente sobre el entorno local y respaldadas por los *Unit Tests* y la Consola de Desarrollador del navegador.
+### Evidencias de la ejecución de pruebas:
 
+**RF11:**
 <img width="1513" height="899" alt="image" src="https://github.com/user-attachments/assets/b29be4fe-b2a6-44d5-9773-c29c0dd5aca4" />
 
 
