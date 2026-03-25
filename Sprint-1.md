@@ -81,26 +81,14 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ## 1. Diseño de Casos de Prueba por Historia de Usuario
 
-### HU 1: RF 01 - Gestión de Usuarios y Roles (#30)
-**Descripción:** Como Administrador, quiero crear nuevos usuarios y asignarles roles específicos para controlar permisos.
+### HU 1 - RF01: Gestión de Usuarios y Roles
 
-#### Criterios de Aceptación (Formato BDD)
-1. **Dado** que soy un Administrador en el panel de creación de usuarios.
-   **Cuando** registro un usuario nuevo eligiendo el rol "Asesor" o "Analista".
-   **Entonces** el sistema debe permitir la asignación de dicho rol exitosamente.
-2. **Dado** que intento registrar un usuario.
-   **Cuando** ingreso un correo electrónico que ya existe en la base de datos.
-   **Entonces** el sistema debe arrojar un error de validación y no permitir el registro.
-3. **Dado** que un usuario se ha registrado en el sistema.
-   **Cuando** verifico la base de datos.
-   **Entonces** la contraseña debe estar hasheada y ser ilegible (ej. BCrypt).
-
-#### Casos de Prueba (CP)
-| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
-|---|---|---|---|---|
-| **CP-01-01** | CA 1 | Nombre: Juan, Correo: j@ejemplo.com, Rol: Asesor | Código 201 (Created). Usuario aparece en lista con rol "Asesor". | Aprobado |
-| **CP-01-02** | CA 2 | Correo: admin@smartmig.com (Ya existente) | Código 400 (Bad Request). Mensaje: "Correo duplicado". | Aprobado |
-| **CP-01-03** | CA 3 | Contraseña plana: `Segura123!` | En BD se observa hash tipo `$2b$12$...` | Aprobado |
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | El sistema permite asignar al menos un rol al crear el usuario | CP 1.1 (Asignación de rol exitosa) | El usuario está autenticado como Administrador en el panel de creación de usuarios | Se registra un nuevo usuario seleccionando el rol de "Analista" | El usuario se crea correctamente y el sistema confirma la asignación de dicho rol |
+| CA-1 | El sistema permite asignar al menos un rol al crear el usuario | CP 1.2 (Validación de rol obligatorio) | El usuario se encuentra en el formulario de creación de usuario | Se intenta guardar el registro sin haber seleccionado ningún rol del listado | El sistema impide el registro y muestra una alerta indicando que la selección de un rol es obligatoria |
+| CA-2 | No se permiten correos electrónicos duplicados en la base de datos | CP 2.1 (Validación de correo único) | Ya existe un usuario registrado con el correo `jdvelasqu2@eafit.edu.co` | Se intenta crear un nuevo usuario utilizando ese mismo correo electrónico | El sistema rechaza la operación y muestra un error indicando que el correo ya se encuentra en uso |
+| CA-3 | La contraseña se almacena de forma segura (hasheada) | CP 3.1 (Verificación de encriptación) | Se ha registrado un nuevo usuario con una contraseña definida (ej. `Eafit2026*`) | Se consulta el registro directamente en la base de datos | El campo de la contraseña muestra una cadena de texto encriptada (hash) y no la clave en texto plano |
 
 ---
 
