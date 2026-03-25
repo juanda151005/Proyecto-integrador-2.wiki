@@ -103,18 +103,14 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
-### HU 3: RF 11 - Registro de Recargas (#40)
-**Descripción:** Como Sistema, debo registrar cada recarga realizada por clientes prepago.
+### HU 5 - RF11: Registro de Recargas
 
-#### Criterios de Aceptación (Formato BDD)
-1. **Dado** que el Asesor llena el formulario de nueva recarga.
-   **Cuando** envía la información.
-   **Entonces** el nuevo registro de recarga debe incluir el monto exacto, la fecha de transacción y el cliente asociado.
-
-#### Casos de Prueba (CP)
-| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
-|---|---|---|---|---|
-| **CP-11-01** | CA 1 | Cliente: ID 15, Monto: 25000, Fecha: Hoy | La recarga y los 3 atributos requeridos se guardan en BD. | Aprobado |
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | Cada registro incluye el monto exacto, la fecha de la transacción y el cliente asociado | CP 1.1 (Registro exitoso de recarga) | Existe un cliente prepago registrado en la base de datos | Se envía una petición válida al endpoint `POST /api/topups` con el monto, la fecha y el ID del cliente | El sistema crea el registro satisfactoriamente en la tabla `TopUps` y retorna un código de éxito |
+| CA-1 | Cada registro incluye el monto exacto, la fecha de la transacción y el cliente asociado | CP 1.2 (Validación de cliente existente) | Se intenta registrar una recarga | Se envía la transacción con un ID de cliente que no existe en el sistema | El backend rechaza la operación y devuelve un error indicando que el cliente asociado no es válido |
+| CA-1 | Cada registro incluye el monto exacto, la fecha de la transacción y el cliente asociado | CP 1.3 (Integridad de campos obligatorios) | Se está procesando una recarga | Se intenta guardar el registro omitiendo el monto o la fecha de la transacción | El sistema impide el guardado y notifica al usuario sobre la falta de datos obligatorios para completar la operación |
+| CA-1 | Cada registro incluye el monto exacto, la fecha de la transacción y el cliente asociado | CP 1.4 (Persistencia de valores exactos) | Se ha registrado una recarga de un valor específico (ej. `35.500`) | Se consulta el registro en la base de datos | El monto almacenado coincide exactamente con el valor enviado inicialmente, sin redondeos no autorizados |
 
 ---
 
