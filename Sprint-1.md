@@ -167,27 +167,34 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ### RF19:
 
-**Vista desde el rol asesor: (CP 1.1, CP 1.2)** Las funciones se limitan con base en su rol y también si intenta acceder por la url a direcciones que son solo para usuarios tipo **ADMIN** aparecerá una advertencia.
+**Vista desde el rol asesor (CP 1.1, CP 1.2):** Las funciones se limitan con base en su rol y también si intenta acceder por la url a direcciones que son solo para usuarios tipo **ADMIN** aparecerá una advertencia.
 
 <img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/eee7f9bc-cadc-4746-99fb-b3ee8eb73ec2" />  
 <img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/9d30e191-ca1f-45e9-abdf-8aaa0831257a" />  
 
-**Vista desde el rol administrador: (CP 1.3)** El menú lateral muestra **todas** las opciones (incluyendo Usuarios, Configuración Global y Bitácora).  
+**Vista desde el rol administrador (CP 1.3):** El menú lateral muestra **todas** las opciones (incluyendo Usuarios, Configuración Global y Bitácora).  
 <img width="950" height="425" alt="image" src="https://github.com/user-attachments/assets/909f6b12-0cae-474c-b601-1a6761bf75e2" />
 
 
 
 
-### Reporte Oficial de Bug Encontrado en Ejecución
-Durante la ejecución del caso de prueba **CP-19-01** (asociado al RF 19 de Roles RBAC), se detectó el siguiente incidente:
+## Reporte de errores y bugs:
 
-* **Trazabilidad del Requisito:** HU `RF 19 (#48)` ➜ Caso de Prueba `CP-19-01`.
-* **Descripción del Bug:** Al navegar por el menú lateral desde ciertas ventanas (como la vista de *Clientes Prepago*), desaparecieron subitamente botones exclusivos de Administrador (Bitácora, Configuración) a pesar de estar logueado como un Administrador. **La prueba falló temporalmente.**
-* **Diagnóstico Lógico:** Se encontró que los archivos HTML ([clientes.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/clientes.html:0:0-0:0)) tenían bloques de Javascript antiguos y asilados (hard-coded) que solo validaban específicamente el botón de Usuarios, en vez de usar la función global de protección del software. 
-* **Solución Aplicada (Fix):** 
-  Se desarrolló y probó en todas las vistas la inyección del Guard centralizado `SecurityService.initPage()`. Este Guard aplica el rol `[data-rbac-roles="ADMIN"]` dinámicamente sobre todo el DOM garantizando que ninguna opción vuelva a desaparecer de forma dispar.
-* **Evidencia de Cierre:** El bug fue corregido y empaquetado formalmente en el commit `7cc14f7` (*"fix: correccion de sidebar y visibilidad de opciones administrador"*). Posteriormente el **CP-19-01 se re-ejecutó de manera exitosa.**
-
+### Bug 01: Fuga asíncrona de botones protegidos (Control de Acceso)
+* **Requisito Afectado:** RF19 (Control de acceso basado en roles RBAC).
+* **Caso de Prueba (CP):** CP 1.2 (Ocultamiento de elementos en la UI).
+* **Descripción del Error:** Al ingresar como "Asesor" a la vista de Clientes Prepago, el botón rojo de "Eliminar Registro" seguía apareciendo en la tabla. Sucede que la función inicializadora de seguridad `SecurityService.applyRBAC()` ocultaba los botones al cargar la página, de forma síncrona. Sin embargo, las filas de la tabla se inyectaban asincrónicamente vía Promesas (*Fetch API*), evadiendo el escudo de seguridad.
+* **Solución Implementada:** Se modificó la inyección HTML en [clientes.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/clientes.html:0:0-0:0) para incluir un operador condicional en Javascript directamente en el *Template Literal* `${SecurityService.hasRole(['ADMIN']) ? '<button...' : ''}`. Esto aseguró una validación de interfaz en tiempo real bloqueando definitivamente el renderizado del botón a usuarios no autorizados.
+### Bug 02: Desrutamiento de endpoints desde Fetch API
+* **Requisito Afectado:** RF11 (Registro de Recargas) / RF06 (Gestión de Clientes).
+* **Caso de Prueba (CP):** Interacciones transversales entre módulos y validación de clientes existentes.
+* **Descripción del Error:** En la vista de [recargas.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/recargas.html:0:0-0:0), la tabla aparecía en blanco y mostraba un pantallazo rojo de *Error al cargar datos*. En la consola de red (Red) se evidenciaba que el Frontend estaba haciendo peticiones a un endpoint muerto: `/api/v1/core_business/clients/` (generando un `404 Not Found`).
+* **Solución Implementada:** Se corrigió directamente el script consumidor en [recargas.html](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/frontend/recargas.html:0:0-0:0), ajustando las URLs de *fetchAPI* para que apuntaran limpiamente al enrutador base `/api/v1/clients/` establecido en las urls de proyecto [config/urls.py](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/config/urls.py:0:0-0:0).
+### Bug 03: Incompatibilidad Crítica del Entorno de Ejecución (Python 3.14)
+* **Requisito Afectado:** Pruebas transversales (Globales) / Interfaz Administrativa de Django.
+* **Caso de Prueba (CP):** Interacciones con el Backend Admin para validación de RF01 y RF02.
+* **Descripción del Error:** El equipo experimentó cierres súbitos (*crashes*) y excepciones tipo `SyntaxError` y `ModuleNotFoundError` al intentar levantar o navegar por el `/admin/` de Django. Se encontró que la versión experimental *Python 3.14.0a* instalada de forma global en algunas máquinas no soportaba ciertas dependencias internas del framework.
+* **Solución Implementada:** Se estandarizó el uso de un entorno virtual blindado (`venv`) fijado a **Python 3.12**. Se añadió un archivo [.python-version](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/.python-version:0:0-0:0) al repositorio y se escribió una alerta de parada en bloque en la parte superior del archivo [requirements.txt](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/requirements.txt:0:0-0:0) advirtiendo a futuros colaboradores sobre la incompatibilidad.
 ---
 
 ## Calidad del Software
