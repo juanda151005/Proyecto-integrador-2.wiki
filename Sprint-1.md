@@ -136,18 +136,13 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ---
 
-### HU 4: RF 16 - Configuración de parámetros generales (#45)
-**Descripción:** Como Administrador, quiero ajustar variables globales (ej. límites Twilio).
+### HU 5: RF16: Configuración de Parámetros Generales
 
-#### Criterios de Aceptación (Formato BDD)
-1. **Dado** que soy Administrador en la pantalla de Configuración.
-   **Cuando** modifico la periodicidad del motor de análisis.
-   **Entonces** los cambios se la aplican globalmente de manera inmediata sin que se caiga o reinicie el servidor Django.
-
-#### Casos de Prueba (CP)
-| ID CP | Criterio (CA) | Datos de Prueba | Resultado Esperado | Estado de Ejecución |
-|---|---|---|---|---|
-| **CP-16-01** | CA 1 | Cambiar `analysis_interval_minutes` de 60 a 30 | Base de datos actualiza el *Settings Singleton* y el sistema lo lee en la próxima ejecución. | Aprobado |
+| ID | Criterio de Aceptación | Caso de Prueba | Dado | Cuando | Entonces |
+|----|------------------------|----------------|------|--------|----------|
+| CA-1 | Los cambios se aplican globalmente al motor de análisis sin requerir reinicio del servidor | CP 1.1 (Actualización dinámica de parámetros) | El usuario está autenticado como Administrador en el panel de configuración global | Se modifica una variable crítica (ej. el límite de reintentos de Twilio) y se guarda el cambio | El sistema actualiza el valor en la base de datos y el motor de análisis lo toma automáticamente para la siguiente ejecución sin necesidad de reiniciar los servicios del servidor |
+| CA-1 | Los cambios se aplican globalmente al motor de análisis sin requerir reinicio del servidor | CP 1.2 (Persistencia de la configuración) | Se ha ajustado la periodicidad del análisis desde la interfaz gráfica | Se realiza una nueva carga del panel administrativo o un refresco del navegador | El sistema muestra los valores actualizados correctamente, garantizando que la configuración sea persistente en la tabla de `settings` |
+| CA-1 | Los cambios se aplican globalmente al motor de análisis sin requerir reinicio del servidor | CP 1.3 (Validación de impacto en el motor) | El sistema está identificando clientes elegibles | Se realiza un cambio en los criterios de gasto promedio desde el panel de configuración | El motor de reglas utiliza inmediatamente los nuevos umbrales para clasificar a los usuarios en el ciclo de evaluación actual |
 
 ---
 
