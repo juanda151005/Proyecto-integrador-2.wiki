@@ -168,6 +168,8 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 ### RF11:  
 <img width="750" height="450" alt="image" src="https://github.com/user-attachments/assets/b29be4fe-b2a6-44d5-9773-c29c0dd5aca4" />
 
+### RF16 (CP 1.1, CP 1.2):
+[Video donde se muestran los casos de prueba](https://www.youtube.com/watch?v=KelHFDM4Hzo)
 
 ### RF19:
 
