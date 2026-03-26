@@ -290,11 +290,12 @@ Los tipos de commit permitidos son:
 
 Los mensajes deben redactarse siempre en **modo imperativo**, tratando la descripción como un comando directo. Por ejemplo, se debe utilizar `add user authentication` en lugar de formas en pasado o presente continuo.
 
-### Herramientas de Seguridad y Vulnerabilidades
+## Herramientas de Seguridad y Vulnerabilidades
 * **Análisis de seguridad:** Durante el Sprint 1 se adoptaron medidas prácticas de seguridad (como encriptación Bcrypt, JWT Tokens y control centralizado de roles RBAC). De cara al repositorio, se soportan alertas nativas de **Dependabot** para el análisis de vulnerabilidades en las librerías descritas en el archivo [requirements.txt](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/requirements.txt:0:0-0:0).
 
+---
 
-### Ceremonias agiles
+# Ceremonias agiles
 <img width="833" height="494" alt="image" src="https://github.com/user-attachments/assets/e56d5825-f354-4a02-a90f-87d0d3f2781a" />
 
 <img width="1600" height="803" alt="image" src="https://github.com/user-attachments/assets/61f3f4a4-936f-4d8f-893b-b5b04097c3b6" />
