@@ -1,4 +1,4 @@
-## Bienvenidos a la Wiki de SmartMigration: Proyecto Integrador 2
+## Bienvenidos a la Wiki de nuestro proyecto de la materia Proyecto Integrador 2
 
 ### Descripción del Proyecto
 
