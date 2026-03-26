@@ -200,9 +200,16 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 ## Calidad del Software
 
 ### Estándares de Nombramiento
-* **Estándar seguido:** Para el backend se sigue estrictamente **PEP 8**, el estándar oficial de Python, adaptado a las convenciones propias del framework Django (ej. `PascalCase` para Modelos/Clases, y `snake_case` para variables, métodos e instancias). Para el Frontend se utiliza `camelCase` en JavaScript.
-* **Documentación:** El equipo tiene formalmente documentadas estas convenciones en la Wiki del proyecto, específicamente en las páginas **[Django Style Guide]** y **[Django Programming Rules]**.
-* **Justificación:** Se eligió este estándar porque asegura compatibilidad universal con el ecosistema de Python, facilita la legibilidad entre los miembros del equipo y previene errores de sintaxis o alcance de variables.
+
+Para garantizar la mantenibilidad y la colaboración eficiente entre los cinco integrantes del equipo, el proyecto adopta la **Guía de Estilo de Django** como estándar oficial. Este estándar se fundamenta en **PEP 8** y se aplica de forma automatizada mediante herramientas de análisis estático.
+
+### Justificación del Estándar
+
+La adopción de un estándar único y automatizado tiene como objetivos:
+
+1. **Uniformidad:** Garantizar que el código escrito por diferentes desarrolladores parezca escrito por una sola persona.
+2. **Productividad:** Eliminar debates subjetivos sobre el estilo de codificación ("bikeshedding"), permitiendo al equipo enfocarse exclusivamente en la lógica de negocio.
+3. **Calidad:** Reducir errores técnicos derivados de una mala lectura del código y facilitar el proceso de revisión de Pull Requests (PR).
 
 ### Análisis Estático de Código
 * **Herramientas utilizadas:** El proyecto integra **Black** para el formateo automático de código, **isort** para la organización de importaciones, y **Flake8** para el linting (detección de errores de estilo).
