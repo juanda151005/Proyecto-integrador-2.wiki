@@ -1,6 +1,6 @@
-## Bienvenidos a la Wiki de nuestro proyecto de la materia Proyecto Integrador 2
+# Bienvenidos a la Wiki de nuestro proyecto de la materia Proyecto Integrador 2
 
-### Descripción del Proyecto
+## Descripción del Proyecto
 
 Este repositorio alberga el desarrollo de un sistema inteligente de análisis y notificación automática diseñado para el sector de telecomunicaciones. El objetivo central es optimizar la tasa de conversión de clientes en modalidad prepago hacia planes postpago mediante el procesamiento de datos de consumo y la automatización del contacto comercial.
 
@@ -8,7 +8,7 @@ El software integra un motor de reglas de negocio que evalúa periódicamente el
 
 ---
 
-### Estado Actual del Desarrollo
+## Estado Actual del Desarrollo
 
 A la fecha, el proyecto ha completado su primera fase de implementación enfocada en los fundamentos del sistema y la gestión de seguridad. Se ha consolidado un Producto Mínimo Viable (MVP) que incluye:
 
@@ -19,7 +19,7 @@ A la fecha, el proyecto ha completado su primera fase de implementación enfocad
 
 ---
 
-### Visión y Alcance Futuro
+## Visión y Alcance Futuro
 
 El proyecto se encamina hacia la automatización total del ciclo de vida del prospecto. En las próximas etapas, se espera alcanzar los siguientes hitos:
 
@@ -29,7 +29,7 @@ El proyecto se encamina hacia la automatización total del ciclo de vida del pro
 
 ---
 
-### Documentación del Proyecto
+## Documentación del Proyecto
 
 En esta sección se detallan los estándares técnicos y las reglas de negocio que rigen el desarrollo del software:
 
@@ -39,16 +39,18 @@ En esta sección se detallan los estándares técnicos y las reglas de negocio q
 
 ---
 
-### Ciclo de Sprints
+## Ciclo de Sprints
 
 Acceda al detalle de la planificación, evidencias de ceremonias y resultados de cada etapa del proyecto:
 
 - [Sprint 0: Configuración y Definición](Sprint-0)
 - [Sprint 1: Fundamentos y Seguridad](Sprint-1)
+- [Sprint 2: En proceso ...](Sprint-2)
+- [Sprint 3: En proceso ...](Sprint-3)
 
 ---
 
-### Equipo de Desarrollo
+## Equipo de Desarrollo
 
 El proyecto es ejecutado por un equipo multidisciplinario encargado del análisis, diseño, implementación y aseguramiento de la calidad:
 
