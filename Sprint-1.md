@@ -212,9 +212,22 @@ La adopción de un estándar único y automatizado tiene como objetivos:
 3. **Calidad:** Reducir errores técnicos derivados de una mala lectura del código y facilitar el proceso de revisión de Pull Requests (PR).
 
 ### Análisis Estático de Código
-* **Herramientas utilizadas:** El proyecto integra **Black** para el formateo automático de código, **isort** para la organización de importaciones, y **Flake8** para el linting (detección de errores de estilo).
-* **Configuración:** Las reglas están centralizadas en los archivos de configuración del proyecto (ej. `pyproject.toml` o `.flake8`), definiendo la longitud máxima de línea a 88 caracteres (estándar de Black) y excluyendo directorios autogenerados como `migrations/` o `venv/`.
-* **Justificación:** Se combinan estas tres herramientas porque cubren el 100% del ciclo de calidad: *Flake8* detecta los problemas críticos, mientras que *Black* e *isort* asumen la responsabilidad de corregirlos estéticamente sin intervención manual.
+
+### Herramientas Seleccionadas
+
+Para el proyecto **SmartMigration** se ha implementado el uso de **Black** como herramienta principal de análisis estático y formateo de código. Esta herramienta se complementa con **Pre-commit**, la cual se encarga de ejecutar las validaciones de forma automatizada antes de que cualquier cambio sea registrado en el repositorio local.
+
+### Justificación de la Elección
+
+La elección de **Black** se basa en su naturaleza determinística y su enfoque de "sin compromisos", lo que garantiza que todo el código del equipo mantenga una estética idéntica sin importar quién lo escriba. Esto elimina discusiones subjetivas sobre el estilo y permite que las revisiones de código se centren exclusivamente en la lógica funcional y de negocio. Por su parte, **Pre-commit** se justifica como el mecanismo de control obligatorio que asegura que ningún integrante del equipo pueda omitir estas reglas, manteniendo la integridad del repositorio de forma constante y automática.
+
+### Configuración y Estándares Aplicados
+
+La herramienta se ha configurado bajo los estándares recomendados por la comunidad de Django y Python para asegurar la compatibilidad y legibilidad. Las reglas principales configuradas incluyen:
+
+- **Longitud de línea:** Se establece un máximo de 88 caracteres para optimizar la lectura en diferentes tamaños de pantalla.
+- **Uso de comillas:** Es obligatorio el uso de comillas dobles para todas las cadenas de texto.
+- **Espaciado consistente:** La herramienta gestiona automáticamente los espacios en blanco para cumplir con la norma PEP 8 sin intervención manual.
 
 ---
 
