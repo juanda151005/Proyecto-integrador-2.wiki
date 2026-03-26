@@ -229,12 +229,6 @@ La herramienta se ha configurado bajo los estándares recomendados por la comuni
 - **Uso de comillas:** Es obligatorio el uso de comillas dobles para todas las cadenas de texto.
 - **Espaciado consistente:** La herramienta gestiona automáticamente los espacios en blanco para cumplir con la norma PEP 8 sin intervención manual.
 
----
-
-## Puntos Adicionales de Calidad
-
-* **Enforzamiento del estándar:** Sí, los estándares están siendo enforzados rigurosamente mediante las herramientas de análisis estático mencionadas, que actúan como primera barrera de control de calidad sobre la base de código.
-* **Soporte para corrección automática:** Sí. Herramientas como **Black** e **isort** son formateadores "sin concesiones" (uncompromising formatters), por lo que reescriben automáticamente los archivos de los desarrolladores para ajustarlos a las reglas estéticas antes de hacer un commit, ahorrando tiempo en revisiones manuales.
 
 ---
 
