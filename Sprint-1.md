@@ -16,31 +16,35 @@
 
 ### Investigación de Mercado
 
-- **Profundidad y amplitud de la investigación:**  
-  La investigación de mercado se apoya en el análisis del sector de telecomunicaciones, específicamente en la oportunidad de migración de clientes de planes prepago a postpago. Para ello, se consideran fuentes oficiales y especializadas que permiten comprender el comportamiento del mercado, el tamaño del segmento objetivo y la necesidad de soluciones de automatización comercial. Además, se toma en cuenta el contexto de transformación digital del sector, la importancia de la analítica de datos y el uso de canales de comunicación automatizados como WhatsApp y SMS.
+El sector de telecomunicaciones en Colombia ha llegado a un punto donde la adquisición de nuevos clientes es costosa y difícil. La estrategia actual de los grandes operadores se centra en el aumento del ingreso promedio por usuario (ARPU), buscando que los clientes actuales migren a modelos de consumo más estables.
 
-- **Fuentes:**  
-  Se muestran fuentes fiables y actualizadas, como informes del sector TIC, estadísticas oficiales del mercado móvil, estudios de transformación digital y reportes sobre tendencias de comunicación empresarial. Estas fuentes permiten sustentar la viabilidad del proyecto, demostrar la relevancia del segmento prepago dentro del mercado de telecomunicaciones y justificar la necesidad de herramientas que automaticen la identificación y contacto de clientes potenciales.
+- **Estado del Prepago:** Aunque la penetración de dispositivos móviles es masiva, cerca del 74% de las líneas en el país funcionan bajo la modalidad prepago. Esto genera una alta incertidumbre financiera para las operadoras, ya que dependen de la voluntad de recarga del usuario sin un flujo de caja garantizado.
+- **Oportunidad de Automatización:** Las tasas de respuesta en canales tradicionales como las llamadas telefónicas han disminuido drásticamente debido al filtrado de números desconocidos. El uso de la API de WhatsApp a través de proveedores como Twilio permite alcanzar tasas de apertura cercanas al 98%, facilitando una comunicación asincrónica y menos invasiva.
+- **Conversión mediante Historial:** El motor de reglas del sistema procesa el historial completo de recargas para identificar patrones de periodicidad y gasto acumulado. Al analizar la frecuencia y los montos históricos, el software detecta usuarios cuyo comportamiento financiero ya es equivalente al de un plan postpago. Esto permite enviar ofertas personalizadas en el momento de mayor propensión a la compra, basándose en la realidad del consumo histórico y no en eventos aislados.
 
 ### Segmentación del Mercado
 
-- **Claridad en la segmentación:**  
-  El mercado está segmentado en dos niveles principales: por un lado, las empresas de telecomunicaciones como clientes directos de la solución, y por otro, los usuarios prepago como público final impactado por el sistema. Esta segmentación permite distinguir entre quienes utilizarán la herramienta para gestionar campañas de migración y quienes recibirán las ofertas de cambio a postpago.
+Hemos identificado tres segmentos específicos basados en patrones de consumo capturados por el sistema:
 
-- **Identificación de segmentos:**  
-  Se identifican segmentos específicos y sus necesidades. En el nivel empresarial, el sistema está dirigido al área comercial, marketing, analistas de negocio y asesores de ventas de las compañías de telecomunicaciones, quienes necesitan automatizar la detección de oportunidades, mejorar la eficiencia operativa y dar seguimiento a prospectos. En el nivel del cliente final, se identifican usuarios prepago con características como recargas frecuentes, gasto mensual constante, antigüedad en la compañía y uso activo de servicios móviles. Estos clientes necesitan ofertas claras, personalizadas y poco invasivas que les permitan decidir de manera rápida y sencilla.
+- **Segmento A (Heavy Users Prepago):** Clientes que recargan más de 3 veces al mes montos superiores a $20.000 COP. Su gasto total suele superar el costo de un plan postpago básico, pero no se migran por falta de información o desconfianza en los contratos.
+- **Segmento B (Estables de Larga Data):** Usuarios con más de 2 años de antigüedad en la empresa que mantienen una recarga mensual fija. Representan el segmento con menor riesgo de crédito para la migración.
+- **Segmento C (Digital-First Consumers):** Jóvenes de 18 a 25 años que priorizan el consumo de datos sobre voz y prefieren gestionar todo de forma asincrónica vía chat, evitando el contacto con asesores humanos.
 
-### Clientes Objetivo
+### Clientes Objetivo e Insight
 
-- **Comprensión profunda de los clientes objetivo:**  
-   En el proyecto se identifican claramente los clientes objetivo, los cuales se dividen en público interno y público externo. El público interno corresponde al área comercial, marketing y asesores de la empresa de telecomunicaciones, quienes utilizarán el sistema para identificar oportunidades de migración y gestionar prospectos. El público externo está conformado por clientes de planes prepago que presentan un comportamiento de consumo activo, como recargas frecuentes, gasto mensual constante y antigüedad en el servicio. Esta segmentación demuestra que existe una comprensión clara de quiénes utilizarán el sistema y quiénes serán impactados por él.
+Nuestro cliente objetivo es el usuario prepago de alto valor que se siente limitado por la necesidad de recargar constantemente para mantener su conectividad.
 
-- **Comportamientos y preferencias:**  
-  Sí. Se presentan insights relevantes sobre el comportamiento de los clientes prepago, como la frecuencia de recargas, el gasto promedio mensual, el uso continuo de servicios móviles y la permanencia en la compañía. Estos factores permiten identificar clientes con alta probabilidad de migrar a planes postpago. Además, se reconoce que el área comercial necesita automatizar la detección de oportunidades y obtener métricas sobre las campañas, lo que justifica el desarrollo de un sistema que analice datos de consumo, envíe ofertas automáticas y registre la intención del cliente. Estos insights orientan el diseño del sistema hacia una solución basada en datos y enfocada en mejorar la conversión comercial.
+- **Insight de Conveniencia:** El cliente no migra porque teme "atarse" a una factura, pero le frustra quedarse sin datos en momentos críticos. La oferta automática vía WhatsApp reduce la fricción al presentar el cambio como un beneficio de ahorro inmediato y sin trámites complejos.
+- **Insight de Comportamiento:** El usuario tiende a responder positivamente a la oferta si esta llega máximo 24 horas después de su última recarga, cuando el valor del servicio está fresco en su mente.
 
-### Conclusión
+---
 
-El análisis del mercado demuestra que existe una oportunidad clara para implementar un sistema inteligente de migración de clientes prepago a postpago en el sector de telecomunicaciones. La propuesta responde tanto a las necesidades internas de automatización, control y seguimiento comercial de las empresas, como a las características y comportamientos del cliente final. De esta manera, el proyecto presenta coherencia entre la problemática identificada, la segmentación del mercado y la solución planteada.
+### Fuentes de Investigación
+
+- Comisión de Regulación de Comunicaciones. (2025). *Informe de tendencias del sector de telecomunicaciones en Colombia: Segmentación prepago y postpago*. Bogotá, Colombia: CRC.
+- GSMA Intelligence. (2025). *The Mobile Economy Latin America 2025: Evolution of ARPU and Digital Sales Channels*. Londres, Reino Unido: GSMA.
+- Ministerio de Tecnologías de la Información y las Comunicaciones. (2026). *Boletín trimestral de las TIC: Estadísticas de telefonía móvil y conectividad*. Bogotá, Colombia: MinTIC.
+- Statista Research Department. (2024). *WhatsApp penetration rate in selected Latin American countries*. Recuperado de https://www.statista.com/
 
 ---
 
