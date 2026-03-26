@@ -28,7 +28,7 @@ Black formatea todo el código Python automáticamente.
 
 Aplica:
 
-- Longitud de línea = 88
+- Longitud de línea = 200
 - Comillas dobles
 - Espaciado consistente
 - Sin debates de estilo
