@@ -231,7 +231,7 @@ La elección de **Black** se basa en su naturaleza determinística y su enfoque 
 
 La herramienta se ha configurado bajo los estándares recomendados por la comunidad de Django y Python para asegurar la compatibilidad y legibilidad. Las reglas principales configuradas incluyen:
 
-- **Longitud de línea:** Se establece un máximo de 88 caracteres para optimizar la lectura en diferentes tamaños de pantalla.
+- **Longitud de línea:** Se establece un máximo de 200 caracteres para optimizar la lectura en diferentes tamaños de pantalla.
 - **Uso de comillas:** Es obligatorio el uso de comillas dobles para todas las cadenas de texto.
 - **Espaciado consistente:** La herramienta gestiona automáticamente los espacios en blanco para cumplir con la norma PEP 8 sin intervención manual.
 
