@@ -232,15 +232,63 @@ La herramienta se ha configurado bajo los estándares recomendados por la comuni
 
 ---
 
-## Extras y Metodologías
+# Extras y Metodologías
 
-### Estrategia de Branching en Git
-* **Estrategia utilizada:** El equipo opera bajo el modelo de **GitHub Flow** combinado con ramas de integración (como `dev`). Se aíslan las nuevas características en ramas descriptivas (ej. `feature/RF11-registro-recargas`) que luego convergen mediante Pull Requests hacia ramas troncales.
-* **Documentación:** Las reglas de nomenclatura de ramas, commits convencionales y procesos de fusión están detalladamente documentadas en la página de la Wiki: **[1. github-workflow-rules]**.
+## Estrategia de Ramificación y Flujo de Trabajo
 
-### Pipeline de Integración Continua (CI/CD)
-* **Pipeline de Calidad:** Sí, se implementa integración continua (Github Actions u homólogos) configurada para ejecutar la batería de pruebas automatizadas y el análisis estático cada vez que se envía nuevo código al repositorio.
-* **Aprobación de Pull Requests:** Para proteger la rama principal, el repositorio está configurado para bloquear transiciones directas. Un *Pull Request* no puede fusionarse (merge) a menos que: 1) El pipeline reporte un estado "Green" (aprobado y sin errores lógicos) y 2) Cuente con la aprobación de al menos otro revisor técnico del equipo.
+### Estructura y Propósito de las Ramas
+
+El proyecto se organiza mediante tres niveles de ramas para garantizar la estabilidad del código:
+
+- **Rama `main`:** Contiene exclusivamente el código estable y probado, listo para el entorno de producción.
+- **Rama `dev`:** Funciona como el espacio de integración principal donde se consolidan las funcionalidades antes de pasar a la rama principal.
+- **Ramas `feature`:** Se utilizan para el desarrollo de tareas específicas y nacen siempre a partir de la rama de integración.
+
+### Convención de Nomenclatura para Ramas
+
+Todas las ramas de desarrollo deben seguir el formato `feature/descripcion`. Los nombres deben escribirse obligatoriamente en minúsculas, ser cortos, claros y utilizar guiones para separar las palabras. Ejemplos de este estándar incluyen nombres como `feature/user-login` o `feature/add-permissions`.
+
+### Ciclo de Integración
+
+El flujo de trabajo sigue una secuencia lógica que inicia en `dev`, se desplaza hacia una rama `feature` para el desarrollo, y retorna mediante un proceso de Pull Request hacia `dev`, para finalmente alcanzar la rama `main`. Está estrictamente **prohibido** realizar envíos directos (push) a las ramas `main` o `dev`. Toda integración debe realizarse obligatoriamente a través de un Pull Request que debe ser revisado por el equipo.
+
+---
+
+## Gestión de Pull Requests y Calidad
+
+### Requisitos de Integración
+
+Antes de crear un Pull Request, el desarrollador responsable debe validar el cumplimiento de los siguientes puntos:
+
+- El código debe estar correctamente formateado y libre de importaciones sin uso.
+- Todas las pruebas automáticas deben ejecutarse con éxito.
+- El código no debe contener impresiones de depuración ni información sensible como secretos o credenciales.
+- Los mensajes de commit deben seguir el estándar definido por el equipo.
+
+---
+
+## Estándar para Mensajes de Commit
+
+### Estructura y Semántica
+
+Cada commit debe representar una unidad de trabajo pequeña y específica para facilitar la trazabilidad y la reversión de cambios si fuera necesario. El formato obligatorio para los mensajes es `tipo: accion`.
+
+Los tipos de commit permitidos son:
+
+| Tipo | Uso |
+|------|-----|
+| `feat` | Implementación de nuevas funcionalidades |
+| `fix` | Corrección de errores en el sistema |
+| `update` | Mejoras sobre funciones existentes |
+| `refactor` | Reestructuraciones del código que no alteran su comportamiento externo |
+| `docs` | Cambios relacionados exclusivamente con la documentación |
+| `style` | Modificaciones de formato y estética del código |
+| `test` | Adición o corrección de pruebas de software |
+| `chore` | Actualización de dependencias o configuraciones del proyecto |
+
+### Uso del Modo Imperativo
+
+Los mensajes deben redactarse siempre en **modo imperativo**, tratando la descripción como un comando directo. Por ejemplo, se debe utilizar `add user authentication` en lugar de formas en pasado o presente continuo.
 
 ### Herramientas de Seguridad y Vulnerabilidades
 * **Análisis de seguridad:** Durante el Sprint 1 se adoptaron medidas prácticas de seguridad (como encriptación Bcrypt, JWT Tokens y control centralizado de roles RBAC). De cara al repositorio, se soportan alertas nativas de **Dependabot** para el análisis de vulnerabilidades en las librerías descritas en el archivo [requirements.txt](cci:7://file:///c:/Users/juand/OneDrive/Documentos/Pc/EAFIT/Semestre%207/Proyecto%202/Proyecto/requirements.txt:0:0-0:0).
