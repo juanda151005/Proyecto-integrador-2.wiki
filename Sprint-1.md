@@ -165,6 +165,10 @@ En este documento se evidencia el ciclo completo de QA (Quality Assurance) para 
 
 ### Evidencias de la ejecución de pruebas:
 
+### RF01 y RF02: 
+<img width="1252" height="834" alt="image" src="https://github.com/user-attachments/assets/61abed98-8876-4f7e-8707-e3646cf93784" />
+
+
 ### RF06 (CP 1.1, CP 1.2, CP 2.1, CP 2.2) y RF08 (CP 1.1, CP 1.2, CP 2.1, CP 2.2):
 <img width="995" height="222" alt="image" src="https://github.com/user-attachments/assets/840c859b-b20f-4dcf-a8e6-215cff59417e" />
 
