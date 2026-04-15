@@ -122,26 +122,13 @@
   | RF 09 – Eliminación de registros: CP 2.1 (Bloqueo por dependencias activas) | Prueba de Integración | Comprueba que el backend rechaza la eliminación de un cliente que tiene procesos de migración pendientes activos |
   | RF 12 – Cálculo de gasto promedio: CP 1.1 (Recálculo tras nueva recarga) | Prueba Unitaria | Verifica que la lógica matemática del promedio se actualiza correctamente al incorporar una nueva recarga al historial existente |
   | RF 12 – Cálculo de gasto promedio: CP 1.2 (Primera recarga – historial vacío) | Prueba Unitaria | Valida que el sistema calcula el gasto promedio sin errores cuando el cliente tiene un único registro, evitando divisiones por cero |
-  | RF 13 – Identificación de clientes elegibles: CP 1.1 (Cliente marcado como elegible) | Prueba Unitaria | Comprueba
-  que el motor de reglas asigna el estado "Elegible" únicamente a clientes que superan todos los umbrales configurados |
-  | RF 13 – Identificación de clientes elegibles: CP 1.2 (Cliente no elegible por criterio parcial) | Prueba Unitaria |
-  Verifica que el motor de reglas no marca como elegible a un cliente que cumple solo uno de los criterios configurados
-  (ej. supera gasto pero no frecuencia) |
-  | RF 14 – Bitácora de operaciones críticas: CP 1.1 (Registro generado tras operación crítica) | Prueba de Integración
-  | Verifica que al ejecutar una operación crítica (eliminación o modificación de regla), se genera automáticamente un
-  registro completo en la bitácora |
-  | RF 14 – Bitácora de operaciones críticas: CP 1.2 (Intento de modificar registro de auditoría) | Prueba Unitaria |
-  Valida que la API rechaza con error cualquier intento de edición o borrado sobre un registro existente en la bitácora,
-   garantizando su inmutabilidad |
-  | RF 15 – Envío automático de ofertas: CP 1.1 (Envío al marcarse cliente como elegible) | Prueba de Integración |
-  Verifica que el disparador automático invoca el SDK de Twilio y envía la oferta al número del cliente en formato E.164
-   al pasar a estado "Elegible" |
-  | RF 15 – Envío automático de ofertas: CP 1.2 (Número con formato inválido) | Prueba Unitaria | Comprueba que el
-  sistema omite el envío y registra el error cuando el número del cliente no puede formatearse a E.164, sin interrumpir
-  los demás envíos |
-  | RF 15 – Envío automático de ofertas: CP 2.1 (Registro en bitácora tras envío exitoso) | Prueba de Integración |
-  Valida que tras la confirmación de Twilio, se genera el registro en la bitácora con el canal, cliente, fecha y estado
-  "Enviado exitosamente" |
+  | RF 13 – Identificación de clientes elegibles: CP 1.1 (Cliente marcado como elegible) | Prueba Unitaria | Comprueba que el motor de reglas asigna el estado "Elegible" únicamente a clientes que superan todos los umbrales configurados |
+  | RF 13 – Identificación de clientes elegibles: CP 1.2 (Cliente no elegible por criterio parcial) | Prueba Unitaria | Verifica que el motor de reglas no marca como elegible a un cliente que cumple solo uno de los criterios configurados (ej. supera gasto pero no frecuencia) |
+  | RF 14 – Bitácora de operaciones críticas: CP 1.1 (Registro generado tras operación crítica) | Prueba de Integración | Verifica que al ejecutar una operación crítica (eliminación o modificación de regla), se genera automáticamente un registro completo en la bitácora |
+  | RF 14 – Bitácora de operaciones críticas: CP 1.2 (Intento de modificar registro de auditoría) | Prueba Unitaria | Valida que la API rechaza con error cualquier intento de edición o borrado sobre un registro existente en la bitácora, garantizando su inmutabilidad |
+  | RF 15 – Envío automático de ofertas: CP 1.1 (Envío al marcarse cliente como elegible) | Prueba de Integración | Verifica que el disparador automático invoca el SDK de Twilio y envía la oferta al número del cliente en formato E.164 al pasar a estado "Elegible" |
+  | RF 15 – Envío automático de ofertas: CP 1.2 (Número con formato inválido) | Prueba Unitaria | Comprueba que el sistema omite el envío y registra el error cuando el número del cliente no puede formatearse a E.164, sin interrumpir los demás envíos |
+  | RF 15 – Envío automático de ofertas: CP 2.1 (Registro en bitácora tras envío exitoso) | Prueba de Integración | Valida que tras la confirmación de Twilio, se genera el registro en la bitácora con el canal, cliente, fecha y estado "Enviado exitosamente" |
  
 > - Cada funcionalidad entregada debe estar cubierta por **al menos dos pruebas automáticas**: una para el *happy path* y otra para un flujo alternativo.
 > - Las pruebas automáticas complementan (no reemplazan) las pruebas manuales.
