@@ -111,17 +111,11 @@
   |---|---|---|
   | RF 03 – Recuperación de contraseña: CP 1.1 (Envío de enlace exitoso) | Prueba de Integración | Verifica el flujo completo de generación del token temporal y envío del correo de recuperación ante un correo válido registrado |
   | RF 03 – Recuperación de contraseña: CP 1.2 (Correo no registrado) | Prueba Unitaria | Valida que el sistema no revela si el correo existe o no, protegiendo información sensible ante usuarios no registrados |
-  | RF 03 – Recuperación de contraseña: CP 2.1 (Enlace invalidado tras uso) | Prueba de Integración | Comprueba que el
-  token de recuperación queda inutilizable una vez fue empleado para cambiar la contraseña |
-  | RF 04 – Actualización de perfil: CP 1.1 (Actualización exitosa) | Prueba de Integración | Verifica que el endpoint
-  `PATCH /api/users/profile` procesa y persiste correctamente los nuevos datos del usuario autenticado |
-  | RF 04 – Actualización de perfil: CP 1.2 (Formato de campo inválido) | Prueba Unitaria | Valida que las reglas de
-  validación rechazan correctamente campos con formato erróneo (ej. teléfono con letras o menos de 10 dígitos) |
-  | RF 04 – Actualización de perfil: CP 2.1 (Reflejo inmediato en la UI) | Prueba E2E | Verifica que los cambios del
-  perfil se actualizan en tiempo real en la interfaz sin necesidad de recargar la página manualmente |
-  | RF 07 – Consulta de clientes con filtros: CP 1.1 (Filtrado estricto por gasto y frecuencia) | Prueba de Integración
-  | Comprueba que el sistema retorna únicamente los clientes que cumplen simultáneamente todos los parámetros de filtro
-  aplicados |
+  | RF 03 – Recuperación de contraseña: CP 2.1 (Enlace invalidado tras uso) | Prueba de Integración | Comprueba que el token de recuperación queda inutilizable una vez fue empleado para cambiar la contraseña |
+  | RF 04 – Actualización de perfil: CP 1.1 (Actualización exitosa) | Prueba de Integración | Verifica que el endpoint `PATCH /api/users/profile` procesa y persiste correctamente los nuevos datos del usuario autenticado |
+  | RF 04 – Actualización de perfil: CP 1.2 (Formato de campo inválido) | Prueba Unitaria | Valida que las reglas de validación rechazan correctamente campos con formato erróneo (ej. teléfono con letras o menos de 10 dígitos) |
+  | RF 04 – Actualización de perfil: CP 2.1 (Reflejo inmediato en la UI) | Prueba E2E | Verifica que los cambios del perfil se actualizan en tiempo real en la interfaz sin necesidad de recargar la página manualmente |
+  | RF 07 – Consulta de clientes con filtros: CP 1.1 (Filtrado estricto por gasto y frecuencia) | Prueba de Integración | Comprueba que el sistema retorna únicamente los clientes que cumplen simultáneamente todos los parámetros de filtro aplicados |
   | RF 07 – Consulta de clientes con filtros: CP 1.2 (Sin resultados coincidentes) | Prueba Unitaria | Verifica que ante
    filtros sin coincidencias, el sistema devuelve una lista vacía o mensaje adecuado sin retornar registros parciales |
   | RF 09 – Eliminación de registros: CP 1.1 (Modal de confirmación antes de eliminar) | Prueba E2E | Verifica que el
