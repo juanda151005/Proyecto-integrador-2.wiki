@@ -132,7 +132,7 @@
 
 ### Progreso General
 
-Tras la entrega exitosa del Sprint 1, el equipo inició la fase de refinamiento del backlog para el Sprint 2. Se priorizó la configuración de los modelos de datos necesarios para el cálculo de elegibilidad y la gestión extendida de usuarios. Se establecieron los lineamientos técnicos para las tareas de **Recuperación de contraseña (RF 03)** y **Actualización de perfil (RF 04)**, asegurando que los nuevos flujos no comprometan la seguridad basada en JWT establecida previamente. Asimismo, se realizó la documentación técnica inicial para los servicios de Twilio **(RF 15)**.
+Tras la entrega del Sprint 1, el equipo inició la fase de refinamiento del backlog para el Sprint 2. Se priorizó la configuración de los modelos de datos necesarios para el cálculo de elegibilidad y la gestión extendida de usuarios. Se establecieron los lineamientos técnicos para las tareas de **Recuperación de contraseña (RF 03)** y **Actualización de perfil (RF 04)**, asegurando que los nuevos flujos no comprometan la seguridad basada en JWT establecida previamente. Asimismo, se empezó con la revisión inicial para los servicios de Twilio **(RF 15)**.
 
 ### Resumen de Reunión Grupal
 
@@ -162,7 +162,7 @@ El enfoque de la semana fue el desarrollo del "cerebro" del sistema: el **RF 12 
 
 ### Resumen de Reunión Grupal
 
-Se llevó a cabo una sesión de **Code Review** para optimizar las consultas a la base de datos en el **RF 12**. El equipo decidió desacoplar la lógica de cálculo de la vista principal para mejorar el rendimiento. Se coordinó con el área de documentación la actualización de los diagramas de secuencia que explican el flujo desde que un dato es cargado hasta que el cliente es marcado como elegible.
+Se llevó a cabo una sesión de **Code Review** para optimizar las consultas a la base de datos en el **RF 12**. 
 
 ---
 
@@ -184,7 +184,7 @@ La reunión semanal se enfocó en la integración del **RF 15** con el **RF 14**
 
 ### Progreso General
 
-La semana final del sprint se dedicó al control de calidad (QA) y la corrección de errores menores identificados en las pruebas integrales. Se verificó que todos los requisitos funcionales (**RF 03, 04, 09, 12, 13, 14 y 15**) cumplieran con los criterios de aceptación definidos en las historias de usuario. Se finalizó la documentación técnica de las API y se actualizaron los manuales de configuración para la entrega final del 21 de abril.
+La semana final del sprint se dedicó al control de calidad (QA) y la corrección de errores menores identificados en las pruebas integrales. Se verificó que todos los requisitos funcionales (**RF 03, 04, 09, 12, 13, 14 y 15**) cumplieran con los criterios de aceptación definidos en las historias de usuario.
 
 ### Resumen de Reunión Grupal
 
