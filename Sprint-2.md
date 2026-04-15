@@ -126,7 +126,10 @@
 - [ ] Llevar control sobre el coverage del código.
  
 ---
- 
+## Reporte de reuniones
+
+--- 
+
 ## Desarrollo de Código – MVP v2
  
 ### Historias de Usuario Comprometidas para el Sprint 2
