@@ -109,10 +109,8 @@
  
 | Funcionalidad | Tipo de Prueba | Justificación |
   |---|---|---|
-  | RF 03 – Recuperación de contraseña: CP 1.1 (Envío de enlace exitoso) | Prueba de Integración | Verifica el flujo
-  completo de generación del token temporal y envío del correo de recuperación ante un correo válido registrado |
-  | RF 03 – Recuperación de contraseña: CP 1.2 (Correo no registrado) | Prueba Unitaria | Valida que el sistema no
-  revela si el correo existe o no, protegiendo información sensible ante usuarios no registrados |
+  | RF 03 – Recuperación de contraseña: CP 1.1 (Envío de enlace exitoso) | Prueba de Integración | Verifica el flujo completo de generación del token temporal y envío del correo de recuperación ante un correo válido registrado |
+  | RF 03 – Recuperación de contraseña: CP 1.2 (Correo no registrado) | Prueba Unitaria | Valida que el sistema no revela si el correo existe o no, protegiendo información sensible ante usuarios no registrados |
   | RF 03 – Recuperación de contraseña: CP 2.1 (Enlace invalidado tras uso) | Prueba de Integración | Comprueba que el
   token de recuperación queda inutilizable una vez fue empleado para cambiar la contraseña |
   | RF 04 – Actualización de perfil: CP 1.1 (Actualización exitosa) | Prueba de Integración | Verifica que el endpoint
