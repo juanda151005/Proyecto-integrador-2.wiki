@@ -83,7 +83,7 @@
  
 ---
  
-# Protocolo de Investigación de Usuarios
+# Protocolo de Pruebas de Usabilidad
   ## Servimercadeo — Sistema de Gestión de Migración Prepago a Postpago
                                                                                                                    
   ## 1. Objetivo Principal                                                                                              
