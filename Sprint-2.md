@@ -1,8 +1,8 @@
- ## Segunda Versión del Caso de Negocio
+ # Segunda Versión del Caso de Negocio
  
-### 4. Finanzas
+##  Finanzas
  
-#### Presupuesto Pre-Operación
+### Presupuesto Pre-Operación
  
 | Rubros | Unidad | Costo Unitario | Cantidad | Subtotal |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@
  
 ---
  
-### 5. Riesgos
+## Riesgos
  
 #### Inventario de Riesgos
  
