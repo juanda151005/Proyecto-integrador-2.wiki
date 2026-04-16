@@ -83,23 +83,264 @@
  
 ---
  
-## Protocolo de Pruebas de Usabilidad
- 
-> ⚠️ Solo se planean las pruebas en este Sprint. La ejecución se realizará en el Sprint 3.
- 
-### Tareas
- 
-| # | Tarea | ¿Es comprensible? | ¿Representa un objetivo real del usuario? |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
- 
-### Hipótesis y Preguntas de Investigación
- 
-| # | Hipótesis | Pregunta de Investigación | Criterio de Evaluación |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
+# Protocolo de Investigación de Usuarios
+  ## Servimercadeo — Sistema de Gestión de Migración Prepago a Postpago
+
+  ---                                                                                                                   
+  ## 1. Objetivo Principal                                                                                              
+  Evaluar la usabilidad de la aplicación web de gestión de migración de clientes prepago a postpago para Servimercadeo,
+  con el fin de garantizar una experiencia eficaz, eficiente y satisfactoria para los usuarios finales.
+
+  ---
+
+  ## 2. Metodología
+
+  Se llevará a cabo una prueba con tres usuarios en la Universidad EAFIT. A cada participante se le asignarán tareas
+  específicas dentro de la aplicación y se registrarán métricas de eficiencia y eficacia mediante cronómetro y software
+  de grabación de pantalla.
+
+  ### Equipos y Herramientas
+
+  - 2 computadores con el sistema desplegado en entorno de pruebas (staging)
+  - Teléfono móvil con WhatsApp activo (verificación de notificaciones automáticas)
+  - Cronómetro
+  - Software de grabación de pantalla (OBS Studio)
+  - Formularios de consentimiento informado
+
+  ---
+
+  ## 3. Logística de la Prueba
+
+  - **Lugar:** Universidad EAFIT
+  - **Fecha:** Por definir
+  - **Duración:** Por definir
+
+  ### Roles y Responsabilidades
+
+  - **Por definir**
+
+  ---
+
+  ## 4. Muestra
+
+  - **1 Administrador:** Responsable de la gestión global del sistema (usuarios, bitácora, configuración de reglas).
+  - **1 Analista:** Usuario operativo encargado de consultar, segmentar y gestionar registros de clientes.
+  - **1 Asesor:** Usuario con acceso limitado a la consulta de información de clientes.
+
+  ---
+
+  ## 5. Flujo de Actividades de una Sesión
+
+  1. **Preparación del equipo y revisión técnica.**
+  2. **Contextualización del usuario:**
+     - Explicación del propósito del estudio.
+     - Instrucciones generales sobre la prueba.
+  3. **Firma del consentimiento informado.**
+  4. **Ejecución de la sesión:**
+     - Asignación de tareas.
+     - Observación y registro de métricas.
+     - Aplicación de preguntas durante y después de la prueba.
+  5. **Aplicación del cuestionario SUS.**
+  6. **Agradecimiento y cierre.**
+
+  ---
+
+  ## 6. Hipótesis, Tareas y Preguntas
+
+  ---
+
+  ### Hipótesis #1: Filtrado de clientes por criterios de negocio (RF 07 — Analista)
+
+  *Si los controles de filtrado son visibles y sus etiquetas son descriptivas, los Analistas podrán segmentar la base de
+   clientes por gasto promedio y frecuencia de recarga sin asistencia y en menos de 90 segundos.*
+
+  #### Preguntas Previas
+
+  1. ¿Cómo identifica actualmente qué clientes tienen mayor potencial de migración a postpago?
+  2. ¿Qué criterios considera más relevantes para segmentar un cliente?
+
+  #### Tarea #1
+
+  **Escenario:** Debes preparar una lista de clientes con potencial de migración para la campaña de esta semana.
+
+  **Instrucción:** Filtra la lista de clientes para mostrar únicamente aquellos con un gasto promedio entre $30.000 y
+  $60.000 y con frecuencia de recarga semanal.
+
+  #### Preguntas Posteriores
+
+  1. ¿Encontró fácilmente los controles de filtrado?
+  2. ¿Los resultados mostrados coincidían con lo que esperaba obtener?
+
+  #### Criterios de Evaluación
+
+  - *2 de 3 usuarios completan la tarea correctamente.*
+  - *2 de 3 usuarios la completan en menos de 90 segundos.*
+
+  ---
+
+  ### Hipótesis #2: Eliminación segura de registros con confirmación (RF 09 — Administrador)
+
+  *Si el modal de confirmación presenta un mensaje claro sobre las consecuencias de la eliminación, los Administradores
+  comprenderán que es un paso de seguridad obligatorio y no intentarán omitirlo.*
+
+  #### Preguntas Previas
+
+  1. ¿Con qué frecuencia necesita eliminar registros en sistemas que usa habitualmente?
+  2. ¿Qué información esperaría ver antes de confirmar la eliminación de un registro?
+
+  #### Tarea #2
+
+  **Escenario:** El cliente de prueba ya fue migrado exitosamente y su registro debe depurarse del sistema.
+
+  **Instrucción:** Elimina el registro del cliente "Cliente Prueba 01" del sistema.
+
+  #### Preguntas Posteriores
+
+  1. ¿El mensaje de confirmación fue claro sobre lo que iba a ocurrir?
+  2. ¿Consideró el paso de confirmación necesario o un obstáculo?
+
+  #### Criterios de Evaluación
+
+  - *3 de 3 usuarios leen el modal antes de confirmar la eliminación.*
+  - *0 de 3 usuarios intentan omitir el paso de confirmación.*
+
+  ---
+
+  ### Hipótesis #3: Recuperación autónoma de contraseña (RF 03 — Todos los roles)
+
+  *Si el flujo de recuperación de contraseña es lineal y los mensajes en cada paso son claros, los usuarios podrán
+  completarlo de forma completamente autónoma en menos de 2 minutos.*
+
+  #### Preguntas Previas
+
+  1. ¿Ha tenido que recuperar una contraseña en alguna aplicación anteriormente?
+  2. ¿Cómo fue esa experiencia? ¿Qué dificultades encontró?
+
+  #### Tarea #3
+
+  **Escenario:** Olvidaste tu contraseña y necesitas recuperar el acceso al sistema antes de una reunión importante.
+
+  **Instrucción:** Cierra la sesión actual y recupera el acceso a tu cuenta usando la opción de recuperación de
+  contraseña con el correo `usuario.prueba@servimercadeo.com`.
+
+  #### Preguntas Posteriores
+
+  1. ¿En algún momento no supo qué hacer a continuación?
+  2. ¿Los mensajes del sistema fueron suficientemente claros en cada paso del proceso?
+
+  #### Criterios de Evaluación
+
+  - *2 de 3 usuarios completan el flujo sin asistencia del moderador.*
+  - *2 de 3 usuarios lo completan en menos de 2 minutos.*
+
+  ---
+
+  ### Hipótesis #4: Comprensión del listado de clientes elegibles (RF 13 — Analista)
+
+  *Si la vista de clientes elegibles presenta de forma clara el estado y los criterios de clasificación, los Analistas
+  podrán identificar el listado y comprender la razón de elegibilidad sin necesitar navegar por más de 2 secciones.*
+
+  #### Preguntas Previas
+
+  1. ¿Qué información necesitaría ver para decidir si un cliente es candidato a migración?
+  2. ¿Cómo tomaría esa decisión hoy sin el apoyo del sistema?
+
+  #### Tarea #4
+
+  **Escenario:** Debes contactar esta semana a los clientes que el sistema ha identificado automáticamente como
+  candidatos a migración.
+
+  **Instrucción:** Encuentra el listado de clientes marcados como "Elegibles" y determina cuántos de ellos superan el
+  umbral de gasto configurado en el sistema.
+
+  #### Preguntas Posteriores
+
+  1. ¿La información presentada fue suficiente para tomar una decisión comercial?
+  2. ¿Fue claro por qué cada cliente aparece como elegible?
+
+  #### Criterios de Evaluación
+
+  - *2 de 3 usuarios encuentran la sección sin asistencia.*
+  - *2 de 3 usuarios comprenden el criterio de elegibilidad sin explicación adicional del moderador.*
+
+  ---
+
+  ### Hipótesis #5: Localización de registros en la bitácora de auditoría (RF 14 — Administrador)
+
+  *Si la sección de bitácora es accesible desde el menú principal y los registros presentan la información de forma
+  estructurada, los Administradores podrán localizar una operación crítica específica en menos de 60 segundos.*
+
+  #### Preguntas Previas
+
+  1. ¿Ha necesitado alguna vez rastrear quién realizó un cambio en un sistema?
+  2. ¿Qué información esperaría encontrar en un registro de auditoría?
+
+  #### Tarea #5
+
+  **Escenario:** Tu supervisor te pide verificar que la eliminación del cliente realizada en la tarea anterior quedó
+  correctamente registrada en el sistema.
+
+  **Instrucción:** Encuentra en la bitácora el registro de la eliminación que realizaste y verifica que contiene:
+  usuario, acción ejecutada, fecha y estado antes/después del dato.
+
+  #### Preguntas Posteriores
+
+  1. ¿Fue intuitivo encontrar la sección de bitácora desde el menú?
+  2. ¿La información del registro fue comprensible sin necesitar explicación previa?
+
+  #### Criterios de Evaluación
+
+  - *2 de 3 usuarios encuentran la bitácora en máximo 2 clics desde el menú principal.*
+  - *2 de 3 usuarios localizan el registro específico en menos de 60 segundos.*
+
+  ---
+
+  ### Hipótesis #6: Retroalimentación visual al actualizar el perfil (RF 04 — Todos los roles)
+
+  *Si el formulario de edición de perfil proporciona retroalimentación visual inmediata tras guardar los cambios, los
+  usuarios percibirán que la actualización fue exitosa sin necesitar recargar la página manualmente.*
+
+  #### Preguntas Previas
+
+  1. ¿Qué esperaría ver en una aplicación después de guardar cambios en su perfil?
+
+  #### Tarea #6
+
+  **Escenario:** Cambiaste recientemente de número de teléfono y necesitas actualizar tu información de contacto en el
+  sistema.
+
+  **Instrucción:** Actualiza tu nombre a "Usuario Prueba Actualizado" y tu número de teléfono a `3001234567` en la
+  sección de perfil.
+
+  #### Preguntas Posteriores
+
+  1. ¿Fue evidente que los cambios se guardaron correctamente?
+  2. ¿Recibiste alguna confirmación visual clara de que la operación fue exitosa?
+
+  #### Criterios de Evaluación
+
+  - *3 de 3 usuarios identifican la confirmación visual sin necesidad de recargar la página.*
+  - *0 de 3 usuarios recargan la página manualmente para verificar el cambio.*
+
+  ---
+
+  ## 7. Cuestionario SUS *(System Usability Scale)* — Posterior a la prueba
+
+  Los participantes calificarán cada afirmación en una escala de **1** (Totalmente en desacuerdo) a **5** (Totalmente de
+   acuerdo):
+
+  1. Me gustaría usar esta aplicación con frecuencia.
+  2. Encontré la aplicación innecesariamente compleja. *(Inversa)*
+  3. Consideré que la aplicación era fácil de usar.
+  4. Necesité ayuda de alguien para usar la aplicación. *(Inversa)*
+  5. Las funciones de la aplicación estaban bien integradas.
+  6. Me pareció que la aplicación tenía demasiada inconsistencia. *(Inversa)*
+  7. Aprendí a usar la aplicación rápidamente.
+  8. Encontré la aplicación engorrosa de usar. *(Inversa)*
+  9. Me sentí seguro usando la aplicación.
+  10. Necesité aprender muchas cosas nuevas antes de poder usar la aplicación. *(Inversa)*
+
+  > *Un puntaje SUS ≥ 68 indica una experiencia de usuario positiva.*
  
 ---
  
