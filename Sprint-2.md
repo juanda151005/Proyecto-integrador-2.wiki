@@ -85,8 +85,7 @@
  
 # Protocolo de Investigación de Usuarios
   ## Servimercadeo — Sistema de Gestión de Migración Prepago a Postpago
-
-  ---                                                                                                                   
+                                                                                                                   
   ## 1. Objetivo Principal                                                                                              
   Evaluar la usabilidad de la aplicación web de gestión de migración de clientes prepago a postpago para Servimercadeo,
   con el fin de garantizar una experiencia eficaz, eficiente y satisfactoria para los usuarios finales.
@@ -101,7 +100,7 @@
 
   ### Equipos y Herramientas
 
-  - 2 computadores con el sistema desplegado en entorno de pruebas (staging)
+  - Equipos con el sistema desplegado en entorno de pruebas (staging)
   - Teléfono móvil con WhatsApp activo (verificación de notificaciones automáticas)
   - Cronómetro
   - Software de grabación de pantalla (OBS Studio)
@@ -147,7 +146,6 @@
 
   ## 6. Hipótesis, Tareas y Preguntas
 
-  ---
 
   ### Hipótesis #1: Filtrado de clientes por criterios de negocio (RF 07 — Analista)
 
@@ -339,8 +337,6 @@
   8. Encontré la aplicación engorrosa de usar. *(Inversa)*
   9. Me sentí seguro usando la aplicación.
   10. Necesité aprender muchas cosas nuevas antes de poder usar la aplicación. *(Inversa)*
-
-  > *Un puntaje SUS ≥ 68 indica una experiencia de usuario positiva.*
  
 ---
  
