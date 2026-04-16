@@ -130,13 +130,6 @@
   | RF 15 – Envío automático de ofertas: CP 1.2 (Número con formato inválido) | Prueba Unitaria | Comprueba que el sistema omite el envío y registra el error cuando el número del cliente no puede formatearse a E.164, sin interrumpir los demás envíos |
   | RF 15 – Envío automático de ofertas: CP 2.1 (Registro en bitácora tras envío exitoso) | Prueba de Integración | Valida que tras la confirmación de Twilio, se genera el registro en la bitácora con el canal, cliente, fecha y estado "Enviado exitosamente" |
  
-> - Cada funcionalidad entregada debe estar cubierta por **al menos dos pruebas automáticas**: una para el *happy path* y otra para un flujo alternativo.
-> - Las pruebas automáticas complementan (no reemplazan) las pruebas manuales.
- 
-### Extras
-- [ ] Corregir elementos detectados en el Sprint 1 por herramientas de análisis estático de código.
-- [ ] Ejecutar pruebas automáticas en cada Pull Request (bloquear merge si fallan).
-- [ ] Llevar control sobre el coverage del código.
  
 ---
 ## Reportes de trabajo y reuniones semanales — Sprint 2
