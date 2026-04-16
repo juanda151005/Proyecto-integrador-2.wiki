@@ -206,13 +206,19 @@ En la última sesión presencial antes de la entrega, el equipo realizó un simu
  
 ### Historias de Usuario Comprometidas para el Sprint 2
  
-| ID | Historia de Usuario | Estado |
-|---|---|---|
-| HU-01 | | ⬜ Pendiente / ✅ Completada |
-| HU-02 | | |
+  | ID | Historia de Usuario | Estado |
+  |---|---|---|
+  | RF-03 | Recuperación de contraseña | ⬜ Pendiente |
+  | RF-04 | Actualización de perfil de usuario | ⬜ Pendiente |
+  | RF-07 | Consulta de clientes con filtros de negocio | ✅ Completada |
+  | RF-09 | Eliminación de registros con validación previa | ✅ Completada |
+  | RF-12 | Cálculo de gasto promedio | ⬜ Pendiente |
+  | RF-13 | Identificación de clientes elegibles | ⬜ Pendiente |
+  | RF-14 | Bitácora de operaciones críticas | ⬜ Pendiente |
+  | RF-15 | Envío automático de ofertas (WhatsApp/SMS) | ⬜ Pendiente |
  
 ### Repositorio
  
-- **URL del repositorio:** `[enlace aquí]`
-- **Branch principal del Sprint:** `[nombre del branch]`
+  - **URL del repositorio:** `https://github.com/juanda151005/Proyecto-integrador-2`
+  - **Branch principal del Sprint:** `main`
  
