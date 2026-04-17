@@ -391,8 +391,7 @@
 
   ### Clasificación de Errores
 
-  | ID | RF Relacionado | Tipo de Prueba | Descripción | Severidad | Estado | Responsable | Fecha Detección | Fecha
-  Resolución |
+  | ID | RF Relacionado | Tipo de Prueba | Descripción | Severidad | Estado | Responsable | Fecha Detección | Fecha Resolución |
   |---|---|---|---|---|---|---|---|---|
   | ERR-001 | RF-XX | Unitaria / Integración / E2E | Descripción breve del error | Crítico / Mayor / Menor | Abierto /
   En progreso / Resuelto | @usuario | YYYY-MM-DD | YYYY-MM-DD |
