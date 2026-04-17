@@ -367,7 +367,76 @@
   | RF 15 – Envío automático de ofertas: CP 1.2 (Número con formato inválido) | Prueba Unitaria | Comprueba que el sistema omite el envío y registra el error cuando el número del cliente no puede formatearse a E.164, sin interrumpir los demás envíos |
   | RF 15 – Envío automático de ofertas: CP 2.1 (Registro en bitácora tras envío exitoso) | Prueba de Integración | Valida que tras la confirmación de Twilio, se genera el registro en la bitácora con el canal, cliente, fecha y estado "Enviado exitosamente" |
  
- 
+ ---
+  ## Reporte de Errores
+
+  > Esta sección documenta los errores encontrados durante la ejecución de las pruebas automatizadas del Sprint 2,
+  incluyendo su clasificación, estado y resolución.
+
+  ---
+
+  ### Resumen Ejecutivo
+
+  | Métrica | Valor |
+  |---|---|
+  | Total de errores encontrados | 0 |
+  | Errores críticos | 0 |
+  | Errores mayores | 0 |
+  | Errores menores | 0 |
+  | Errores resueltos | 0 |
+  | Errores pendientes | 0 |
+  | Fecha de último reporte | YYYY-MM-DD |
+
+  ---
+
+  ### Clasificación de Errores
+
+  | ID | RF Relacionado | Tipo de Prueba | Descripción | Severidad | Estado | Responsable | Fecha Detección | Fecha
+  Resolución |
+  |---|---|---|---|---|---|---|---|---|
+  | ERR-001 | RF-XX | Unitaria / Integración / E2E | Descripción breve del error | Crítico / Mayor / Menor | Abierto /
+  En progreso / Resuelto | @usuario | YYYY-MM-DD | YYYY-MM-DD |
+
+  ---
+
+  ### Detalle de Errores
+
+  #### ERR-001 — [Título descriptivo del error]
+
+  **RF Relacionado:** RF-XX — [Nombre del requisito]
+  **Tipo de Prueba:** Unitaria | Integración | End-to-End
+  **Severidad:** Crítico | Mayor | Menor
+  **Estado:** Abierto | En progreso | Resuelto
+  **Responsable:** @usuario
+  **Fecha de Detección:** YYYY-MM-DD
+  **Fecha de Resolución:** YYYY-MM-DD *(dejar vacío si está pendiente)*
+
+  **Descripción del Error:**
+  Descripción clara y concisa de qué falla, en qué contexto y cuál es el comportamiento observado.
+
+  **Pasos para Reproducir:**
+  1. Paso 1
+  2. Paso 2
+  3. Paso 3
+
+  **Comportamiento Esperado:**
+  Describir qué debería ocurrir según los requisitos funcionales.
+
+  **Comportamiento Actual:**
+  Describir qué ocurre realmente al ejecutar la prueba.
+
+  **Evidencia / Log de Error:**
+  [Pegar aquí el traceback, mensaje de error o salida de la consola]
+
+  **Causa Raíz:**
+  *(Completar una vez investigado)* Descripción técnica de por qué ocurre el error.
+
+  **Solución Aplicada:**
+  *(Completar una vez resuelto)* Descripción del fix aplicado y el commit/PR asociado.
+
+  **Prueba de Regresión:**
+  - [ ] Se ejecutó la prueba nuevamente tras el fix y pasó correctamente.
+
 ---
 ## Reportes de trabajo y reuniones semanales — Sprint 2
 **Período:** 17 de marzo – 21 de abril de 2026
