@@ -513,14 +513,14 @@ En la última sesión presencial antes de la entrega, el equipo realizó un simu
  
   | ID | Historia de Usuario | Estado |
   |---|---|---|
-  | RF-03 | Recuperación de contraseña | ✅ Pendiente |
-  | RF-04 | Actualización de perfil de usuario | ✅ Pendiente |
+  | RF-03 | Recuperación de contraseña | ✅ Completada |
+  | RF-04 | Actualización de perfil de usuario | ✅ Completada |
   | RF-07 | Consulta de clientes con filtros de negocio | ✅ Completada |
   | RF-09 | Eliminación de registros con validación previa | ✅ Completada |
-  | RF-12 | Cálculo de gasto promedio | ✅ Pendiente |
-  | RF-13 | Identificación de clientes elegibles | ✅ Pendiente |
-  | RF-14 | Bitácora de operaciones críticas | ✅ Pendiente |
-  | RF-15 | Envío automático de ofertas (WhatsApp/SMS) | ✅ Pendiente |
+  | RF-12 | Cálculo de gasto promedio | ✅ Completada |
+  | RF-13 | Identificación de clientes elegibles | ✅ Completada |
+  | RF-14 | Bitácora de operaciones críticas | ✅ Completada |
+  | RF-15 | Envío automático de ofertas (WhatsApp/SMS) | ✅ Completada |
  
 ### Repositorio
  
