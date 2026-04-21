@@ -2,40 +2,84 @@
  
 ##  Finanzas
  
+## Presupuesto del Proyecto (Demo Estudiantil)
+
+### Consideraciones Generales
+
+- Proyecto en fase **demo / piloto**
+- Desarrollo realizado por **estudiantes (sin costo directo)**
+- Infraestructura existente de la empresa **no se incluye**
+- Se contemplan únicamente **costos reales del proyecto**
+- Uso de servicios externos como Twilio y Azure
+
+---
+
 ### Presupuesto Pre-Operación
- 
-| Rubros | Unidad | Costo Unitario | Cantidad | Subtotal |
+
+| Rubros | Unidad | Costo Unitario (COP) | Cantidad | Subtotal (COP) |
 |---|---|---|---|---|
-| Personal | | | | |
-| Equipos | | | | |
-| Licencias | | | | |
-| Activos Digitales | | | | |
-| Transporte | | | | |
-| Registro de Propiedad Intelectual | | | | |
-| Publicidad | | | | |
-| **TOTAL** | | | | |
- 
+| **Personal** | | | | |
+| Estudiantes desarrolladores | No aplica (recurso académico) | 0 | 1 | 0 |
+| **Equipos** | | | | |
+| Equipos propios | - | 0 | 1 | 0 |
+| **Licencias / Servicios** | | | | |
+| Twilio | Mes | 1.200.000 | 3 | 3.600.000 |
+| Azure (recursos adicionales) | Mes | 300.000 | 3 | 900.000 |
+| **Activos Digitales** | | | | |
+| Dominio / ajustes menores | Único | 100.000 | 1 | 100.000 |
+| **Transporte** | | | | |
+| Movilidad pruebas | Mes | 100.000 | 2 | 200.000 |
+| **Registro de Propiedad Intelectual** | | | | |
+| No aplica (Demo) | - | 0 | 1 | 0 |
+| **Publicidad** | | | | |
+| No aplica | - | 0 | 1 | 0 |
+| **Validación / Pruebas** | | | | |
+| Incentivos (dulces/snacks) | Unidad | 5.000 | 40 | 200.000 |
+| Incentivos (almuerzos - grupo pequeño) | Unidad | 25.000 | 10 | 250.000 |
+| **TOTAL** | | | | **5.250.000 COP** |
+
 ---
- 
-#### Presupuesto de la Operación
- 
-##### Costos Fijos
-> Costos que se mantienen independientes del número de productos o clientes. Valor aproximado mensual.
- 
-| Rubro | Valor Mensual |
+
+### Presupuesto de la Operación
+
+### Costos Fijos (mensuales)
+
+| Rubro | Valor Mensual (COP) |
 |---|---|
-| | |
-| | |
- 
-##### Costos Variables
-> Costos asociados a la cantidad de productos o clientes.
- 
-| Rubro | Valor por Unidad o Cliente |
-|---|---|
-| | |
-| | |
- 
+| Twilio | 1.200.000 |
+| Azure | 300.000 |
+| Costos operativos menores | 100.000 |
+| **Total Fijo** | **1.600.000 COP** |
+
 ---
+
+### Costos Variables
+
+| Rubro | Valor por Usuario (COP) |
+|---|---|
+| Mensajes adicionales (Twilio) | 200 |
+| Incentivo usuario | 5.000 |
+| **Total Variable** | **5.200 COP** |
+
+---
+
+### Justificación del Presupuesto
+
+- El proyecto se desarrolla como una **prueba de concepto (demo)**.
+- Los **estudiantes no representan un costo**, ya que participan como parte de un proceso académico.
+- Se incluyen únicamente los costos necesarios para:
+  - Validar el sistema
+  - Probar su funcionamiento
+  - Mantenerlo operando temporalmente
+- Servicios como **Twilio** representan el costo principal al ser esenciales para la comunicación.
+- Se incluye un costo estimado de **Azure** debido al consumo adicional requerido para el despliegue.
+
+---
+
+###  Nota Final
+
+Este presupuesto está diseñado bajo un enfoque **lean**, priorizando la validación del sistema con la menor inversión posible.  
+En caso de escalar el proyecto a producción, los costos de personal, infraestructura y propiedad intelectual deberán ser reevaluados.
  
 ## 5. Riesgos
 
