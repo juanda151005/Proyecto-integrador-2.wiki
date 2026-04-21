@@ -128,26 +128,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
  
 ---
  
-#### Matriz RACI
- 
-| Actividad de Gestión de Riesgos | Product Owner (PO) | Scrum Master (SM) | Tech Lead (TL) | Stakeholder |
-|---|---|---|---|---|
-| 1. Identificar riesgos | A | R | C | I |
-| 2. | | | | |
-| 3. | | | | |
- 
----
- 
-#### Estrategias de Mitigación
- 
-| Código Riesgo | Estrategia de Mitigación |
-|---|---|
-| R1 | |
-| R2 | |
-| R3 | |
- 
----
- 
 # Protocolo de Pruebas de Usabilidad
   ## Servimercadeo — Sistema de Gestión de Migración Prepago a Postpago
                                                                                                                    
