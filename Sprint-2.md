@@ -62,17 +62,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 
 ### Matriz de Probabilidad e Impacto
 
-> Cada riesgo del inventario ha sido ubicado en la celda correspondiente según su probabilidad e impacto estimados para el contexto actual del proyecto.
-
-| Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
-|------------------------|--------------|----------|----------|---------|--------------|
-| **Seguro**             | Riesgo Bajo  | Riesgo Moderado | Riesgo Alto | Riesgo Extremo | Riesgo Extremo |
-| **Muy Probable**       | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Moderado | Riesgo Extremo |
-| **Posible**            | Riesgo Mínimo | Riesgo Bajo | **R8, R10, R12** | **R2, R3, R9, R11** | **R7** |
-| **Poco Probable**      | Riesgo Mínimo | Riesgo Bajo | Riesgo Bajo | **R1, R6** | **R4, R5** |
-| **Raro**               | Riesgo Mínimo | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Alto |
-
-> **Lectura de prioridad:** R4 y R5 son los riesgos de mayor severidad potencial (Poco Probable / Catastrófico = Riesgo Alto). R7 es el riesgo más urgente de mitigar (Posible / Catastrófico = Riesgo Extremo). R2, R3, R9 y R11 son riesgos operativos de impacto Crítico con probabilidad Posible (Riesgo Moderado-Alto).
 
 ---
 
