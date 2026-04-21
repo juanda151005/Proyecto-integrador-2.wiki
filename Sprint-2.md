@@ -399,19 +399,22 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
   > Esta sección documenta los errores encontrados durante la ejecución de las pruebas automatizadas del Sprint 2,
   incluyendo su clasificación, estado y resolución.
 
+  > **Ejecución:** 2026-04-20 — `python manage.py test tests.sprint2 --verbosity=2`
+  > **Resultado global:** 85 pruebas ejecutadas ✅ | 1 error de importación ❌ | 25 pruebas bloqueadas ⛔
+
   ---
 
   ### Resumen Ejecutivo
 
   | Métrica | Valor |
   |---|---|
-  | Total de errores encontrados | 0 |
+  | Total de errores encontrados | 1 |
   | Errores críticos | 0 |
-  | Errores mayores | 0 |
+  | Errores mayores | 1 |
   | Errores menores | 0 |
   | Errores resueltos | 0 |
-  | Errores pendientes | 0 |
-  | Fecha de último reporte | YYYY-MM-DD |
+  | Errores pendientes | 1 |
+  | Fecha de último reporte | 2026-04-20 |
 
   ---
 
@@ -419,44 +422,69 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 
   | ID | RF Relacionado | Tipo de Prueba | Descripción | Severidad | Estado | Responsable | Fecha Detección | Fecha Resolución |
   |---|---|---|---|---|---|---|---|---|
-  | ERR-001 | RF-XX | Unitaria / Integración / E2E | Descripción breve del error | Crítico / Mayor / Menor | Abierto /
-  En progreso / Resuelto | @usuario | YYYY-MM-DD | YYYY-MM-DD |
+  | ERR-001 | RF-15 | Integración / Unitaria | `SyntaxError` en línea 397 de `test_rf15_automatic_offers.py` — comillas escapadas inválidas fuera de string. Bloquea la importación del módulo completo (25 pruebas sin ejecutar). | Mayor | Abierto | @juanda151005 | 2026-04-20 | — |
 
   ---
 
   ### Detalle de Errores
 
-  #### ERR-001 — [Título descriptivo del error]
+  #### ERR-001 — SyntaxError: comillas escapadas inválidas en `test_rf15_automatic_offers.py`
 
-  **RF Relacionado:** RF-XX — [Nombre del requisito]
-  **Tipo de Prueba:** Unitaria | Integración | End-to-End
-  **Severidad:** Crítico | Mayor | Menor
-  **Estado:** Abierto | En progreso | Resuelto
-  **Responsable:** @usuario
-  **Fecha de Detección:** YYYY-MM-DD
-  **Fecha de Resolución:** YYYY-MM-DD *(dejar vacío si está pendiente)*
+  **RF Relacionado:** RF-15 — Envío automático de ofertas por WhatsApp/SMS
+  **Tipo de Prueba:** Integración (y Unitaria — el error bloquea todo el módulo)
+  **Severidad:** Mayor
+  **Estado:** Abierto
+  **Responsable:** @juanda151005
+  **Fecha de Detección:** 2026-04-20
+  **Fecha de Resolución:** —
 
   **Descripción del Error:**
-  Descripción clara y concisa de qué falla, en qué contexto y cuál es el comportamiento observado.
+  El archivo `tests/sprint2/test_rf15_automatic_offers.py` no puede ser importado por el runner de Django debido a un `SyntaxError` en la línea 397. El uso de `resultado[\"success\"]` (comillas escapadas con `\"`) fuera de un literal de cadena es sintaxis inválida en Python, lo que impide que las 25 pruebas del módulo RF-15 sean descubiertas y ejecutadas.
 
   **Comportamiento Esperado:**
-  Describir qué debería ocurrir según los requisitos funcionales.
+  El módulo `test_rf15_automatic_offers` debe importarse correctamente y las 25 pruebas definidas en él deben ejecutarse. La aserción en cuestión debe verificar que el campo `"success"` del diccionario `resultado` sea `True`.
 
   **Comportamiento Actual:**
-  Describir qué ocurre realmente al ejecutar la prueba.
+  El runner de Django lanza un `ImportError` al intentar cargar el módulo. Ninguna de las 25 pruebas de RF-15 es ejecutada. El resumen final reporta `FAILED (errors=1)` aunque las 85 pruebas de los demás módulos (RF-03 a RF-14) pasan exitosamente.
 
   **Evidencia / Log de Error:**
-  [Pegar aquí el traceback, mensaje de error o salida de la consola]
+  ```
+  ERROR: tests.sprint2.test_rf15_automatic_offers (unittest.loader._FailedTest.tests.sprint2.test_rf15_automatic_offers)
+  ----------------------------------------------------------------------
+  ImportError: Failed to import test module: tests.sprint2.test_rf15_automatic_offers
+  Traceback (most recent call last):
+    File "...\unittest\loader.py", line 396, in _find_test_path
+      module = self._get_module_from_name(name)
+    File "...\unittest\loader.py", line 339, in _get_module_from_name
+      __import__(name)
+    File "...\tests\sprint2\test_rf15_automatic_offers.py", line 397
+      self.assertTrue(resultado[\"success\"])
+                                 ^
+  SyntaxError: unexpected character after line continuation character
+
+  ----------------------------------------------------------------------
+  Ran 85 tests in 19.762s
+
+  FAILED (errors=1)
+  ```
 
   **Causa Raíz:**
-  *(Completar una vez investigado)* Descripción técnica de por qué ocurre el error.
+  En la línea 397 se escribió `resultado[\"success\"]` usando barras invertidas de escape, que son válidas dentro de un string Python pero no en código fuente directo. Python interpreta el `\` como operador de continuación de línea dentro de corchetes y al encontrar `"` a continuación lanza `SyntaxError: unexpected character after line continuation character`. La corrección es eliminar las barras: `resultado["success"]`.
+
+  **Línea afectada:**
+  ```python
+  # ANTES (línea 397 — incorrecto):
+  self.assertTrue(resultado[\"success\"])
+
+  # DESPUÉS (correcto):
+  self.assertTrue(resultado["success"])
+  ```
 
   **Solución Aplicada:**
-  *(Completar una vez resuelto)* Descripción del fix aplicado y el commit/PR asociado.
+  *(Pendiente)* Reemplazar `resultado[\"success\"]` por `resultado["success"]` en la línea 397 de `tests/sprint2/test_rf15_automatic_offers.py`.
 
   **Prueba de Regresión:**
   - [ ] Se ejecutó la prueba nuevamente tras el fix y pasó correctamente.
-
 ---
 ## Reportes de trabajo y reuniones semanales — Sprint 2
 **Período:** 17 de marzo – 21 de abril de 2026
