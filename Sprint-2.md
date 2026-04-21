@@ -525,6 +525,16 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
   - [ ] Se ejecutó la prueba nuevamente tras el fix y pasó correctamente.
 ---
 ## Reportes de trabajo y reuniones semanales — Sprint 2
+---
+<img width="1600" height="783" alt="image" src="https://github.com/user-attachments/assets/a4ef9d00-dbfa-40b1-85f1-9c5371b5123b" />
+---
+<img width="1600" height="810" alt="image" src="https://github.com/user-attachments/assets/dca96262-41a3-484a-821f-65bc64014029" />
+---
+<img width="1257" height="772" alt="image" src="https://github.com/user-attachments/assets/009f3d49-777e-4061-9b07-517b56ca49aa" />
+---
+<img width="614" height="488" alt="image" src="https://github.com/user-attachments/assets/409f1543-5a42-424d-b6c3-d0046eb2bc32" />
+
+---
 **Período:** 17 de marzo – 21 de abril de 2026
 
 ---
