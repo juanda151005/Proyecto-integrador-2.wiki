@@ -60,11 +60,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 
 ---
 
-### Matriz de Probabilidad e Impacto
-
-
----
-
 ### Matriz RACI
 
 > **R** = Responsable de ejecución | **A** = Aprobador/Accountable | **C** = Consultado | **I** = Informado
@@ -102,7 +97,7 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
  
 ---
  
-#### Matriz de Probabilidad e Impacto
+### Matriz de Probabilidad e Impacto
  
 | Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
 |---|---|---|---|---|---|
