@@ -37,15 +37,80 @@
  
 ---
  
-## Riesgos
- 
-#### Inventario de Riesgos
- 
+## 5. Riesgos
+
+### Inventario de Riesgos
+
+Identificación de los posibles riesgos asociados al desarrollo, despliegue y operación del sistema **SmartMigration**.
+
 | Código | Riesgo | Descripción |
-|---|---|---|
-| R1 | | |
-| R2 | | |
-| R3 | | |
+|--------|--------|-------------|
+| **R1** | Falla del servidor de despliegue | Interrupción del servicio de la aplicación debido a fallas en el proveedor de alojamiento (hosting), problemas de red o corte de energía (ej. caída de la UPS), dejando el sistema inaccesible para todos los usuarios. |
+| **R2** | Caída del servicio SMTP de correo electrónico | Imposibilidad de enviar correos electrónicos transaccionales (recuperación de contraseña — RF03) por fallas en el proveedor SMTP externo configurado en `.env`, bloqueos por spam o límites de cuota excedidos. |
+| **R3** | Falla o interrupción en la integración con Twilio | El SDK de Twilio no responde o retorna errores al intentar enviar ofertas automáticas por WhatsApp/SMS (RF15), causando que los clientes elegibles no sean contactados y que la bitácora (RF14) registre fallos en cascada. |
+| **R4** | Fuga de credenciales o datos sensibles | Exposición accidental de claves secretas (`SECRET_KEY`, `DATABASE_URL`, credenciales SMTP, tokens de Twilio) mediante una mala gestión del archivo `.env`, commits accidentales al repositorio o vulnerabilidades en el código. |
+| **R5** | Pérdida o corrupción de la base de datos | Corrupción irreversible o eliminación accidental de datos en la base de datos (actualmente SQLite, sin backups automatizados visibles), afectando el historial de recargas, los perfiles de clientes y los registros de la bitácora de auditoría. |
+| **R6** | Escalado no previsto y cuellos de botella de rendimiento | Lentitud o caída del sistema ante un volumen de consultas superior al esperado, especialmente en las operaciones de filtrado masivo (RF07), el cálculo de gasto promedio (RF12) y la identificación de elegibles (RF13) sobre grandes volúmenes de datos. |
+| **R7** | Vulnerabilidades de seguridad web (XSS, CSRF, inyección) | Posibles ataques como Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF) o inyección SQL que comprometan la integridad de los datos o el control de acceso basado en roles (RBAC) implementado en RF19. |
+| **R8** | Incompatibilidad de versiones del entorno de ejecución | Errores de ejecución derivados de diferencias en la versión de Python o de las librerías entre los entornos de los distintos integrantes del equipo (ya ocurrió con Python 3.14 — Bug 03, Sprint 1), que rompan el servidor o las pruebas automatizadas. |
+| **R9** | Fallo en el pipeline de integración continua (CI/CD) | Bloqueo del flujo de integración de ramas por fallos en los hooks de `pre-commit` (formateo Black) o por pruebas automáticas rotas en GitHub Actions, impidiendo que los Pull Requests pasen la validación de calidad y retrasando las entregas. |
+| **R10** | Errores de integración entre el Frontend y la API REST | Fallos de conexión entre la interfaz web (Vanilla JS) y los endpoints de Django (problemas de CORS, desajustes en formato JSON o URLs incorrectas) que impidan el funcionamiento de flujos críticos como el login, el perfil de usuario o la gestión de clientes (ya ocurrió — Bug 02, Sprint 1). |
+| **R11** | Expiración o invalidación inesperada de tokens JWT | Cierre de sesión abrupto e inesperado para los usuarios operativos del sistema (Asesores, Analistas, Administradores) debido a una configuración incorrecta del tiempo de expiración del token JWT o a una mala gestión del token en el cliente. |
+| **R12** | Retrasos por curva de aprendizaje o baja disponibilidad del equipo | Demoras en la entrega de historias de usuario comprometidas en el Sprint debido a dificultades técnicas en la integración de nuevas librerías, ausencia de integrantes del equipo por causas académicas o personales, o subestimación de la complejidad de los requisitos. |
+
+---
+
+### Matriz de Probabilidad e Impacto
+
+> Cada riesgo del inventario ha sido ubicado en la celda correspondiente según su probabilidad e impacto estimados para el contexto actual del proyecto.
+
+| Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
+|------------------------|--------------|----------|----------|---------|--------------|
+| **Seguro**             | Riesgo Bajo  | Riesgo Moderado | Riesgo Alto | Riesgo Extremo | Riesgo Extremo |
+| **Muy Probable**       | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Moderado | Riesgo Extremo |
+| **Posible**            | Riesgo Mínimo | Riesgo Bajo | **R8, R10, R12** | **R2, R3, R9, R11** | **R7** |
+| **Poco Probable**      | Riesgo Mínimo | Riesgo Bajo | Riesgo Bajo | **R1, R6** | **R4, R5** |
+| **Raro**               | Riesgo Mínimo | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Alto |
+
+> **Lectura de prioridad:** R4 y R5 son los riesgos de mayor severidad potencial (Poco Probable / Catastrófico = Riesgo Alto). R7 es el riesgo más urgente de mitigar (Posible / Catastrófico = Riesgo Extremo). R2, R3, R9 y R11 son riesgos operativos de impacto Crítico con probabilidad Posible (Riesgo Moderado-Alto).
+
+---
+
+### Matriz RACI
+
+> Distribución de responsabilidades para las actividades de gestión de riesgos del proyecto.
+> **R** = Responsable de ejecución | **A** = Aprobador/Accountable | **C** = Consultado | **I** = Informado
+
+| Actividad de Gestión de Riesgos | Product Owner (PO) | Scrum Master (SM) | Tech Lead (TL) | Stakeholder |
+|---------------------------------|--------------------|--------------------|----------------|-------------|
+| 1. Identificar y documentar riesgos (R1–R12) | A | R | C | I |
+| 2. Evaluar probabilidad e impacto de cada riesgo | C | A | R | I |
+| 3. Priorizar riesgos en la Matriz de Impacto | A | C | R | I |
+| 4. Definir estrategias de mitigación | A | C | R | I |
+| 5. Asignar responsables de monitoreo por riesgo | A | R | C | I |
+| 6. Monitorear riesgos activos en cada Sprint | I | R | C | A |
+| 7. Activar plan de contingencia ante materialización | A | R | C | I |
+| 8. Reportar estado de riesgos al cierre de cada Sprint | I | A | R | C |
+
+---
+
+### Estrategias de Mitigación
+
+| Código Riesgo | Estrategia de Mitigación |
+|---------------|--------------------------|
+| **R1** | Documentar el procedimiento de reinicio del servidor. Configurar monitoreo de uptime (ej. UptimeRobot) con alertas automáticas al equipo. Establecer un proceso de despliegue en contenedores (Docker Compose ya configurado en el repositorio) para facilitar la restauración rápida del servicio. |
+| **R2** | Implementar un mecanismo de reintento (`retry`) en el servicio de correo electrónico. Configurar un proveedor SMTP de respaldo alternativo en las variables de entorno. Añadir manejo de excepciones en el servicio de envío de correo para registrar errores en log sin interrumpir el flujo general de la aplicación. |
+| **R3** | Utilizar el entorno Sandbox de Twilio para todas las pruebas de desarrollo, evitando consumo de cuota real. Implementar manejo de excepciones robusto en el servicio de Twilio que registre cada fallo en la bitácora (RF14) y alerte al administrador. Diseñar el motor de elegibilidad para encolar los envíos pendientes y reintentarlos de forma controlada. |
+| **R4** | Garantizar que el archivo `.env` esté incluido en `.gitignore` (ya configurado). Realizar auditorías periódicas del historial de commits con herramientas como `git-secrets` o `truffleHog`. Usar variables de entorno gestionadas por el servidor de despliegue en producción, nunca archivos planos. Habilitar las alertas de seguridad de Dependabot en GitHub (ya activo desde Sprint 1). |
+| **R5** | Implementar una rutina automatizada de backups de la base de datos antes del cierre de cada Sprint. Migrar a PostgreSQL en el entorno de producción (mayor resiliencia que SQLite). Prohibir la ejecución directa de comandos `DELETE` o `DROP` sin respaldo previo documentado. |
+| **R6** | Optimizar las consultas ORM del motor de elegibilidad (RF12, RF13) mediante indexación de campos clave (`client_id`, `date`, `amount`). Revisar el plan de ejecución de las consultas con `EXPLAIN ANALYZE`. Implementar paginación en todos los endpoints de listado (RF07) para evitar la carga total de datos en una sola respuesta. |
+| **R7** | Verificar que Django `CsrfViewMiddleware` esté habilitado en todos los formularios. Sanitizar y escapar todas las entradas del usuario en el backend antes de persistirlas. Aplicar los encabezados de seguridad HTTP recomendados (`Content-Security-Policy`, `X-Frame-Options`). Ejecutar análisis de seguridad periódico con `bandit` sobre el código Python. |
+| **R8** | Mantener el archivo `.python-version` (Python 3.12) y el `requirements.txt` con versiones fijadas (`==`) en el repositorio (ya implementado desde Sprint 1). Documentar en el README el proceso obligatorio de activación del entorno virtual (`venv`) antes de cualquier ejecución. Estandarizar el entorno de ejecución mediante Docker para todos los miembros del equipo. |
+| **R9** | Mantener las dependencias del hook de `pre-commit` actualizadas y sincronizadas entre todos los miembros. Documentar el comando de instalación del hook (`pre-commit install`) en el `README.md`. Ante un fallo del pipeline, designar al Tech Lead como responsable de diagnosticar y resolver el bloqueo en un plazo máximo de 24 horas. |
+| **R10** | Centralizar todas las URLs base de la API en un único archivo de configuración del frontend (`config.js` o equivalente) para evitar URLs hardcodeadas dispersas. Activar y documentar la configuración de CORS en Django (`django-cors-headers`). Establecer un contrato de API (documentación de endpoints) al inicio de cada Sprint para alinear al equipo de Frontend y Backend antes del desarrollo. |
+| **R11** | Revisar y documentar la configuración de expiración del token JWT (`ACCESS_TOKEN_LIFETIME`) en el archivo de settings. Implementar un mecanismo de `refresh token` con rotación automática en el frontend para renovar la sesión de forma transparente antes de la expiración. Añadir un manejador global de errores 401 en el frontend que redirija al login con un mensaje claro. |
+| **R12** | Mantener un seguimiento semanal del avance de cada historia de usuario en el tablero del Sprint (GitHub Projects o equivalente). Establecer una política de alerta temprana: si una tarea supera el 70% del tiempo estimado sin completarse, se notifica al Scrum Master para ajustar el alcance o reasignar. Desglosar las historias de usuario complejas en subtareas accionables durante el Sprint Planning. |
+
  
 ---
  
