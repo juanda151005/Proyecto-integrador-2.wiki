@@ -78,7 +78,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 
 ### Matriz RACI
 
-> Distribución de responsabilidades para las actividades de gestión de riesgos del proyecto.
 > **R** = Responsable de ejecución | **A** = Aprobador/Accountable | **C** = Consultado | **I** = Informado
 
 | Actividad de Gestión de Riesgos | Product Owner (PO) | Scrum Master (SM) | Tech Lead (TL) | Stakeholder |
@@ -123,8 +122,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 | **Posible** | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Moderado | Riesgo Alto |
 | **Poco Probable** | Riesgo Mínimo | Riesgo Bajo | Riesgo Bajo | Riesgo Moderado | Riesgo Alto |
 | **Raro** | Riesgo Mínimo | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Alto |
- 
-> Ubicar cada riesgo del inventario en la celda correspondiente según su probabilidad e impacto estimados.
  
 ---
  
