@@ -18,25 +18,12 @@
 
 | Rubros | Unidad | Costo Unitario (COP) | Cantidad | Subtotal (COP) |
 |---|---|---|---|---|
-| **Personal** | | | | |
-| Estudiantes desarrolladores | No aplica (recurso académico) | 0 | 1 | 0 |
-| **Equipos** | | | | |
-| Equipos propios | - | 0 | 1 | 0 |
 | **Licencias / Servicios** | | | | |
-| Twilio | Mes | 1.200.000 | 3 | 3.600.000 |
+| Twilio (Gasto de 30 mil mensajes ) | Mes | 1.200.000 | 3 | 3.600.000 |
 | Azure (recursos adicionales) | Mes | 300.000 | 3 | 900.000 |
-| **Activos Digitales** | | | | |
-| Dominio / ajustes menores | Único | 100.000 | 1 | 100.000 |
-| **Transporte** | | | | |
-| Movilidad pruebas | Mes | 100.000 | 2 | 200.000 |
-| **Registro de Propiedad Intelectual** | | | | |
-| No aplica (Demo) | - | 0 | 1 | 0 |
-| **Publicidad** | | | | |
-| No aplica | - | 0 | 1 | 0 |
 | **Validación / Pruebas** | | | | |
-| Incentivos (dulces/snacks) | Unidad | 5.000 | 40 | 200.000 |
-| Incentivos (almuerzos - grupo pequeño) | Unidad | 25.000 | 10 | 250.000 |
-| **TOTAL** | | | | **5.250.000 COP** |
+| Incentivos (dulces/snacks) | Unidad | 5.000 | 10 | 50.000 |
+| **TOTAL** | | | |4.550.000 COP** |
 
 ---
 
@@ -47,9 +34,9 @@
 | Rubro | Valor Mensual (COP) |
 |---|---|
 | Twilio | 1.200.000 |
-| Azure | 300.000 |
-| Costos operativos menores | 100.000 |
-| **Total Fijo** | **1.600.000 COP** |
+| Azure | No aplica |
+| Costos operativos menores | No aplica |
+| **Total Fijo** | **1.200.000 COP** |
 
 ---
 
@@ -57,9 +44,9 @@
 
 | Rubro | Valor por Usuario (COP) |
 |---|---|
-| Mensajes adicionales (Twilio) | 200 |
+| Mensajes adicionales (Twilio) | 0,001 |
 | Incentivo usuario | 5.000 |
-| **Total Variable** | **5.200 COP** |
+| **Total Variable** | **5.000,001 COP** |
 
 ---
 
@@ -72,7 +59,7 @@
   - Probar su funcionamiento
   - Mantenerlo operando temporalmente
 - Servicios como **Twilio** representan el costo principal al ser esenciales para la comunicación.
-- Se incluye un costo estimado de **Azure** debido al consumo adicional requerido para el despliegue.
+- Se incluye un costo estimado de **Azure** debido al consumo adicional requerido para el despliegue, pero no agrega como tal un costo agregado debido  a que la empresa se dice que tiene como espacio extra.
 
 ---
 
