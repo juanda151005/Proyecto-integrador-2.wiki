@@ -142,14 +142,21 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 ---
  
 ### Matriz de Probabilidad e Impacto
- 
-| Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
+
+| PROBABILIDAD \ IMPACTO | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
 |---|---|---|---|---|---|
-| **Seguro** | Riesgo Bajo | Riesgo Moderado | Riesgo Alto | Riesgo Extremo | Riesgo Extremo |
-| **Muy Probable** | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Moderado | Riesgo Extremo |
-| **Posible** | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Moderado | Riesgo Alto |
-| **Poco Probable** | Riesgo Mínimo | Riesgo Bajo | Riesgo Bajo | Riesgo Moderado | Riesgo Alto |
-| **Raro** | Riesgo Mínimo | Riesgo Mínimo | Riesgo Bajo | Riesgo Moderado | Riesgo Alto |
+| **Seguro** | 🟩 | 🟨 | 🟧 | 🔴 | 🔴 |
+| **Muy Probable** | 🟩 | 🟩 | 🟨 R8, R10, R12 | 🟨 | 🔴 |
+| **Posible** | 🟩 | 🟩 R11 | 🟨 R2, R9 | 🟨 R3, R6 | 🟧 |
+| **Poco Probable** | 🟩 | 🟩 | 🟩 | 🟨 R7 | 🟧 R1, R4 |
+| **Raro** | 🟩 | 🟩 | 🟩 | 🟨 | 🟧 R5 |
+
+| Emoji | Nivel |
+|---|---|
+| 🔴 | Riesgo Extremo |
+| 🟧 | Riesgo Alto |
+| 🟨 | Riesgo Moderado |
+| 🟩 | Riesgo Bajo / Mínimo |
  
 ---
  
