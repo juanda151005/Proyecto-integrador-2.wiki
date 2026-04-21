@@ -299,7 +299,9 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 
   ### Hipótesis #4: Comprensión del listado de clientes elegibles (RF 13 — Analista)
 
-  *Si la vista de clientes elegibles presenta de forma clara el estado y los criterios de clasificación, los Analistas
+  > **Actualización (reunión con cliente - Sprint 2):** El criterio de elegibilidad fue ajustado. Un cliente es elegible **exclusivamente** si lleva **más de 60 días** con la línea activa (antigüedad desde `activation_date`). El gasto mensual y la frecuencia de recargas ya no determinan la elegibilidad.
+
+  *Si la vista de clientes elegibles presenta de forma clara el estado y el criterio de antigüedad, los Analistas
   podrán identificar el listado y comprender la razón de elegibilidad sin necesitar navegar por más de 2 secciones.*
 
   #### Preguntas Previas
@@ -312,8 +314,7 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
   **Escenario:** Debes contactar esta semana a los clientes que el sistema ha identificado automáticamente como
   candidatos a migración.
 
-  **Instrucción:** Encuentra el listado de clientes marcados como "Elegibles" y determina cuántos de ellos superan el
-  umbral de gasto configurado en el sistema.
+  **Instrucción:** Encuentra el listado de clientes marcados como "Elegibles" y verifica cuántos de ellos llevan más de 60 días con la línea activa según su fecha de activación.
 
   #### Preguntas Posteriores
 
@@ -423,8 +424,8 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
   | RF 09 – Eliminación de registros: CP 2.1 (Bloqueo por dependencias activas) | Prueba de Integración | Comprueba que el backend rechaza la eliminación de un cliente que tiene procesos de migración pendientes activos |
   | RF 12 – Cálculo de gasto promedio: CP 1.1 (Recálculo tras nueva recarga) | Prueba Unitaria | Verifica que la lógica matemática del promedio se actualiza correctamente al incorporar una nueva recarga al historial existente |
   | RF 12 – Cálculo de gasto promedio: CP 1.2 (Primera recarga – historial vacío) | Prueba Unitaria | Valida que el sistema calcula el gasto promedio sin errores cuando el cliente tiene un único registro, evitando divisiones por cero |
-  | RF 13 – Identificación de clientes elegibles: CP 1.1 (Cliente marcado como elegible) | Prueba Unitaria | Comprueba que el motor de reglas asigna el estado "Elegible" únicamente a clientes que superan todos los umbrales configurados |
-  | RF 13 – Identificación de clientes elegibles: CP 1.2 (Cliente no elegible por criterio parcial) | Prueba Unitaria | Verifica que el motor de reglas no marca como elegible a un cliente que cumple solo uno de los criterios configurados (ej. supera gasto pero no frecuencia) |
+  | RF 13 – Identificación de clientes elegibles: CP 1.1 (Cliente marcado como elegible) | Prueba Unitaria | Comprueba que el motor de reglas asigna el estado "Elegible" únicamente a clientes con antigüedad >= 60 días desde su activation_date |
+  | RF 13 – Identificación de clientes elegibles: CP 1.2 (Cliente no elegible por antigüedad insuficiente) | Prueba Unitaria | Verifica que el motor de reglas no marca como elegible a un cliente cuya antigüedad es menor a 60 días desde su activation_date |
   | RF 14 – Bitácora de operaciones críticas: CP 1.1 (Registro generado tras operación crítica) | Prueba de Integración | Verifica que al ejecutar una operación crítica (eliminación o modificación de regla), se genera automáticamente un registro completo en la bitácora |
   | RF 14 – Bitácora de operaciones críticas: CP 1.2 (Intento de modificar registro de auditoría) | Prueba Unitaria | Valida que la API rechaza con error cualquier intento de edición o borrado sobre un registro existente en la bitácora, garantizando su inmutabilidad |
   | RF 15 – Envío automático de ofertas: CP 1.1 (Envío al marcarse cliente como elegible) | Prueba de Integración | Verifica que el disparador automático invoca el SDK de Twilio y envía la oferta al número del cliente en formato E.164 al pasar a estado "Elegible" |
@@ -570,7 +571,7 @@ La reunión se centró en la validación de seguridad de los nuevos endpoints. S
 
 ### Progreso General
 
-El enfoque de la semana fue el desarrollo del "cerebro" del sistema: el **RF 12 (Cálculo de gasto promedio)** y el **RF 13 (Identificación de clientes elegibles)**. Se desarrollaron las funciones de agregación para procesar el historial de recargas y determinar patrones de consumo. Este avance es fundamental, ya que habilita la lógica necesaria para que el sistema identifique automáticamente a quién se le deben dirigir las comunicaciones comerciales.
+El enfoque de la semana fue el desarrollo del "cerebro" del sistema: el **RF 12 (Cálculo de gasto promedio)** y el **RF 13 (Identificación de clientes elegibles)**. Se implementó el motor de elegibilidad basado en **antigüedad del cliente**: un cliente es elegible únicamente si lleva **60 días o más** con la línea activa (calculado desde `activation_date`). También se desarrollaron las funciones de agregación de RF 12 para calcular el gasto promedio mensual como métrica informativa. Este avance habilita la lógica necesaria para que el sistema identifique automáticamente a quién se le deben dirigir las comunicaciones comerciales.
 
 ### Resumen de Reunión Grupal
 
