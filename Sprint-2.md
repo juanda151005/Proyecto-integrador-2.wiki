@@ -299,7 +299,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
 
   ### Hipótesis #4: Comprensión del listado de clientes elegibles (RF 13 — Analista)
 
-  > **Actualización (reunión con cliente - Sprint 2):** El criterio de elegibilidad fue ajustado. Un cliente es elegible **exclusivamente** si lleva **más de 60 días** con la línea activa (antigüedad desde `activation_date`). El gasto mensual y la frecuencia de recargas ya no determinan la elegibilidad.
 
   *Si la vista de clientes elegibles presenta de forma clara el estado y el criterio de antigüedad, los Analistas
   podrán identificar el listado y comprender la razón de elegibilidad sin necesitar navegar por más de 2 secciones.*
