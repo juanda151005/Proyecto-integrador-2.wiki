@@ -458,11 +458,6 @@ Identificación de los posibles riesgos asociados al desarrollo, despliegue y op
   **Descripción del Error:**
   Descripción clara y concisa de qué falla, en qué contexto y cuál es el comportamiento observado.
 
-  **Pasos para Reproducir:**
-  1. Paso 1
-  2. Paso 2
-  3. Paso 3
-
   **Comportamiento Esperado:**
   Describir qué debería ocurrir según los requisitos funcionales.
 
