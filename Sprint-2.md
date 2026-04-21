@@ -34,7 +34,7 @@
 | Rubro | Valor Mensual (COP) |
 |---|---|
 | Twilio | 1.200.000 |
-| Azure | No aplica |
+| Azure | 300.000 |
 | Costos operativos menores | No aplica |
 | **Total Fijo** | **1.200.000 COP** |
 
@@ -44,7 +44,7 @@
 
 | Rubro | Valor por Usuario (COP) |
 |---|---|
-| Mensajes adicionales (Twilio) | 0,001 |
+| Mensajes adicionales (Twilio) | 0,001 x unidad de mensajes |
 | Incentivo usuario | 5.000 |
 | **Total Variable** | **5.000,001 COP** |
 
