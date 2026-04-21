@@ -595,12 +595,16 @@ En la última sesión presencial antes de la entrega, el equipo realizó un simu
 
 ---
 <img src="https://github.com/user-attachments/assets/a4ef9d00-dbfa-40b1-85f1-9c5371b5123b" width="100%" />
+
 ---
 <img src="https://github.com/user-attachments/assets/dca96262-41a3-484a-821f-65bc64014029" width="100%" />
+
 ---
 <img src="https://github.com/user-attachments/assets/009f3d49-777e-4061-9b07-517b56ca49aa" width="100%" />
+
 ---
 <img src="https://github.com/user-attachments/assets/409f1543-5a42-424d-b6c3-d0046eb2bc32" width="60%" />
+
 ---
 
 ## Desarrollo de Código – MVP v2
