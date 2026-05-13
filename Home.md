@@ -46,7 +46,7 @@ Acceda al detalle de la planificación, evidencias de ceremonias y resultados de
 - [Sprint 0: Configuración y Definición](Sprint-0)
 - [Sprint 1: Fundamentos y Seguridad](Sprint-1)
 - [Sprint 2: Validación y crecimiento](Sprint-2)
-- [Sprint 3: En proceso ...](Sprint-3)
+- [Sprint 3: Consolidación y Despliegue](Sprint-3)
 
 ---
 
