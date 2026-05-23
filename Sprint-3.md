@@ -289,13 +289,11 @@ python manage.py collectstatic --noinput
 
 | ID | Historia de Usuario | Estado |
 |---|---|---|
-| RF-[X] | [Descripción HU 1] | ✅ Completada |
-| RF-[X] | [Descripción HU 2] | ✅ Completada |
-| RF-[X] | [Descripción HU 3] | ✅ Completada |
-| RF-13 | Evaluación masiva de elegibilidad (antigüedad ≥ 60 días) | ✅ Completada |
-| RF-[X] | Importación de clientes desde CSV/Excel | ✅ Completada |
-| RF-[X] | Gestión de conversaciones por cliente | ✅ Completada |
-| RF-[X] | Selector de plan en perfil de cliente | ✅ Completada |
+| RF-05 | Bitácora de intentos de inicio de sesión | ✅ Completada |
+| RF-10 | Exportación de registros a CSV | ✅ Completada |
+| RF-17 | Reportes de conversión | ✅ Completada |
+| RF-18 | Consulta de historial de cambios| ✅ Completada |
+| RF-20 | API REST para consulta externa | ✅ Completada |
 
 
 * * *
