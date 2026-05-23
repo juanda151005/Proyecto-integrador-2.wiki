@@ -297,25 +297,6 @@ python manage.py collectstatic --noinput
 | RF-[X] | Gestión de conversaciones por cliente | ✅ Completada |
 | RF-[X] | Selector de plan en perfil de cliente | ✅ Completada |
 
-## Gestión Técnica
-
-**Rama principal del sprint:** `main`  
-**Repositorio:** [https://github.com/juanda151005/Proyecto-integrador-2](https://github.com/juanda151005/Proyecto-integrador-2)
-
-### Commits Representativos
-
-| Commit | Descripción |
-|---|---|
-| `feat` | Implementar conversaciones, importación CSV/Excel y selector de plan en clientes |
-| `feat` | Implementar comando de evaluación masiva y señales para elegibilidad (RF13) |
-| `fix(RF13)` | Cambiar criterio de elegibilidad a antigüedad ≥ 60 días |
-
-### Pull Requests del Sprint
-
-| PR | Título | Estado |
-|---|---|---|
-| #[X] | [Título del PR] | ✅ Merged |
-| #[X] | [Título del PR] | ✅ Merged |
 
 * * *
 
