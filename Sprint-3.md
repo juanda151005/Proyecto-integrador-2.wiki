@@ -325,29 +325,121 @@ python manage.py collectstatic --noinput
 
 | RF | Tipo de Prueba | Herramienta | Justificación |
 |---|---|---|---|
-| RF-13 | Unitaria | `pytest` / `unittest` | Verificar lógica de elegibilidad (≥ 60 días) |
-| RF-[X] | Integración | `pytest` | Verificar importación CSV completa |
-| RF-[X] | Integración | `pytest` | Verificar creación de conversaciones |
-| RF-[X] | Funcional | `pytest` + cliente HTTP | Verificar autenticación JWT |
+| RF-02 | Funcional | `django.test` + `APIClient` | Verificar ciclo completo de autenticación JWT y RBAC |
+| RF-06 | Integración | `django.test` + `APIClient` | Verificar importación masiva CSV: upsert, validaciones y permisos |
+| RF-13 | Integración | `django.test` + `APIClient` | Verificar motor de elegibilidad individual y masiva (≥ 60 días) |
+| RF-15 | Integración | `django.test` + `APIClient` | Verificar gestión de conversaciones y webhook Twilio |
+
+Los 4 archivos de prueba se encuentran en `tests/sprint3/` del repositorio, rama `feature/Persona-5`.
+
+| Archivo | RF | Clases de prueba | Tests |
+|---|---|---|---|
+| `test_rf02_jwt_auth.py` | RF-02 | `RF02CP11LoginExitosoTest`, `RF02CP12CredencialesInvalidasTest`, `RF02AccesoEndpointsProtegidosTest` | 13 |
+| `test_rf06_csv_import.py` | RF-06 | `RF06CP1ImportacionExitosaTest`, `RF06CP2UpsertClientesExistentesTest`, `RF06CP3FilasInvalidasTest`, `RF06CP4ValidacionesArchivoYPermisosTest` | 13 |
+| `test_rf13_bulk_eligibility.py` | RF-13 | `RF13CP11EvaluacionIndividualElegibleTest`, `RF13CP12EvaluacionIndividualNoElegibleTest`, `RF13CP2EvaluacionMasivaTest` | 14 |
+| `test_rf15_conversations.py` | RF-15 | `RF15CP1CreacionConversacionTest`, `RF15CP2ListadoConversacionesTest`, `RF15CP3ActualizacionConversacionTest`, `RF15CP4WebhookTwilioTest` | 17 |
+| **Total** | | | **57** |
+
+## Casos de Prueba por RF
+
+### RF-02 — Autenticación JWT con RBAC (13 tests)
+
+| CP | Descripción | Resultado |
+|---|---|---|
+| CP 1.1 | Login con credenciales válidas retorna access + refresh tokens | ✅ PASS |
+| CP 1.1 | Access token no es vacío | ✅ PASS |
+| CP 1.1 | Refresh token no es vacío | ✅ PASS |
+| CP 1.1 | Access token permite acceder a endpoint protegido | ✅ PASS |
+| CP 1.1 | Refresh token emite nuevo access token | ✅ PASS |
+| CP 1.2 | Contraseña incorrecta → 401 Unauthorized | ✅ PASS |
+| CP 1.2 | Usuario inexistente → 401 Unauthorized | ✅ PASS |
+| CP 1.2 | Credenciales vacías → 400/401 | ✅ PASS |
+| CP 1.2 | Respuesta de error no contiene tokens | ✅ PASS |
+| CP 2 | Sin token → 401 | ✅ PASS |
+| CP 2 | Token malformado → 401 | ✅ PASS |
+| CP 2 | Token válido permite acceso a endpoint protegido | ✅ PASS |
+| CP 2 | Respuesta de login incluye campo access | ✅ PASS |
+
+### RF-06 — Importación masiva CSV (13 tests)
+
+| CP | Descripción | Resultado |
+|---|---|---|
+| CP 1 | CSV válido retorna 200 OK | ✅ PASS |
+| CP 1 | CSV crea clientes en la base de datos | ✅ PASS |
+| CP 1 | Respuesta incluye created, updated, error_count, errors | ✅ PASS |
+| CP 1 | CSV con codigo_plan válido asigna el plan al cliente | ✅ PASS |
+| CP 2 | Cliente existente (mismo phone_number) se actualiza, no se duplica | ✅ PASS |
+| CP 2 | Mezcla de clientes nuevos y existentes: created=1, updated=1 | ✅ PASS |
+| CP 3 | Fila con teléfono inválido (menos de 10 dígitos) reporta error sin abortar | ✅ PASS |
+| CP 3 | Fila con codigo_plan inexistente reporta error sin abortar | ✅ PASS |
+| CP 4 | POST sin campo file → 400 Bad Request | ✅ PASS |
+| CP 4 | Archivo .txt (formato no soportado) → 400 Bad Request | ✅ PASS |
+| CP 4 | Sin autenticación → 401 Unauthorized | ✅ PASS |
+| CP 4 | Rol Asesor (AGENT) tiene permiso para importar → 200 OK | ✅ PASS |
+| CP 4 | Rol Admin tiene permiso para importar → 200 OK | ✅ PASS |
+
+### RF-13 — Evaluación masiva de elegibilidad (14 tests)
+
+| CP | Descripción | Resultado |
+|---|---|---|
+| CP 1.1 | Evaluación individual de cliente elegible (≥ 60 días) → 200 | ✅ PASS |
+| CP 1.1 | Cliente con 65 días → is_eligible=True en respuesta | ✅ PASS |
+| CP 1.1 | Resultado se persiste en BD (is_eligible=True) | ✅ PASS |
+| CP 1.1 | Respuesta contiene client_id, phone_number, is_eligible, reason | ✅ PASS |
+| CP 1.1 | Cliente con exactamente 60 días → elegible | ✅ PASS |
+| CP 1.2 | Cliente con 59 días → is_eligible=False | ✅ PASS |
+| CP 1.2 | is_eligible=False se persiste en BD | ✅ PASS |
+| CP 1.2 | client_id inexistente → 404 Not Found | ✅ PASS |
+| CP 2 | evaluate_all=true → 200 OK | ✅ PASS |
+| CP 2 | Respuesta es una lista de resultados | ✅ PASS |
+| CP 2 | Solo clientes ACTIVE son evaluados (INACTIVE y MIGRATED excluidos) | ✅ PASS |
+| CP 2 | Clientes ≥ 60 días marcados elegibles; menores de 60, no | ✅ PASS |
+| CP 2 | evaluate_all actualiza is_eligible en BD para todos | ✅ PASS |
+| CP 2 | Sin autenticación → 401 Unauthorized | ✅ PASS |
+
+### RF-15 — Gestión de conversaciones (17 tests)
+
+| CP | Descripción | Resultado |
+|---|---|---|
+| CP 1 | Conversación se crea en BD con estado OPEN | ✅ PASS |
+| CP 1 | Nueva conversación inicia con had_response=False y client_response vacío | ✅ PASS |
+| CP 1 | Conversación con respuesta YES se persiste correctamente | ✅ PASS |
+| CP 1 | Conversación con respuesta NO y estado CLOSED | ✅ PASS |
+| CP 1 | Relación OneToOne impide dos conversaciones para la misma notificación | ✅ PASS |
+| CP 2 | Analista puede listar conversaciones → 200 | ✅ PASS |
+| CP 2 | Admin puede listar conversaciones → 200 | ✅ PASS |
+| CP 2 | Listado contiene la conversación creada | ✅ PASS |
+| CP 2 | Sin autenticación → 401 Unauthorized | ✅ PASS |
+| CP 3 | PATCH con notes → 200 y notas guardadas en BD | ✅ PASS |
+| CP 3 | PATCH status=CLOSED → conversación cerrada en BD | ✅ PASS |
+| CP 3 | GET /conversations/pk/ → 200 con datos de la conversación | ✅ PASS |
+| CP 4 | Webhook: "si me interesa" → Conversation(YES, OPEN) + ACCEPTED | ✅ PASS |
+| CP 4 | Webhook: "no gracias" → Conversation(NO, CLOSED) + REJECTED | ✅ PASS |
+| CP 4 | Webhook de número desconocido → 200 (ignorado sin error) | ✅ PASS |
+| CP 4 | Webhook con texto no reconocido → 200, sin cambios en notificación | ✅ PASS |
+| CP 4 | Webhook es público (AllowAny) — no requiere autenticación | ✅ PASS |
 
 ## Resultados de Ejecución
 
 ```
-$ python manage.py test
+$ python manage.py test tests/sprint3 --settings=config.settings.dev
 
-Found X tests.
-...................................................
-Ran X tests in X.XXs
+Found 57 tests.
+.........................................................
+----------------------------------------------------------------------
+Ran 57 tests in 45.075s
+
 OK
 ```
 
-> **Cobertura:** [X]% — reporte generado con `coverage.py`
+**Total: 57 pruebas ejecutadas — 0 fallos — 0 errores**
 
-## Reporte de Errores
+## Reporte de Errores Encontrados Durante el Desarrollo
 
 | ID | RF | Tipo | Descripción | Severidad | Estado |
 |---|---|---|---|---|---|
-| ERR-[X] | RF-[X] | [Bug / Regresión] | [Descripción breve] | [Alta / Media / Baja] | ✅ Resuelto |
+| ERR-01 | RF-06 | Bug | io.BytesIO no tiene atributo .name; ClientImportView lo requería para detectar el formato del archivo. Se corrigió asignando byte_buffer.name = filename en el helper _build_csv(). | Media | ✅ Resuelto |
+| ERR-02 | RF-06 | Corrección de supuesto | La prueba asumía que el rol AGENT (Asesor) recibiría 403 en importación. La clase IsAdminOrAnalyst permite también el rol AGENT, por lo que el comportamiento correcto es 200. Se ajustó la expectativa del test. | Baja | ✅ Resuelto |
 
 * * *
 
