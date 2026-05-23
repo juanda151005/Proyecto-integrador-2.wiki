@@ -299,7 +299,7 @@ python manage.py collectstatic --noinput
 
 ## Gestión Técnica
 
-**Rama principal del sprint:** `feature/Persona-5`  
+**Rama principal del sprint:** `main`  
 **Repositorio:** [https://github.com/juanda151005/Proyecto-integrador-2](https://github.com/juanda151005/Proyecto-integrador-2)
 
 ### Commits Representativos
