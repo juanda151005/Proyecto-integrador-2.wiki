@@ -239,10 +239,7 @@ A continuación se presenta un resumen de los flujos principales.
 
 | Componente | Tecnología | Proveedor |
 |---|---|---|
-| Backend (API REST) | Django + Gunicorn | [Nube: Railway / Render / Azure / AWS] |
-| Base de datos | MySQL | [Proveedor DB] |
-| Archivos estáticos | [WhiteNoise / S3] | [Proveedor] |
-| Variables de entorno | `.env` / Secrets del proveedor | [Proveedor] |
+
 
 ## Proceso de Despliegue
 
