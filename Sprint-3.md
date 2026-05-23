@@ -306,121 +306,150 @@ python manage.py collectstatic --noinput
 
 | RF | Tipo de Prueba | Herramienta | Justificación |
 |---|---|---|---|
-| RF-02 | Funcional | `django.test` + `APIClient` | Verificar ciclo completo de autenticación JWT y RBAC |
-| RF-06 | Integración | `django.test` + `APIClient` | Verificar importación masiva CSV: upsert, validaciones y permisos |
-| RF-13 | Integración | `django.test` + `APIClient` | Verificar motor de elegibilidad individual y masiva (≥ 60 días) |
-| RF-15 | Integración | `django.test` + `APIClient` | Verificar gestión de conversaciones y webhook Twilio |
+| RF-05 | Integración | `django.test` + `APIClient` | Verificar registro automático de intentos de login y control de acceso al endpoint |
+| RF-10 | Integración | `django.test` + `APIClient` | Verificar exportación CSV: estructura, columnas, contenido y filtros |
+| RF-17 | Integración | `django.test` + `APIClient` | Verificar dashboard de métricas de conversión y correctitud de cálculos |
+| RF-18 | Integración | `django.test` + `APIClient` | Verificar registro automático de historial de cambios y filtrado |
+| RF-20 | Integración | `django.test` + `APIClient` | Verificar API externa con autenticación por API Key y listado de prospectos |
 
-Los 4 archivos de prueba se encuentran en `tests/sprint3/` del repositorio, rama `feature/Persona-5`.
+Los 5 archivos de prueba se encuentran en `tests/sprint3/` del repositorio, rama `feature/Persona-5`.
 
 | Archivo | RF | Clases de prueba | Tests |
 |---|---|---|---|
-| `test_rf02_jwt_auth.py` | RF-02 | `RF02CP11LoginExitosoTest`, `RF02CP12CredencialesInvalidasTest`, `RF02AccesoEndpointsProtegidosTest` | 13 |
-| `test_rf06_csv_import.py` | RF-06 | `RF06CP1ImportacionExitosaTest`, `RF06CP2UpsertClientesExistentesTest`, `RF06CP3FilasInvalidasTest`, `RF06CP4ValidacionesArchivoYPermisosTest` | 13 |
-| `test_rf13_bulk_eligibility.py` | RF-13 | `RF13CP11EvaluacionIndividualElegibleTest`, `RF13CP12EvaluacionIndividualNoElegibleTest`, `RF13CP2EvaluacionMasivaTest` | 14 |
-| `test_rf15_conversations.py` | RF-15 | `RF15CP1CreacionConversacionTest`, `RF15CP2ListadoConversacionesTest`, `RF15CP3ActualizacionConversacionTest`, `RF15CP4WebhookTwilioTest` | 17 |
-| **Total** | | | **57** |
+| `test_rf05_login_attempts.py` | RF-05 | `RF05CP1RegistroIntentosTest`, `RF05CP2ListadoYPermisosTest` | 13 |
+| `test_rf10_csv_export.py` | RF-10 | `RF10CP1EstructuraCSVTest`, `RF10CP2FiltrosEnExportacionTest` | 10 |
+| `test_rf17_conversion_report.py` | RF-17 | `RF17CP1AccesoYEstructuraTest`, `RF17CP2ContadoresClientesTest`, `RF17CP3MetricasNotificacionesTest` | 22 |
+| `test_rf18_change_history.py` | RF-18 | `RF18CP1RegistroAutomaticoTest`, `RF18CP2ListadoHistorialTest` | 14 |
+| `test_rf20_external_api.py` | RF-20 | `RF20CP1HealthCheckTest`, `RF20CP2AutenticacionApiKeyTest`, `RF20CP3ContenidoProspectosTest`, `RF20CP4FiltrosYDetalleTest` | 20 |
+| **Total** | | | **79** |
 
 ## Casos de Prueba por RF
 
-### RF-02 — Autenticación JWT con RBAC (13 tests)
+### RF-05 — Bitácora de intentos de inicio de sesión (13 tests)
 
 | CP | Descripción | Resultado |
 |---|---|---|
-| CP 1.1 | Login con credenciales válidas retorna access + refresh tokens | ✅ PASS |
-| CP 1.1 | Access token no es vacío | ✅ PASS |
-| CP 1.1 | Refresh token no es vacío | ✅ PASS |
-| CP 1.1 | Access token permite acceder a endpoint protegido | ✅ PASS |
-| CP 1.1 | Refresh token emite nuevo access token | ✅ PASS |
-| CP 1.2 | Contraseña incorrecta → 401 Unauthorized | ✅ PASS |
-| CP 1.2 | Usuario inexistente → 401 Unauthorized | ✅ PASS |
-| CP 1.2 | Credenciales vacías → 400/401 | ✅ PASS |
-| CP 1.2 | Respuesta de error no contiene tokens | ✅ PASS |
-| CP 2 | Sin token → 401 | ✅ PASS |
-| CP 2 | Token malformado → 401 | ✅ PASS |
-| CP 2 | Token válido permite acceso a endpoint protegido | ✅ PASS |
-| CP 2 | Respuesta de login incluye campo access | ✅ PASS |
+| CP 1 | Login con contraseña incorrecta registra LoginAttempt(was_successful=False) | ✅ PASS |
+| CP 1 | Login exitoso registra LoginAttempt(was_successful=True) | ✅ PASS |
+| CP 1 | El campo username_attempted guarda el username enviado | ✅ PASS |
+| CP 1 | Login con usuario inexistente también queda registrado | ✅ PASS |
+| CP 1 | Login exitoso vincula el campo user al CustomUser autenticado | ✅ PASS |
+| CP 2 | Admin GET /login-attempts/ → 200 OK | ✅ PASS |
+| CP 2 | Listado contiene al menos los registros de setUp | ✅ PASS |
+| CP 2 | Cada registro incluye: id, username_attempted, ip_address, was_successful, timestamp | ✅ PASS |
+| CP 2 | Analista GET /login-attempts/ → 403 Forbidden | ✅ PASS |
+| CP 2 | Asesor GET /login-attempts/ → 403 Forbidden | ✅ PASS |
+| CP 2 | Sin autenticación → 401 Unauthorized | ✅ PASS |
+| CP 2 | Filtro was_successful=true devuelve solo exitosos | ✅ PASS |
+| CP 2 | Filtro was_successful=false devuelve solo fallidos | ✅ PASS |
 
-### RF-06 — Importación masiva CSV (13 tests)
-
-| CP | Descripción | Resultado |
-|---|---|---|
-| CP 1 | CSV válido retorna 200 OK | ✅ PASS |
-| CP 1 | CSV crea clientes en la base de datos | ✅ PASS |
-| CP 1 | Respuesta incluye created, updated, error_count, errors | ✅ PASS |
-| CP 1 | CSV con codigo_plan válido asigna el plan al cliente | ✅ PASS |
-| CP 2 | Cliente existente (mismo phone_number) se actualiza, no se duplica | ✅ PASS |
-| CP 2 | Mezcla de clientes nuevos y existentes: created=1, updated=1 | ✅ PASS |
-| CP 3 | Fila con teléfono inválido (menos de 10 dígitos) reporta error sin abortar | ✅ PASS |
-| CP 3 | Fila con codigo_plan inexistente reporta error sin abortar | ✅ PASS |
-| CP 4 | POST sin campo file → 400 Bad Request | ✅ PASS |
-| CP 4 | Archivo .txt (formato no soportado) → 400 Bad Request | ✅ PASS |
-| CP 4 | Sin autenticación → 401 Unauthorized | ✅ PASS |
-| CP 4 | Rol Asesor (AGENT) tiene permiso para importar → 200 OK | ✅ PASS |
-| CP 4 | Rol Admin tiene permiso para importar → 200 OK | ✅ PASS |
-
-### RF-13 — Evaluación masiva de elegibilidad (14 tests)
+### RF-10 — Exportación de registros a CSV (10 tests)
 
 | CP | Descripción | Resultado |
 |---|---|---|
-| CP 1.1 | Evaluación individual de cliente elegible (≥ 60 días) → 200 | ✅ PASS |
-| CP 1.1 | Cliente con 65 días → is_eligible=True en respuesta | ✅ PASS |
-| CP 1.1 | Resultado se persiste en BD (is_eligible=True) | ✅ PASS |
-| CP 1.1 | Respuesta contiene client_id, phone_number, is_eligible, reason | ✅ PASS |
-| CP 1.1 | Cliente con exactamente 60 días → elegible | ✅ PASS |
-| CP 1.2 | Cliente con 59 días → is_eligible=False | ✅ PASS |
-| CP 1.2 | is_eligible=False se persiste en BD | ✅ PASS |
-| CP 1.2 | client_id inexistente → 404 Not Found | ✅ PASS |
-| CP 2 | evaluate_all=true → 200 OK | ✅ PASS |
-| CP 2 | Respuesta es una lista de resultados | ✅ PASS |
-| CP 2 | Solo clientes ACTIVE son evaluados (INACTIVE y MIGRATED excluidos) | ✅ PASS |
-| CP 2 | Clientes ≥ 60 días marcados elegibles; menores de 60, no | ✅ PASS |
-| CP 2 | evaluate_all actualiza is_eligible en BD para todos | ✅ PASS |
+| CP 1 | GET /clients/export/csv/ → 200 OK | ✅ PASS |
+| CP 1 | Content-Type de la respuesta es text/csv | ✅ PASS |
+| CP 1 | Content-Disposition incluye attachment y filename=clientes.csv | ✅ PASS |
+| CP 1 | Primera fila del CSV contiene las columnas esperadas | ✅ PASS |
+| CP 1 | CSV incluye una fila de datos por cada cliente | ✅ PASS |
+| CP 1 | Número de filas coincide con total de clientes en BD | ✅ PASS |
+| CP 1 | Sin autenticación → 401 Unauthorized | ✅ PASS |
+| CP 2 | Filtro status=ACTIVE incluye activos y excluye inactivos | ✅ PASS |
+| CP 2 | Filtro status=INACTIVE incluye solo inactivos | ✅ PASS |
+| CP 2 | Filtro is_eligible=true incluye solo elegibles | ✅ PASS |
+
+### RF-17 — Reportes de conversión (22 tests)
+
+| CP | Descripción | Resultado |
+|---|---|---|
+| CP 1 | Admin GET /reports/conversion/ → 200 OK | ✅ PASS |
+| CP 1 | Analista GET /reports/conversion/ → 200 OK | ✅ PASS |
+| CP 1 | Sin autenticación → 401 Unauthorized | ✅ PASS |
+| CP 1 | Respuesta incluye campos de resumen de clientes | ✅ PASS |
+| CP 1 | Respuesta incluye métricas de conversión (conversion_rate, customers_contacted...) | ✅ PASS |
+| CP 1 | Respuesta incluye contadores de notificaciones | ✅ PASS |
+| CP 1 | Respuesta incluye métricas de conversaciones Si/No | ✅ PASS |
+| CP 2 | total_clients = suma de todos los clientes | ✅ PASS |
+| CP 2 | active_clients = clientes con status=ACTIVE | ✅ PASS |
+| CP 2 | inactive_clients = clientes con status=INACTIVE | ✅ PASS |
+| CP 2 | migrated_clients = clientes con status=MIGRATED | ✅ PASS |
+| CP 2 | eligible_clients = clientes con is_eligible=True | ✅ PASS |
+| CP 3 | total_notifications = total de NotificationLog creados | ✅ PASS |
+| CP 3 | accepted = notificaciones con status=ACCEPTED | ✅ PASS |
+| CP 3 | rejected = notificaciones con status=REJECTED | ✅ PASS |
+| CP 3 | failed = notificaciones con status=FAILED | ✅ PASS |
+| CP 3 | customers_contacted cuenta clientes únicos (excluye FAILED) | ✅ PASS |
+| CP 3 | offers_sent excluye notificaciones con status=FAILED | ✅ PASS |
+| CP 3 | interested = conversaciones con client_response=YES | ✅ PASS |
+| CP 3 | not_interested = conversaciones con client_response=NO | ✅ PASS |
+| CP 3 | acceptance_rate = 50% en escenario 1 SI / 1 NO | ✅ PASS |
+| CP 3 | conversion_rate = 0 cuando ningún contactado tiene status=MIGRATED | ✅ PASS |
+
+### RF-18 — Consulta de historial de cambios (14 tests)
+
+| CP | Descripción | Resultado |
+|---|---|---|
+| CP 1 | PATCH de un campo genera al menos 1 entrada en ClientChangeLog | ✅ PASS |
+| CP 1 | El log registra el valor anterior (old_value) del campo modificado | ✅ PASS |
+| CP 1 | El log registra el nuevo valor (new_value) del campo modificado | ✅ PASS |
+| CP 1 | field_name almacena la etiqueta legible (no el nombre de BD) | ✅ PASS |
+| CP 1 | changed_by apunta al usuario que ejecutó el PATCH | ✅ PASS |
+| CP 1 | PATCH sin cambios reales no genera entradas en ClientChangeLog | ✅ PASS |
+| CP 1 | Modificar 2 campos genera al menos 2 entradas en ClientChangeLog | ✅ PASS |
+| CP 2 | GET /change-logs/ → 200 OK | ✅ PASS |
+| CP 2 | Listado contiene todos los logs creados | ✅ PASS |
+| CP 2 | Cada entrada incluye: id, client, field_name, old_value, new_value, changed_at | ✅ PASS |
+| CP 2 | Filtro client_id devuelve solo cambios del cliente indicado | ✅ PASS |
+| CP 2 | Filtro client_id excluye registros de otros clientes | ✅ PASS |
+| CP 2 | Filtro field_name filtra por coincidencia parcial | ✅ PASS |
 | CP 2 | Sin autenticación → 401 Unauthorized | ✅ PASS |
 
-### RF-15 — Gestión de conversaciones (17 tests)
+### RF-20 — API REST para consulta externa (20 tests)
 
 | CP | Descripción | Resultado |
 |---|---|---|
-| CP 1 | Conversación se crea en BD con estado OPEN | ✅ PASS |
-| CP 1 | Nueva conversación inicia con had_response=False y client_response vacío | ✅ PASS |
-| CP 1 | Conversación con respuesta YES se persiste correctamente | ✅ PASS |
-| CP 1 | Conversación con respuesta NO y estado CLOSED | ✅ PASS |
-| CP 1 | Relación OneToOne impide dos conversaciones para la misma notificación | ✅ PASS |
-| CP 2 | Analista puede listar conversaciones → 200 | ✅ PASS |
-| CP 2 | Admin puede listar conversaciones → 200 | ✅ PASS |
-| CP 2 | Listado contiene la conversación creada | ✅ PASS |
-| CP 2 | Sin autenticación → 401 Unauthorized | ✅ PASS |
-| CP 3 | PATCH con notes → 200 y notas guardadas en BD | ✅ PASS |
-| CP 3 | PATCH status=CLOSED → conversación cerrada en BD | ✅ PASS |
-| CP 3 | GET /conversations/pk/ → 200 con datos de la conversación | ✅ PASS |
-| CP 4 | Webhook: "si me interesa" → Conversation(YES, OPEN) + ACCEPTED | ✅ PASS |
-| CP 4 | Webhook: "no gracias" → Conversation(NO, CLOSED) + REJECTED | ✅ PASS |
-| CP 4 | Webhook de número desconocido → 200 (ignorado sin error) | ✅ PASS |
-| CP 4 | Webhook con texto no reconocido → 200, sin cambios en notificación | ✅ PASS |
-| CP 4 | Webhook es público (AllowAny) — no requiere autenticación | ✅ PASS |
+| CP 1 | GET /external/status/ sin API Key → 200 OK (endpoint público) | ✅ PASS |
+| CP 1 | Respuesta de status contiene {"status": "ok"} | ✅ PASS |
+| CP 1 | Respuesta de status contiene campo version | ✅ PASS |
+| CP 2 | X-API-Key válida → 200 OK | ✅ PASS |
+| CP 2 | Sin header X-API-Key → 401 Unauthorized | ✅ PASS |
+| CP 2 | X-API-Key con valor incorrecto → 401 Unauthorized | ✅ PASS |
+| CP 2 | API Key inactiva (is_active=False) → 401 Unauthorized | ✅ PASS |
+| CP 2 | last_used_at de la API Key se actualiza tras cada uso | ✅ PASS |
+| CP 3 | Solo clientes con is_eligible=True aparecen en el listado | ✅ PASS |
+| CP 3 | count refleja exactamente el número de clientes elegibles | ✅ PASS |
+| CP 3 | Cada prospecto incluye campos para el CRM (phone_number, seniority_days...) | ✅ PASS |
+| CP 3 | Todos los prospectos en la respuesta tienen is_eligible=True | ✅ PASS |
+| CP 3 | seniority_days es mayor a cero para clientes con historial | ✅ PASS |
+| CP 4 | Filtro status=ACTIVE incluye activos y excluye migrados | ✅ PASS |
+| CP 4 | Filtro status=MIGRATED incluye migrados y excluye activos | ✅ PASS |
+| CP 4 | GET /prospects/pk/ de cliente elegible → 200 con datos | ✅ PASS |
+| CP 4 | GET /prospects/pk/ de cliente no elegible → 404 Not Found | ✅ PASS |
+| CP 4 | GET /prospects/pk/ sin X-API-Key → 401 Unauthorized | ✅ PASS |
 
 ## Resultados de Ejecución
 
 ```
 $ python manage.py test tests/sprint3 --settings=config.settings.dev
 
-Found 57 tests.
-.........................................................
+Found 79 tests.
+...............................................................................
 ----------------------------------------------------------------------
-Ran 57 tests in 45.075s
+Ran 79 tests in 43.048s
 
 OK
 ```
 
-**Total: 57 pruebas ejecutadas — 0 fallos — 0 errores**
+**Total: 79 pruebas ejecutadas — 0 fallos — 0 errores**
 
 ## Reporte de Errores Encontrados Durante el Desarrollo
 
 | ID | RF | Tipo | Descripción | Severidad | Estado |
 |---|---|---|---|---|---|
-| ERR-01 | RF-06 | Bug | io.BytesIO no tiene atributo .name; ClientImportView lo requería para detectar el formato del archivo. Se corrigió asignando byte_buffer.name = filename en el helper _build_csv(). | Media | ✅ Resuelto |
-| ERR-02 | RF-06 | Corrección de supuesto | La prueba asumía que el rol AGENT (Asesor) recibiría 403 en importación. La clase IsAdminOrAnalyst permite también el rol AGENT, por lo que el comportamiento correcto es 200. Se ajustó la expectativa del test. | Baja | ✅ Resuelto |
+| ERR-01 | RF-10 | Bug de prueba | Clientes con ≥60 días eran marcados elegibles por el signal de RF15 durante setUp, rompiendo el filtro is_eligible en el CSV. Se corrigió usando days_ago=30 para clientes no elegibles en los tests. | Baja | ✅ Resuelto |
+| ERR-02 | RF-17 | Bug de prueba | El contador eligible_clients retornaba 4 en lugar de 1 por la misma causa que ERR-01. Se ajustó days_ago en el setUp de RF17. | Baja | ✅ Resuelto |
+| ERR-03 | RF-18 | Bug de prueba | El log más reciente (por -changed_at) era el del signal (changed_by=None) en lugar del del PATCH (changed_by=analyst). Se corrigió filtrando por field_name y changed_by en los asserts. | Baja | ✅ Resuelto |
+| ERR-04 | RF-20 | Bug de prueba | Clientes marcados como no elegibles con days_ago=90 eran convertidos a elegibles por el signal, causando 200 en lugar de 404 en el endpoint de detalle. Se corrigió usando days_ago=30. | Baja | ✅ Resuelto |
 
 * * *
 
