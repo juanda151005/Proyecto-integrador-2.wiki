@@ -85,7 +85,7 @@ El análisis costo-beneficio indica que [conclusión específica: el proyecto se
 | P2 | Analista | Media |
 | P3 | Asesor | Alta |
 
-**Fecha de ejecución:** [22 de mayo, 2026]  
+**Fecha de ejecución:** 22 de mayo de 2026  
 **Moderador:** Santiago Sabogal  
 **Observador:** Esteban Salazar Orozco
 
@@ -99,9 +99,9 @@ _Si los controles de filtrado son visibles y sus etiquetas son descriptivas, ent
 
 | Participante | Tiempo (min) | Errores/Clics incorrectos | Completó | Observaciones |
 |---|---|---|---|---|
-| Analista | 1:58 | 2 | ✅ | No encontro el filtro de recargas semanales |
+| Analista | 1:58 | 2 | ✅ | No encontró el filtro de recargas semanales |
 
-**Conclusión:** Hipótesis confirmada
+**Conclusión:** Hipótesis parcialmente confirmada.
 
 ---
 
@@ -113,9 +113,9 @@ _Si el modal de confirmación presenta un mensaje claro sobre las consecuencias 
 
 | Participante | Tiempo (seg) | Leyó modal | Intentó omitir confirmación | Completó | Observaciones |
 |---|---|---|---|---|---|
-| Administrador | 17 | ✅ | ✅ | ✅  | Se considera la posibilidad de que los cambios sean reversibles |
+| Administrador | 17 | ✅ | ❌ | ✅ | Consideró la posibilidad de que los cambios fueran reversibles |
 
-**Conclusión:** Hipótesis confirmada
+**Conclusión:** Hipótesis confirmada.
 
 ---
 
@@ -127,8 +127,9 @@ _Si el flujo de recuperación de contraseña es lineal y los mensajes en cada pa
 
 | Participante | Tiempo (seg) | Errores | Completó | Observaciones |
 |---|---|---|---|---|
-| Administrador | 30 | 1 | ❌ | La prueba no funciono por problemas de conexión privada de la empresa (ya se corrigió el problema)|
+| Administrador | 30 | 1 | ❌ | La prueba no funcionó por problemas de conexión privada de la empresa (el problema ya fue corregido) |
 
+**Conclusión:** Hipótesis no evaluable debido a fallos externos de infraestructura.
 
 ---
 
@@ -140,9 +141,9 @@ _Si la vista de clientes elegibles presenta de forma clara el estado y el criter
 
 | Participante | Tiempo (seg) | Navegó más de 2 secciones | Comprendió criterio | Completó | Observaciones |
 |---|---|---|---|---|---|
-| Analista | 53  | ✅  | ✅  | ✅  | Ninguna |
+| Analista | 53 | ✅ | ✅ | ✅ | Ninguna |
 
-**Conclusión:** Hipótesis confirmada
+**Conclusión:** Hipótesis confirmada.
 
 ---
 
@@ -156,7 +157,7 @@ _Si la sección de bitácora es accesible desde el menú principal y los registr
 |---|---|---|---|---|
 | Administrador | 53 | 1 | ✅ | Ninguna |
 
-**Conclusión:** Hipótesis confirmada
+**Conclusión:** Hipótesis confirmada.
 
 ---
 
@@ -168,10 +169,9 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 | Participante | Identificó confirmación visual | Recargó manualmente | Completó | Observaciones |
 |---|---|---|---|---|
-| Administrador | ✅ | ✅ | ✅ | Ninguna |
+| Administrador | ✅ | ❌ | ✅ | Ninguna |
 
-
-**Conclusión:** Hipótesis confirmada
+**Conclusión:** Hipótesis confirmada.
 
 ## Cuestionario SUS — Resultados
 
@@ -181,23 +181,25 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 |---|---|---|---|---|
 | 1. Creo que me gustaría usar este sistema con frecuencia | 5 | 4 | 4 | 4.3 |
 | 2. Encontré el sistema poco complejo | 5 | 4 | 4 | 4.3 |
-| 3. Pensé que el sistema era fácil de usar | 4 | 4 | 4 | 4 |
-| 4. Creo que necesitaría el apoyo de un técnico para usar este sistema | 4 | 4 | 4 | 4 |
-| 5. Las funciones del sistema estaban bien integradas | 4 | 4 | 4 | 4 |
-| 6. Había demasiada inconsistencia en el sistema | 5 | 3 | 4 | 4 |
-| 7. La mayoría de personas aprendería a usar este sistema rápidamente | 4 | 4 | 4 | 4 |
+| 3. Pensé que el sistema era fácil de usar | 4 | 4 | 4 | 4.0 |
+| 4. Creo que necesitaría el apoyo de un técnico para usar este sistema | 4 | 4 | 4 | 4.0 |
+| 5. Las funciones del sistema estaban bien integradas | 4 | 4 | 4 | 4.0 |
+| 6. Había demasiada inconsistencia en el sistema | 5 | 3 | 4 | 4.0 |
+| 7. La mayoría de personas aprendería a usar este sistema rápidamente | 4 | 4 | 4 | 4.0 |
 | 8. Encontré el sistema muy cómodo de usar | 4 | 5 | 4 | 4.3 |
 | 9. Me sentí muy seguro usando el sistema | 4 | 3 | 4 | 3.6 |
 | 10. Necesité aprender muchas cosas antes de manejar este sistema | 3 | 3 | 4 | 3.3 |
-| **Score SUS** | **4.2** | **3.8** | **4** | **4** |
+| **Score SUS** | **4.2** | **3.8** | **4.0** | **4.0** |
 
-**Interpretación:** Bueno (71–84) — El resultado nos dio un 80%, por lo tanto podemos concluir que el resultado de las pruebas es "Bueno"
+**Interpretación:** Bueno (71–84). El resultado general fue de 4 sobre 5, equivalente a un 80%, por lo tanto se concluye que la experiencia de uso fue buena.
 
 ## Ajustes Derivados de las Pruebas
 
 | Ajuste | Complejidad | Estado |
 |---|---|---|
 | Corrección en recuperación de contraseña | Baja — aplicado antes de entrega | ✅ Implementado |
+
+---
 
 * * *
 
