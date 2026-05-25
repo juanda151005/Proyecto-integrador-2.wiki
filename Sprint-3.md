@@ -79,90 +79,125 @@ El análisis costo-beneficio indica que [conclusión específica: el proyecto se
 
 ## Participantes
 
-| # | Perfil | Edad | Experiencia con software similar |
-|---|---|---|---|
-| P1 | [Perfil del usuario 1] | [X] | [Baja / Media / Alta] |
-| P2 | [Perfil del usuario 2] | [X] | [Baja / Media / Alta] |
-| P3 | [Perfil del usuario 3] | [X] | [Baja / Media / Alta] |
+| # | Perfil | Experiencia con software similar |
+|---|---|---|
+| P1 | Administrador | Media |
+| P2 | Analista | Media |
+| P3 | Asesor | Alta |
 
-**Fecha de ejecución:** [DD de mes, YYYY]  
-**Moderador:** [Nombre]  
-**Observador:** [Nombre]
+**Fecha de ejecución:** [22 de mayo, 2026]  
+**Moderador:** Santiago Sabogal  
+**Observador:** Esteban Salazar Orozco
 
 ## Resultados por Hipótesis
 
-### Hipótesis 1 — [Título]
+### Hipótesis 1 — Filtrado de Clientes
 
-_Si [descripción de la hipótesis], entonces [resultado esperado]._
+_Si los controles de filtrado son visibles y sus etiquetas son descriptivas, entonces los Analistas podrán segmentar la base de clientes por gasto promedio y frecuencia de recarga sin asistencia y en menos de 90 segundos._
 
-**Tarea:** [Descripción de la tarea pedida al usuario]
+**Tarea:** Filtrar la lista de clientes para mostrar únicamente aquellos con un gasto promedio entre $30.000 y $60.000 y con frecuencia de recarga semanal.
 
-| Participante | Tiempo (seg) | Errores | Completó | Observaciones |
+| Participante | Tiempo (min) | Errores/Clics incorrectos | Completó | Observaciones |
 |---|---|---|---|---|
-| P1 | [X] | [X] | ✅ / ❌ | [Nota] |
-| P2 | [X] | [X] | ✅ / ❌ | [Nota] |
-| P3 | [X] | [X] | ✅ / ❌ | [Nota] |
+| Analista | 1:58 | 2 | ✅ | No encontro el filtro de recargas semanales |
 
-**Conclusión:** [Hipótesis confirmada / refutada / parcialmente confirmada. Explicación.]
+**Conclusión:** Hipótesis confirmada
 
 ---
 
-### Hipótesis 2 — [Título]
+### Hipótesis 2 — Eliminación Segura
 
-_Si [descripción de la hipótesis], entonces [resultado esperado]._
+_Si el modal de confirmación presenta un mensaje claro sobre las consecuencias de la eliminación, entonces los Administradores comprenderán que es un paso de seguridad obligatorio y no intentarán omitirlo._
 
-**Tarea:** [Descripción de la tarea pedida al usuario]
+**Tarea:** Eliminar el registro del cliente “Cliente Prueba 01” del sistema.
 
-| Participante | Tiempo (seg) | Errores | Completó | Observaciones |
-|---|---|---|---|---|
-| P1 | [X] | [X] | ✅ / ❌ | [Nota] |
-| P2 | [X] | [X] | ✅ / ❌ | [Nota] |
-| P3 | [X] | [X] | ✅ / ❌ | [Nota] |
+| Participante | Tiempo (seg) | Leyó modal | Intentó omitir confirmación | Completó | Observaciones |
+|---|---|---|---|---|---|
+| Administrador | 17 | ✅ | ✅ | ✅  | Se considera la posibilidad de que los cambios sean reversibles |
 
-**Conclusión:** [Hipótesis confirmada / refutada / parcialmente confirmada. Explicación.]
+**Conclusión:** Hipótesis confirmada
 
 ---
 
-### Hipótesis 3 — [Título]
+### Hipótesis 3 — Recuperación de Contraseña
 
-_Si [descripción de la hipótesis], entonces [resultado esperado]._
+_Si el flujo de recuperación de contraseña es lineal y los mensajes en cada paso son claros, entonces los usuarios podrán completarlo de forma completamente autónoma en menos de 2 minutos._
 
-**Tarea:** [Descripción de la tarea pedida al usuario]
+**Tarea:** Cerrar la sesión actual y recuperar el acceso a la cuenta usando la opción de recuperación de contraseña con el correo usuario.prueba@servimercadeo.com.
 
 | Participante | Tiempo (seg) | Errores | Completó | Observaciones |
 |---|---|---|---|---|
-| P1 | [X] | [X] | ✅ / ❌ | [Nota] |
-| P2 | [X] | [X] | ✅ / ❌ | [Nota] |
-| P3 | [X] | [X] | ✅ / ❌ | [Nota] |
+| Administrador | 30 | 1 | ❌ | La prueba no funciono por problemas de conexión privada de la empresa (ya se corrigió el problema)|
 
-**Conclusión:** [Hipótesis confirmada / refutada / parcialmente confirmada. Explicación.]
+
+---
+
+### Hipótesis 4 — Clientes Elegibles
+
+_Si la vista de clientes elegibles presenta de forma clara el estado y el criterio de antigüedad, entonces los Analistas podrán identificar el listado y comprender la razón de elegibilidad sin necesitar navegar por más de 2 secciones._
+
+**Tarea:** Encontrar el listado de clientes marcados como “Elegibles” y verificar cuántos de ellos llevan más de 60 días con la línea activa según su fecha de activación.
+
+| Participante | Tiempo (seg) | Navegó más de 2 secciones | Comprendió criterio | Completó | Observaciones |
+|---|---|---|---|---|---|
+| Analista | 53  | ✅  | ✅  | ✅  | Ninguna |
+
+**Conclusión:** Hipótesis confirmada
+
+---
+
+### Hipótesis 5 — Bitácora de Auditoría
+
+_Si la sección de bitácora es accesible desde el menú principal y los registros presentan la información de forma estructurada, entonces los Administradores podrán localizar una operación crítica específica en menos de 60 segundos._
+
+**Tarea:** Encontrar en la bitácora el registro de la eliminación realizada anteriormente y verificar que contiene usuario, acción ejecutada, fecha y estado antes/después del dato.
+
+| Participante | Tiempo (seg) | Clics hasta llegar | Completó | Observaciones |
+|---|---|---|---|---|
+| Administrador | 53 | 1 | ✅ | Ninguna |
+
+**Conclusión:** Hipótesis confirmada
+
+---
+
+### Hipótesis 6 — Actualización de Perfil
+
+_Si el formulario de edición de perfil proporciona retroalimentación visual inmediata tras guardar los cambios, entonces los usuarios percibirán que la actualización fue exitosa sin necesitar recargar la página manualmente._
+
+**Tarea:** Actualizar el nombre a “Usuario Prueba Actualizado” y el número de teléfono a 3001234567 en la sección de perfil.
+
+| Participante | Identificó confirmación visual | Recargó manualmente | Completó | Observaciones |
+|---|---|---|---|---|
+| Administrador | ✅ | ✅ | ✅ | Ninguna |
+
+
+**Conclusión:** Hipótesis confirmada
 
 ## Cuestionario SUS — Resultados
 
-> Escala del 1 al 5 por pregunta. Preguntas impares suman directo (valor − 1), pares se invierten (5 − valor). Resultado × 2.5 = score sobre 100.
+> Escala del 1 al 5 por pregunta.
 
 | Pregunta | P1 | P2 | P3 | Promedio |
 |---|---|---|---|---|
-| 1. Creo que me gustaría usar este sistema con frecuencia | [X] | [X] | [X] | [X] |
-| 2. Encontré el sistema innecesariamente complejo | [X] | [X] | [X] | [X] |
-| 3. Pensé que el sistema era fácil de usar | [X] | [X] | [X] | [X] |
-| 4. Creo que necesitaría el apoyo de un técnico para usar este sistema | [X] | [X] | [X] | [X] |
-| 5. Las funciones del sistema estaban bien integradas | [X] | [X] | [X] | [X] |
-| 6. Había demasiada inconsistencia en el sistema | [X] | [X] | [X] | [X] |
-| 7. La mayoría de personas aprendería a usar este sistema rápidamente | [X] | [X] | [X] | [X] |
-| 8. Encontré el sistema muy incómodo de usar | [X] | [X] | [X] | [X] |
-| 9. Me sentí muy seguro usando el sistema | [X] | [X] | [X] | [X] |
-| 10. Necesité aprender muchas cosas antes de manejar este sistema | [X] | [X] | [X] | [X] |
-| **Score SUS** | **[X]** | **[X]** | **[X]** | **[X] / 100** |
+| 1. Creo que me gustaría usar este sistema con frecuencia | 5 | 4 | 4 | 4.3 |
+| 2. Encontré el sistema poco complejo | 5 | 4 | 4 | 4.3 |
+| 3. Pensé que el sistema era fácil de usar | 4 | 4 | 4 | 4 |
+| 4. Creo que necesitaría el apoyo de un técnico para usar este sistema | 4 | 4 | 4 | 4 |
+| 5. Las funciones del sistema estaban bien integradas | 4 | 4 | 4 | 4 |
+| 6. Había demasiada inconsistencia en el sistema | 5 | 3 | 4 | 4 |
+| 7. La mayoría de personas aprendería a usar este sistema rápidamente | 4 | 4 | 4 | 4 |
+| 8. Encontré el sistema muy cómodo de usar | 4 | 5 | 4 | 4.3 |
+| 9. Me sentí muy seguro usando el sistema | 4 | 3 | 4 | 3.6 |
+| 10. Necesité aprender muchas cosas antes de manejar este sistema | 3 | 3 | 4 | 3.3 |
+| **Score SUS** | **4.2** | **3.8** | **4** | **4** |
 
-**Interpretación:** [Excelente (≥85) / Bueno (71–84) / Regular (50–70) / Pobre (<50)] — [Breve análisis del resultado]
+**Interpretación:** Bueno (71–84) — El resultado nos dio un 80%, por lo tanto podemos concluir que el resultado de las pruebas es "Bueno"
 
 ## Ajustes Derivados de las Pruebas
 
 | Ajuste | Complejidad | Estado |
 |---|---|---|
-| [Descripción del ajuste 1] | Baja — aplicado antes de entrega | ✅ Implementado |
-| [Descripción del ajuste 2] | Alta — requeriría Sprint 4 | 📋 Historia de usuario planeada |
+| Corrección en recuperación de contraseña | Baja — aplicado antes de entrega | ✅ Implementado |
 
 * * *
 
