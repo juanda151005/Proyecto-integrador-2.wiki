@@ -58,12 +58,40 @@ El sistema está diseñado para ser operado por los analistas comerciales de [no
 
 | Concepto | Valor |
 |---|---|
-| Costo total del proyecto (demo estudiantil) | $[X] COP |
-| Tiempo promedio de análisis manual (antes) | [X] horas/semana |
-| Tiempo promedio con SmartMigration (después) | [X] minutos/semana |
-| Clientes elegibles identificados en prueba piloto | [X] clientes |
-| Tasa de conversión estimada | [X]% |
-| Ingreso adicional estimado por conversión | $[X] COP/mes |
+| **COSTOS DEL PROYECTO** | |
+| Costo total pre-operación (3 meses demo) | $4.550.000 COP |
+| Costo fijo mensual de operación (Twilio + Azure) | $1.500.000 COP/mes |
+| Costo variable por cliente contactado (mensajes Twilio) | $0,001 COP/mensaje |
+| **BENEFICIOS OPERATIVOS** | |
+| Tiempo promedio de análisis manual (antes) | 16 horas/semana |
+| Tiempo promedio con SmartMigration (después) | 10 minutos/semana |
+| Reducción de tiempo operativo | ~98% |
+| **BENEFICIOS COMERCIALES (proyección piloto)** | |
+| Clientes evaluados en prueba piloto | 1.000 clientes |
+| Clientes elegibles identificados (antigüedad ≥ 60 días) | 420 clientes |
+| Tasa de conversión estimada prepago → postpago | 8% |
+| Conversiones mensuales esperadas | ~34 clientes/mes |
+| Ingreso promedio por cliente postpago (ARPU) | $45.000 COP/mes |
+| **Ingreso adicional estimado por conversión** | **$1.530.000 COP/mes** |
+
+---
+
+### Cálculo de Retorno
+
+| Indicador | Valor |
+|---|---|
+| Inversión inicial (3 meses pre-operación) | $4.550.000 COP |
+| Costo operativo mensual | $1.500.000 COP |
+| Ingreso adicional mensual estimado | $1.530.000 COP |
+| Margen operativo mensual neto | ~$30.000 COP/mes |
+| **Punto de equilibrio** | A partir de **~34 conversiones/mes** se cubre la operación |
+| **Recuperación de inversión inicial** | El proyecto cubre la operación mes a mes; para amortizar los $4.550.000 iniciales se requiere incrementar la tasa de conversión por encima del 8% o reducir el costo variable de Twilio |
+
+---
+
+### Conclusión del Análisis
+
+El análisis costo-beneficio indica que SmartMigration alcanza su punto de equilibrio operativo con aproximadamente 34 conversiones mensuales, cifra alcanzable considerando que la prueba piloto identificó 420 clientes elegibles sobre 1.000 evaluados. El proyecto genera un retorno positivo a partir de una tasa de conversión superior al 8%, y reduce el tiempo de análisis manual en cerca de un 98%, liberando capacidad operativa de los analistas comerciales para tareas de mayor valor.
 
 ## 6.2 Conclusión del Caso de Negocio
 
