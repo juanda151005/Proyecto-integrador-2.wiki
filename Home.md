@@ -379,7 +379,7 @@ El sistema implementa control de acceso basado en roles (RBAC — RF01, RF19).
 
 # Despliegue de la Aplicación
 
-> **Aplicación disponible en:** `https://URL-de-la-app`
+> **Aplicación disponible en:** `http://smartmigration.servimercadeo.com/frontend/login.html`
 
 ---
 
