@@ -641,15 +641,21 @@ Los 5 archivos de prueba se encuentran en `tests/sprint3/` del repositorio, rama
 
 ### Reunión — 05 de mayo
 Reunión realizada el martes 5 de mayo de 1:26 p.m. a 2:00 p.m., con la participación de Jorge Emilio Varón, Santiago Sabogal Lozano y Emmanuel Castañeda Cano. En esta sesión se definieron los elementos que debían visualizarse en el dashboard, así como métricas adicionales necesarias para la aplicación. También se discutió la posibilidad de implementar un registro automático de los clientes y se establecieron varios pendientes para la semana siguiente.
+<img width="950" height="599" alt="image" src="https://github.com/user-attachments/assets/b74f1126-c198-4e60-8f54-d5cee1ca1c0c" />
+
 
 ### Reunión — 13 de mayo
-Reunión "Reunion Proyecto 2" realizada el miércoles 13 de mayo de 2:57 p.m. a 3:53 p.m., con una duración de 56m 31s. Se abordaron las utilidades del proyecto y los costos asociados a las licencias. Se revisó la plantilla creada y aprobada por Meta, así como los detalles de los mensajes que se enviaron. Se realizaron pequeñas pruebas para verificar el funcionamiento de la solución y se definieron los campos del CSV utilizados para manejar los datos de los usuarios. Durante la sesión se visualizó la plataforma Convertkit con las plantillas de WhatsApp aprobadas (bienvenidaspos, mensaje_m2, bienvenida2, promo_migracion).
+Reunión realizada el miércoles 13 de mayo de 2:57 p.m. a 3:53 p.m., con una duración de 56m 31s. Se abordaron las utilidades del proyecto y los costos asociados a las licencias. Se revisó la plantilla creada y aprobada por Meta, así como los detalles de los mensajes que se enviaron. Se realizaron pequeñas pruebas para verificar el funcionamiento de la solución y se definieron los campos del CSV utilizados para manejar los datos de los usuarios. Durante la sesión se visualizó la plataforma Convertkit con las plantillas de WhatsApp aprobadas (bienvenidaspos, mensaje_m2, bienvenida2, promo_migracion).
+<img width="944" height="614" alt="image" src="https://github.com/user-attachments/assets/987c5884-969c-492f-86da-6a9c3d18cedd" />
+
 
 ### Reunión — 20 de mayo
 Reunión realizada el miércoles 20 de mayo de 1:59 p.m. a 2:24 p.m., con una duración de 24m 19s. Se centró en el despliegue de la aplicación y los pasos finales necesarios para organizarla. El despliegue quedó listo en el dominio smartmigration.servimercadeo.com, dejando pendientes las pruebas pertinentes.
 
 ### Reunión — 22 de mayo
-Reunión "Reunion Proyecto 2" realizada el viernes 22 de mayo de 2:56 p.m. a 4:54 p.m., con una duración de 1h 57m 45s. Se dedicó a las pruebas de uso con clientes, en las que se validó cada una de las partes más importantes de la aplicación. Participaron Santiago Sabogal, Emmanuel Castañeda, Jorge Emilio Varón, Mesa de Ayuda Soporte TIC y Análisis de Datos.
+Reunión realizada el viernes 22 de mayo de 2:56 p.m. a 4:54 p.m., con una duración de 1h 57m 45s. Se dedicó a las pruebas de uso con clientes, en las que se validó cada una de las partes más importantes de la aplicación. Participaron Santiago Sabogal, Emmanuel Castañeda, Jorge Emilio Varón, Mesa de Ayuda Soporte TIC y Análisis de Datos.
+<img width="945" height="591" alt="image" src="https://github.com/user-attachments/assets/35e87062-b7e1-446c-a53a-0379934f2800" />
+
 
 ---
 
