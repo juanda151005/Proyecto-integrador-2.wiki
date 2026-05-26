@@ -242,7 +242,7 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 > ℹ️ Solo usuarios registrados y activos pueden autenticarse. Cada intento de login (exitoso o fallido) queda registrado automáticamente en la bitácora del sistema (RF05).
 
-_[Pantalla de login]_
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/40aed294-7d60-4302-8d43-d5367856c1d1" />
 
 ---
 
@@ -261,7 +261,7 @@ _[Pantalla de login]_
 
 > ⚠️ El número de línea y el número de documento son únicos en el sistema y no pueden modificarse después de creado el cliente.
 
-_[Formulario nuevo cliente]_
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/f850eb87-0f39-4a8e-ac60-47b969eed01d" />
 
 ---
 
