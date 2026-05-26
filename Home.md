@@ -231,10 +231,6 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 # Manual de Usuario
 
-> El manual completo está disponible en: **[enlace al video / documento / sección de la app]**
-
-A continuación se presenta un resumen de los flujos principales.
-
 ---
 
 ## 1.1 Acceso al Sistema
@@ -245,7 +241,7 @@ A continuación se presenta un resumen de los flujos principales.
 
 > ℹ️ Solo usuarios registrados y activos pueden autenticarse. Cada intento de login (exitoso o fallido) queda registrado automáticamente en la bitácora del sistema (RF05).
 
-_[Pantalla de login]_
+<img width="951" height="995" alt="image" src="https://github.com/user-attachments/assets/64209ffe-8314-4f01-ade0-301a42abce4c" />
 
 ---
 
