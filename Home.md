@@ -38,7 +38,7 @@ Acceda al detalle de la planificación, evidencias de ceremonias y resultados de
 * [Sprint 0: Configuración y Definición](https://github.com/juanda151005/Proyecto-integrador-2/wiki/Sprint-0)
 * [Sprint 1: Fundamentos y Seguridad](https://github.com/juanda151005/Proyecto-integrador-2/wiki/Sprint-1)
 * [Sprint 2: Validación y crecimiento](https://github.com/juanda151005/Proyecto-integrador-2/wiki/Sprint-2)
-* [Sprint 3: Consolidación y Despliegue](hhttps://github.com/juanda151005/Proyecto-integrador-2/wiki/Sprint-3)
+* [Sprint 3: Consolidación y Despliegue](https://github.com/juanda151005/Proyecto-integrador-2/wiki/Sprint-3)
 
 ## Equipo de Desarrollo
 
