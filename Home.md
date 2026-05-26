@@ -260,7 +260,7 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 > ⚠️ El número de línea y el número de documento son únicos en el sistema y no pueden modificarse después de creado el cliente.
 
-<img width="1920" height="1002" alt="image" src="https://github.com/user-attachments/assets/1b230b0e-483e-4144-9d00-4717cd493977" />
+<img width="1420" height="1420" alt="image" src="https://github.com/user-attachments/assets/1b230b0e-483e-4144-9d00-4717cd493977" />
 
 ---
 
