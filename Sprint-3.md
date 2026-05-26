@@ -236,7 +236,7 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 ## 1.1 Acceso al Sistema
 
-1. Ingresar a la URL de la aplicación en el navegador: [Smartmigration](Smartmigration.servimercadeo.com).
+1. Ingresar a la URL de la aplicación en el navegador Smartmigration.servimercadeo.com.
 2. Introducir el usuario y contraseña asignados por el administrador.
 3. El sistema redirige al dashboard principal según el rol del usuario.
 
