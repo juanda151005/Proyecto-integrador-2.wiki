@@ -99,7 +99,7 @@ SmartMigration es viable técnica y operativamente. Técnicamente, el sistema fu
 
 El análisis costo-beneficio indica que [conclusión específica: el proyecto se amortiza en X meses / genera un retorno positivo a partir de N conversiones mensuales]. En consecuencia, se recomienda la adopción de la herramienta como parte del proceso comercial de la empresa.
 
-* * *
+---
 
 # Resultados Pruebas de Usabilidad
 
@@ -137,7 +137,7 @@ _Si los controles de filtrado son visibles y sus etiquetas son descriptivas, ent
 
 _Si el modal de confirmación presenta un mensaje claro sobre las consecuencias de la eliminación, entonces los Administradores comprenderán que es un paso de seguridad obligatorio y no intentarán omitirlo._
 
-**Tarea:** Eliminar el registro del cliente “Cliente Prueba 01” del sistema.
+**Tarea:** Eliminar el registro del cliente "Cliente Prueba 01" del sistema.
 
 | Participante | Tiempo (seg) | Leyó modal | Intentó omitir confirmación | Completó | Observaciones |
 |---|---|---|---|---|---|
@@ -165,7 +165,7 @@ _Si el flujo de recuperación de contraseña es lineal y los mensajes en cada pa
 
 _Si la vista de clientes elegibles presenta de forma clara el estado y el criterio de antigüedad, entonces los Analistas podrán identificar el listado y comprender la razón de elegibilidad sin necesitar navegar por más de 2 secciones._
 
-**Tarea:** Encontrar el listado de clientes marcados como “Elegibles” y verificar cuántos de ellos llevan más de 60 días con la línea activa según su fecha de activación.
+**Tarea:** Encontrar el listado de clientes marcados como "Elegibles" y verificar cuántos de ellos llevan más de 60 días con la línea activa según su fecha de activación.
 
 | Participante | Tiempo (seg) | Navegó más de 2 secciones | Comprendió criterio | Completó | Observaciones |
 |---|---|---|---|---|---|
@@ -193,7 +193,7 @@ _Si la sección de bitácora es accesible desde el menú principal y los registr
 
 _Si el formulario de edición de perfil proporciona retroalimentación visual inmediata tras guardar los cambios, entonces los usuarios percibirán que la actualización fue exitosa sin necesitar recargar la página manualmente._
 
-**Tarea:** Actualizar el nombre a “Usuario Prueba Actualizado” y el número de teléfono a 3001234567 en la sección de perfil.
+**Tarea:** Actualizar el nombre a "Usuario Prueba Actualizado" y el número de teléfono a 3001234567 en la sección de perfil.
 
 | Participante | Identificó confirmación visual | Recargó manualmente | Completó | Observaciones |
 |---|---|---|---|---|
@@ -229,124 +229,259 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 ---
 
-* * *
-
 # Manual de Usuario
 
 > El manual completo está disponible en: **[enlace al video / documento / sección de la app]**
 
 A continuación se presenta un resumen de los flujos principales.
 
-## Acceso al Sistema
+---
 
-1. Ingresar a [URL de la aplicación].
-2. Introducir usuario y contraseña asignados por el administrador.
+## 1.1 Acceso al Sistema
+
+1. Ingresar a la URL de la aplicación en el navegador.
+2. Introducir el usuario y contraseña asignados por el administrador.
 3. El sistema redirige al dashboard principal según el rol del usuario.
 
-![Pantalla de login](URL_captura_login)
+> ℹ️ Solo usuarios registrados y activos pueden autenticarse. Cada intento de login (exitoso o fallido) queda registrado automáticamente en la bitácora del sistema (RF05).
 
-## Módulo de Clientes
+_[Pantalla de login]_
 
-### Registrar un cliente manualmente
+---
+
+## 1.2 Módulo de Clientes
+
+### 1.2.1 Registrar un cliente manualmente
+
 1. Ir a **Clientes → Nuevo cliente**.
-2. Completar los campos: nombre, número de línea, fecha de activación, plan.
+2. Completar los campos requeridos:
+   - **Nombre completo**
+   - **Número de línea** — 10 dígitos, debe empezar con `3` (ej: `3001234567`)
+   - **Número de documento** — único por cliente
+   - **Fecha de activación**
+   - **Plan actual** — `PREPAGO_BASIC`, `PREPAGO_PLUS` o `PREPAGO_PREMIUM`
 3. Hacer clic en **Guardar**.
 
-![Formulario nuevo cliente](URL_captura_cliente)
+> ⚠️ El número de línea y el número de documento son únicos en el sistema y no pueden modificarse después de creado el cliente.
 
-### Importar clientes desde CSV/Excel
+_[Formulario nuevo cliente]_
+
+---
+
+### 1.2.2 Importar clientes desde CSV / Excel
+
 1. Ir a **Clientes → Importar**.
 2. Seleccionar el archivo `.csv` o `.xlsx` con el formato requerido.
 3. Revisar la previsualización y confirmar la importación.
 
-> **Formato del archivo:** Las columnas requeridas son: `nombre`, `numero_linea`, `fecha_activacion`, `plan`. [Descargar plantilla aquí](URL_plantilla)
+**Formato del archivo**
 
-![Pantalla de importación](URL_captura_importacion)
+Las columnas del archivo deben tener exactamente los siguientes encabezados (tal como los genera la exportación del sistema):
 
-## Módulo de Elegibilidad
+| Columna en el archivo | ¿Obligatoria? | Valores válidos / Ejemplo |
+|---|---|---|
+| `Teléfono` | ✅ Sí | `3001234567` (10 dígitos, inicia en 3) |
+| `Nombre` | ✅ Sí | `Juan Pérez` |
+| `Documento` | ✅ Sí | `1234567890` |
+| `Email` | No | `juan@ejemplo.com` |
+| `Fecha Activación` | ✅ Sí | `2026-01-15` (formato `YYYY-MM-DD` o `DD/MM/YYYY`) |
+| `Plan Actual` | No | `PREPAGO_BASIC`, `PREPAGO_PLUS`, `PREPAGO_PREMIUM` |
+| `Código Plan Migración` | No | Código de un Plan activo en el sistema (ej: `PLAN_BASICO`) |
+| `Elegible` | — | Ignorado (campo calculado automáticamente) |
+| `Gasto Promedio` | — | Ignorado (campo calculado automáticamente) |
+| `Estado` | No | `ACTIVE`, `INACTIVE`, `MIGRATED` |
 
-### Evaluar elegibilidad de un cliente individual
-1. Abrir el perfil del cliente.
+> 💡 **Descargar la plantilla oficial:** `GET /api/v1/clients/import/template/`  
+> Incluye encabezados correctos y una fila de ejemplo lista para completar.
+
+**Comportamiento de la importación:**
+- Clientes nuevos (por número de teléfono) → se **crean**.
+- Clientes existentes (mismo teléfono) → se **actualizan**.
+- Filas completamente vacías → se omiten.
+- Errores por fila → se reportan al final sin detener la importación.
+
+_[Pantalla de importación]_
+
+---
+
+## 1.3 Módulo de Elegibilidad
+
+### 1.3.1 Evaluar elegibilidad de un cliente individual
+
+1. Abrir el perfil del cliente desde el listado.
 2. En la sección **Elegibilidad**, hacer clic en **Evaluar**.
-3. El sistema muestra el resultado: ✅ Elegible (antigüedad ≥ 60 días) o ❌ No elegible.
+3. El sistema muestra el resultado:
 
-### Evaluación masiva de clientes
+| Resultado | Criterio |
+|---|---|
+| ✅ **Elegible** | Antigüedad ≥ días mínimos configurados en el Plan (por defecto: 60 días) |
+| ❌ **No elegible** | Antigüedad insuficiente, o cliente `INACTIVE` / `MIGRATED` |
+
+> ℹ️ El umbral de días mínimos puede configurarse por Plan (campo `min_seniority_days`) o globalmente mediante la regla de negocio `MIN_SENIORITY_DAYS` en **Gestión → Reglas de Negocio**.
+
+---
+
+### 1.3.2 Evaluación masiva de clientes
+
 1. Ir a **Evaluación → Evaluación Masiva**.
-2. Seleccionar el rango de clientes o dejar en blanco para evaluar todos.
+2. Seleccionar el rango de clientes o dejar en blanco para evaluar **todos los clientes activos**.
 3. Hacer clic en **Ejecutar evaluación**.
 4. Descargar el reporte generado en formato CSV.
 
-![Evaluación masiva](URL_captura_evaluacion_masiva)
+> ℹ️ La evaluación masiva también puede ejecutarse de forma automática. El intervalo se configura en **Gestión → Configuración Global del Sistema** (campo: *Periodicidad de análisis en minutos*, valor mínimo: 5, máximo: 10080).
 
-## Módulo de Conversaciones
+_[Pantalla de evaluación masiva]_
 
-1. Ir a **Conversaciones**.
-2. Seleccionar el cliente elegible a contactar.
-3. Registrar el resultado de la conversación: **Interesado / No interesado / Pendiente**.
-4. Agregar notas adicionales y guardar.
+---
 
-![Módulo de conversaciones](URL_captura_conversaciones)
+## 1.4 Módulo de Conversaciones
 
-## Roles y Permisos
+1. Ir a **Conversaciones** en el menú principal.
+2. Seleccionar el cliente elegible a contactar desde la lista de conversaciones abiertas.
+3. Registrar el resultado de la conversación:
+   - **Interesado** (`YES`) — el cliente acepta la oferta de migración.
+   - **No interesado** (`NO`) — el cliente declina la oferta.
+   - Sin respuesta — la conversación permanece `OPEN` hasta que el asesor la gestione.
+4. Agregar notas adicionales del asesor y hacer clic en **Guardar**.
 
-| Rol | Puede ver clientes | Puede evaluar | Puede gestionar usuarios | Puede importar |
-|---|---|---|---|---|
-| Administrador | ✅ | ✅ | ✅ | ✅ |
-| Analista | ✅ | ✅ | ❌ | ✅ |
+> ℹ️ Las respuestas **SI / NO** del cliente vía WhatsApp o SMS se capturan automáticamente a través del webhook de Twilio y actualizan el estado de la conversación sin intervención manual. El sistema reconoce palabras como: `si`, `sí`, `me interesa`, `acepto`, `no`, `no gracias`, `rechazar`, entre otras.
 
-* * *
+_[Módulo de conversaciones]_
+
+---
+
+## 1.5 Roles y Permisos
+
+El sistema implementa control de acceso basado en roles (RBAC — RF01, RF19).
+
+| Acción | Administrador (`ADMIN`) | Analista (`ANALYST`) | Asesor (`AGENT`) |
+|---|:---:|:---:|:---:|
+| Ver listado de clientes | ✅ | ✅ | ✅ |
+| Crear / editar clientes | ✅ | ✅ | ✅ |
+| Eliminar clientes | ✅ | ✅ | ✅ |
+| Importar / exportar clientes | ✅ | ✅ | ✅ |
+| Evaluar elegibilidad | ✅ | ✅ | ✅ |
+| Ver y gestionar conversaciones | ✅ | ✅ | ✅ |
+| Enviar notificaciones / ofertas | ✅ | ✅ | ✅ |
+| Ver logs de notificaciones | ✅ | ✅ | ✅ |
+| Ver historial de cambios de cliente | ✅ | ✅ | ✅ |
+| Ver reporte de conversión (RF17) | ✅ | ✅ | ❌ |
+| Envío masivo de ofertas | ✅ | ❌ | ❌ |
+| Gestionar usuarios (crear / editar / eliminar) | ✅ | ❌ | ❌ |
+| Ver bitácora de login | ✅ | ❌ | ❌ |
+| Ver bitácora de auditoría | ✅ | ❌ | ❌ |
+| Configurar reglas de negocio | ✅ | ❌ | ❌ |
+| Configurar sistema global | ✅ | ❌ | ❌ |
+
+> ⚠️ Los roles se asignan al crear el usuario y solo el **Administrador** puede crearlos, editarlos o desactivarlos.
+
+---
 
 # Despliegue de la Aplicación
 
-> **Aplicación disponible en:** [https://URL-de-la-app](https://URL-de-la-app)
+> **Aplicación disponible en:** `https://URL-de-la-app`
 
-## Arquitectura de Despliegue
+---
 
-| Componente | Tecnología | Proveedor |
+## 2.1 Arquitectura de Despliegue
+
+| Componente | Tecnología | Notas |
 |---|---|---|
+| Backend API | Django 5.1 + Gunicorn | Python 3.12 (no usar 3.14+) |
+| Base de datos | MySQL | `mysqlclient>=2.2` |
+| Mensajería | Twilio (WhatsApp / SMS) | Requiere cuenta Twilio activa |
+| Documentación API | drf-spectacular / Swagger | Disponible en `/api/docs/` |
+| Archivos de media | Sistema de archivos local | Fotos de perfil — RF04 |
+| Contenedor | Docker + docker-compose | Listo para producción |
 
+---
 
-## Proceso de Despliegue
-
-### Preparación
+## 2.2 Preparación del Entorno
 
 ```bash
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Aplicar migraciones
+# Aplicar migraciones de base de datos
 python manage.py migrate
 
 # Recolectar archivos estáticos
 python manage.py collectstatic --noinput
 ```
 
-### Variables de Entorno Requeridas
+> ⚠️ Este proyecto requiere **Python ≤ 3.13** (recomendado: 3.12). Python 3.14+ tiene un bug de compatibilidad con el Admin de Django 5.1.x.
 
-| Variable | Descripción |
-|---|---|
-| `SECRET_KEY` | Clave secreta de Django |
-| `DEBUG` | `False` en producción |
-| `DATABASE_URL` | URL de conexión a MySQL |
-| `ALLOWED_HOSTS` | Dominio(s) permitidos |
+---
 
-### Pasos de Despliegue en [Nombre del Proveedor]
+## 2.3 Variables de Entorno Requeridas
 
-1. [Paso 1: Crear el servicio / conectar el repositorio]
-2. [Paso 2: Configurar las variables de entorno]
-3. [Paso 3: Ejecutar el build / deploy]
-4. [Paso 4: Verificar que la app responde en la URL pública]
+> 🔒 **Nunca guardar credenciales en el repositorio Git.** Usar un archivo `.env` excluido con `.gitignore` o el gestor de secretos del proveedor de despliegue.
 
-![Captura del panel de despliegue](URL_captura_deploy)
+| Variable | Descripción | ¿Requerida? |
+|---|---|---|
+| `SECRET_KEY` | Clave secreta de Django (mínimo 50 chars, aleatoria) | ✅ Producción |
+| `DEBUG` | `False` en producción, `True` en desarrollo | ✅ Siempre |
+| `DATABASE_URL` | URL de conexión MySQL: `mysql://user:pass@host/db` | ✅ Producción |
+| `ALLOWED_HOSTS` | Dominio(s) permitidos separados por coma | ✅ Producción |
+| `TWILIO_ACCOUNT_SID` | Account SID de la cuenta Twilio | Para RF15 |
+| `TWILIO_AUTH_TOKEN` | Auth Token de la cuenta Twilio | Para RF15 |
+| `TWILIO_PHONE_NUMBER` | Número Twilio para envío de SMS (formato E.164) | Para RF15 |
+| `TWILIO_WHATSAPP_NUMBER` | Número Twilio para envío de WhatsApp | Para RF15 |
+| `EMAIL_HOST_USER` | Correo Gmail para envío de emails de recuperación | Para RF06 |
+| `EMAIL_HOST_PASSWORD` | App Password de Gmail (no la contraseña normal) | Para RF06 |
+| `FRONTEND_URL` | URL base del frontend (para links en emails de recuperación) | Recomendada |
+| `EXTERNAL_API_BASE_URL` | URL de la API CRM externa | Para RF20 |
+| `EXTERNAL_API_KEY` | API key del CRM externo | Para RF20 |
+| `JWT_ACCESS_TOKEN_LIFETIME_MINUTES` | Duración del access token en minutos (default: `60`) | No |
+| `JWT_REFRESH_TOKEN_LIFETIME_DAYS` | Duración del refresh token en días (default: `7`) | No |
 
-## Verificación de Accesibilidad
+---
 
-- [ ] La URL pública responde con HTTP 200.
-- [ ] El endpoint `/api/health/` retorna `{"status": "ok"}`.
-- [ ] El login funciona correctamente desde la URL pública.
+## 2.4 Pasos de Despliegue
+
+1. **Crear el servicio / conectar el repositorio** al proveedor de despliegue.
+2. **Configurar todas las variables de entorno** de la sección anterior desde el panel del proveedor.
+3. **Ejecutar el build / deploy** — el proveedor ejecuta `pip install` y arranca `gunicorn` automáticamente.
+4. **Verificar** que la app responde en la URL pública (ver checklist en la sección 2.6).
+
+_[Captura del panel de despliegue]_
+
+---
+
+## 2.5 Despliegue con Docker (alternativa)
+
+El proyecto incluye `Dockerfile` y `docker-compose.yml` listos para usar.
+
+```bash
+# Construir y levantar todos los servicios
+docker-compose up --build -d
+
+# Aplicar migraciones dentro del contenedor
+docker-compose exec web python manage.py migrate
+
+# Crear superusuario administrador inicial
+docker-compose exec web python manage.py create_dev_admin
+```
+
+> ℹ️ El contenedor expone el puerto `8000`. En producción configurar un proxy inverso (Nginx, Caddy, etc.) para manejar HTTPS.
+
+---
+
+## 2.6 Verificación Post-Despliegue
+
+Completar la siguiente lista antes de dar el sistema por desplegado:
+
+- [ ] La URL pública responde con **HTTP 200**.
+- [ ] `GET /api/v1/external/status/` retorna `{"status": "ok", "version": "1.0.0"}`.
+- [ ] El login funciona correctamente desde la URL pública y redirige al dashboard.
 - [ ] La importación CSV funciona en el entorno de producción.
+- [ ] `GET /api/docs/` carga la interfaz Swagger sin errores.
+- [ ] `GET /admin/` redirige al panel de administración de Django.
+- [ ] El webhook de Twilio (`POST /api/v1/communications/webhook/twilio/`) es accesible públicamente.
 
-* * *
+> ⚠️ Si alguna verificación falla, revisar logs con `docker-compose logs web` o consultar los logs del proveedor de despliegue.
+
+---
 
 # Desarrollo Sprint 3
 
@@ -357,11 +492,10 @@ python manage.py collectstatic --noinput
 | RF-05 | Bitácora de intentos de inicio de sesión | ✅ Completada |
 | RF-10 | Exportación de registros a CSV | ✅ Completada |
 | RF-17 | Reportes de conversión | ✅ Completada |
-| RF-18 | Consulta de historial de cambios| ✅ Completada |
+| RF-18 | Consulta de historial de cambios | ✅ Completada |
 | RF-20 | API REST para consulta externa | ✅ Completada |
 
-
-* * *
+---
 
 # Pruebas Automáticas
 
@@ -491,18 +625,6 @@ Los 5 archivos de prueba se encuentran en `tests/sprint3/` del repositorio, rama
 | CP 4 | GET /prospects/pk/ sin X-API-Key → 401 Unauthorized | ✅ PASS |
 
 ## Resultados de Ejecución
-
-```
-$ python manage.py test tests/sprint3 --settings=config.settings.dev
-
-Found 79 tests.
-...............................................................................
-----------------------------------------------------------------------
-Ran 79 tests in 43.048s
-
-OK
-```
-
 **Total: 79 pruebas ejecutadas — 0 fallos — 0 errores**
 
 ## Reporte de Errores Encontrados Durante el Desarrollo
@@ -514,7 +636,7 @@ OK
 | ERR-03 | RF-18 | Bug de prueba | El log más reciente (por -changed_at) era el del signal (changed_by=None) en lugar del del PATCH (changed_by=analyst). Se corrigió filtrando por field_name y changed_by en los asserts. | Baja | ✅ Resuelto |
 | ERR-04 | RF-20 | Bug de prueba | Clientes marcados como no elegibles con days_ago=90 eran convertidos a elegibles por el signal, causando 200 en lugar de 404 en el endpoint de detalle. Se corrigió usando days_ago=30. | Baja | ✅ Resuelto |
 
-* * *
+---
 
 # Ceremonias Ágiles
 
@@ -535,3 +657,7 @@ OK
 ### Semana 4 — [DD al DD de mes]
 
 [Resumen de avances, reuniones y decisiones tomadas durante la semana]
+
+---
+
+_Smart Migration System · Sprint 3 — Entrega Final · v1.0 · 2026_
