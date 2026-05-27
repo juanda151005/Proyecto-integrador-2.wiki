@@ -231,7 +231,7 @@ _Si el formulario de edición de perfil proporciona retroalimentación visual in
 
 # Manual de Usuario
 
-
+https://youtu.be/Geg7yNMynMY
 ---
 
 ## 1.1 Acceso al Sistema
@@ -427,7 +427,6 @@ python manage.py collectstatic --noinput
 3. **Ejecutar el build / deploy** — el proveedor ejecuta `pip install` y arranca `gunicorn` automáticamente.
 4. **Verificar** que la app responde en la URL pública (ver checklist en la sección 2.6).
 
-_[Captura del panel de despliegue]_
 
 ---
 
