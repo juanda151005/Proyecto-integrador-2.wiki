@@ -297,41 +297,13 @@ Las columnas del archivo deben tener exactamente los siguientes encabezados (tal
 - Filas completamente vacías → se omiten.
 - Errores por fila → se reportan al final sin detener la importación.
 
-_[Pantalla de importación]_
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/1bb00ed9-126c-46e4-9985-e6ac042af366" />
+
+
 
 ---
 
-## 1.3 Módulo de Elegibilidad
-
-### 1.3.1 Evaluar elegibilidad de un cliente individual
-
-1. Abrir el perfil del cliente desde el listado.
-2. En la sección **Elegibilidad**, hacer clic en **Evaluar**.
-3. El sistema muestra el resultado:
-
-| Resultado | Criterio |
-|---|---|
-| ✅ **Elegible** | Antigüedad ≥ días mínimos configurados en el Plan (por defecto: 60 días) |
-| ❌ **No elegible** | Antigüedad insuficiente, o cliente `INACTIVE` / `MIGRATED` |
-
-> ℹ️ El umbral de días mínimos puede configurarse por Plan (campo `min_seniority_days`) o globalmente mediante la regla de negocio `MIN_SENIORITY_DAYS` en **Gestión → Reglas de Negocio**.
-
----
-
-### 1.3.2 Evaluación masiva de clientes
-
-1. Ir a **Evaluación → Evaluación Masiva**.
-2. Seleccionar el rango de clientes o dejar en blanco para evaluar **todos los clientes activos**.
-3. Hacer clic en **Ejecutar evaluación**.
-4. Descargar el reporte generado en formato CSV.
-
-> ℹ️ La evaluación masiva también puede ejecutarse de forma automática. El intervalo se configura en **Gestión → Configuración Global del Sistema** (campo: *Periodicidad de análisis en minutos*, valor mínimo: 5, máximo: 10080).
-
-_[Pantalla de evaluación masiva]_
-
----
-
-## 1.4 Módulo de Conversaciones
+## 1.3 Módulo de Conversaciones
 
 1. Ir a **Conversaciones** en el menú principal.
 2. Seleccionar el cliente elegible a contactar desde la lista de conversaciones abiertas.
@@ -343,11 +315,22 @@ _[Pantalla de evaluación masiva]_
 
 > ℹ️ Las respuestas **SI / NO** del cliente vía WhatsApp o SMS se capturan automáticamente a través del webhook de Twilio y actualizan el estado de la conversación sin intervención manual. El sistema reconoce palabras como: `si`, `sí`, `me interesa`, `acepto`, `no`, `no gracias`, `rechazar`, entre otras.
 
-_[Módulo de conversaciones]_
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/f8b49a1d-15da-43e6-a465-d218ef6321f6" />
+
+---
+## 1.3 Módulo de planes de migracion
+
+1. Ir a **Clientes Prepago** en el menú principal, luego a Planes de Migración.
+2. Darle click al boton de nuevo plan.
+3. Registrar el Nuevo plan.
+4. Guardar el nuevo plan.
+
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/6f9a322f-1b06-4e5a-8a3f-6fc5f73f7d27" />
+
 
 ---
 
-## 1.5 Roles y Permisos
+## 1.4 Roles y Permisos
 
 El sistema implementa control de acceso basado en roles (RBAC — RF01, RF19).
 
@@ -370,13 +353,16 @@ El sistema implementa control de acceso basado en roles (RBAC — RF01, RF19).
 | Configurar reglas de negocio | ✅ | ❌ | ❌ |
 | Configurar sistema global | ✅ | ❌ | ❌ |
 
-> ⚠️ Los roles se asignan al crear el usuario y solo el **Administrador** puede crearlos, editarlos o desactivarlos.
+> ⚠️ Los roles se asignan al crear el usuario y solo el **Administrador** puede crearlos o desactivarlos.
+
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/9ad293f6-85f4-4ed8-8aaf-107dd5d3442e" />
 
 ---
 
+
 # Despliegue de la Aplicación
 
-> **Aplicación disponible en:** `https://URL-de-la-app`
+> **Aplicación disponible en:** `Smartmigration.servimercadeo.com`
 
 ---
 
